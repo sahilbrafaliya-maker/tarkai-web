@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { FaTimes } from "@react-icons/all-files/fa/FaTimes";
 import { FaEnvelope } from "@react-icons/all-files/fa/FaEnvelope";
 import { FaPhoneAlt } from "@react-icons/all-files/fa/FaPhoneAlt";
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 export default function HomeAnnouncementPopup() {
     const [isOpen, setIsOpen] = useState(false);
@@ -100,7 +101,7 @@ export default function HomeAnnouncementPopup() {
                                         </div>
                                         <div>
                                             <p className="text-[10px] sm:text-[12px] font-semibold text-slate-500 uppercase tracking-wider mb-0 sm:mb-0.5">Email Us</p>
-                                            <a href="mailto:info@tarkaiedtech.com" className="text-[13px] sm:text-[15px] font-bold text-[#0F1C1E] hover:text-[#20A6A8] transition-colors break-all">
+                                            <a href="mailto:info@tarkaiedtech.com" onClick={() => trackMetaEvent('Contact', { content_name: 'Announcement Popup Email', content_category: 'Email' })} className="text-[13px] sm:text-[15px] font-bold text-[#0F1C1E] hover:text-[#20A6A8] transition-colors break-all">
                                                 info@tarkaiedtech.com
                                             </a>
                                         </div>
@@ -112,7 +113,7 @@ export default function HomeAnnouncementPopup() {
                                         </div>
                                         <div>
                                             <p className="text-[10px] sm:text-[12px] font-semibold text-slate-500 uppercase tracking-wider mb-0 sm:mb-0.5">Call Us</p>
-                                            <a href="tel:+919712358689" className="text-[13px] sm:text-[15px] font-bold text-[#0F1C1E] hover:text-[#20A6A8] transition-colors">
+                                            <a href="tel:+919712358689" onClick={() => trackMetaEvent('Contact', { content_name: 'Announcement Popup Phone', content_category: 'Phone Call' })} className="text-[13px] sm:text-[15px] font-bold text-[#0F1C1E] hover:text-[#20A6A8] transition-colors">
                                                 +91 97123 58689
                                             </a>
                                         </div>

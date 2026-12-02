@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
 import GeometricShapes from '@/app/components/GeometricShapes';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 const faqs = [
   {
@@ -201,12 +202,14 @@ export default function FAQSection() {
                 href="https://wa.me/919712358689?text=Hi%20TarkAI!%20I%20have%20a%20question%20about%20admission."
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackMetaEvent('Contact', { content_name: 'Admission FAQ WhatsApp', content_category: 'WhatsApp' })}
                 className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
               >
                 <span>Chat on WhatsApp</span>
               </a>
               <a
                 href="tel:+919712358689"
+                onClick={() => trackMetaEvent('Contact', { content_name: 'Admission FAQ Phone', content_category: 'Phone Call' })}
                 className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
               >
                 <span>Call Admissions Desk</span>

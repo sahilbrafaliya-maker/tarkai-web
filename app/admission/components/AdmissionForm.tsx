@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { validateFullName, validateEmailAddress, validateMobileNumber } from '@/lib/securityValidation';
 import { FaExclamationCircle } from "@react-icons/all-files/fa/FaExclamationCircle";
 import SuccessModal from '../../components/SuccessModal';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 // ─── Validation Schema ────────────────────────────────────────────────────────
 const FormSchema = z.object({
@@ -296,6 +297,15 @@ export default function AdmissionForm() {
 
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Submission failed');
+
+      trackMetaEvent('Lead', {
+        content_name: data.courseInterested,
+        content_category: 'Admission & Demo Form',
+      });
+      trackMetaEvent('Schedule', {
+        content_name: data.demoSession || data.courseInterested,
+        content_category: 'Free 3-Day Demo Class',
+      });
 
       setApplicationId(result.applicationId);
       setSubmittedName(data.fullName);
@@ -609,6 +619,7 @@ export default function AdmissionForm() {
             href="https://wa.me/919712358689?text=Hi%20TarkAI!%20I%20just%20submitted%20my%20admission%20application."
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackMetaEvent('Contact', { content_name: 'Admission Success WhatsApp', content_category: 'WhatsApp' })}
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#20A6A8] hover:bg-[#1D9C9A] text-white font-bold text-sm shadow-[0_8px_20px_-8px_rgba(32,166,168,0.6)] hover:shadow-[0_12px_25px_-10px_rgba(32,166,168,0.8)] hover:-translate-y-0.5 border border-[#20A6A8]/50 transition-all w-full mb-4"
           >
             <span>Confirm Instantly via WhatsApp</span>

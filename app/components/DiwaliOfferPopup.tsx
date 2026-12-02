@@ -8,6 +8,7 @@ import confetti from "canvas-confetti";
 import { FaTimes } from "@react-icons/all-files/fa/FaTimes";
 import { FaArrowRight } from "@react-icons/all-files/fa/FaArrowRight";
 import { FaCheckCircle } from "@react-icons/all-files/fa/FaCheckCircle";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 export default function DiwaliOfferPopup() {
   const [isVisible, setIsVisible] = useState(false);
@@ -94,6 +95,13 @@ export default function DiwaliOfferPopup() {
         setErrorMessage(data.error);
         setIsSubmitting(false);
         return;
+      }
+
+      if (res.ok) {
+        trackMetaEvent("Lead", {
+          content_name: "Diwali 10% Offer Popup",
+          content_category: "Promotional Offer Enquiry",
+        });
       }
 
       setSubmittedEmail(targetEmail);

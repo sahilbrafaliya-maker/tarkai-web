@@ -13,6 +13,7 @@ import { FaYoutube } from "@react-icons/all-files/fa/FaYoutube";
 import { FaFacebook } from "@react-icons/all-files/fa/FaFacebook";
 import { motion, type Variants } from "motion/react";
 import GeometricShapes from "./GeometricShapes";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 export default function Footer() {
     const containerVariants = {
@@ -131,7 +132,7 @@ export default function Footer() {
                                     <a href="https://www.facebook.com/tarkaiedtech" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-brand-accent/30 bg-brand-accent/5 flex items-center justify-center text-brand-accent hover:bg-brand-accent hover:text-white hover:shadow-[0_0_15px_rgba(0,115,122,0.5)] transition-all duration-300 shrink-0" aria-label="Facebook">
                                         <FaFacebook className="text-[17px]" />
                                     </a>
-                                    <a href="https://wa.me/919712358689" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-brand-accent/30 bg-brand-accent/5 flex items-center justify-center text-brand-accent hover:bg-brand-accent hover:text-white hover:shadow-[0_0_15px_rgba(0,115,122,0.5)] transition-all duration-300 shrink-0" aria-label="WhatsApp">
+                                    <a href="https://wa.me/919712358689" target="_blank" rel="noopener noreferrer" onClick={() => trackMetaEvent('Contact', { content_name: 'Footer WhatsApp', content_category: 'WhatsApp' })} className="w-10 h-10 rounded-full border border-brand-accent/30 bg-brand-accent/5 flex items-center justify-center text-brand-accent hover:bg-brand-accent hover:text-white hover:shadow-[0_0_15px_rgba(0,115,122,0.5)] transition-all duration-300 shrink-0" aria-label="WhatsApp">
                                         <FaWhatsapp className="text-[18px]" />
                                     </a>
                                 </div>

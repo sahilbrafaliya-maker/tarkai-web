@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 interface FloatingWidgetsProps {
   onApplyNow: () => void;
@@ -181,6 +182,7 @@ export default function FloatingWidgets({ onApplyNow }: FloatingWidgetsProps) {
       <div className="fixed right-3 sm:right-4 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-2 bg-[#0f1c24] p-2 rounded-2xl shadow-2xl border border-slate-800/80 text-white">
         <a
           href="mailto:info@tarkaiedtech.com"
+          onClick={() => trackMetaEvent('Contact', { content_name: 'Admission Floating Email', content_category: 'Email' })}
           className="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#00737a] text-slate-300 hover:text-white flex items-center justify-center transition-all"
           title="Send Email"
           aria-label="Send Email"
@@ -192,6 +194,7 @@ export default function FloatingWidgets({ onApplyNow }: FloatingWidgetsProps) {
 
         <a
           href="tel:+919712358689"
+          onClick={() => trackMetaEvent('Contact', { content_name: 'Admission Floating Phone', content_category: 'Phone Call' })}
           className="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#00737a] text-slate-300 hover:text-white flex items-center justify-center transition-all"
           title="Call Us"
           aria-label="Call Us"
@@ -205,6 +208,7 @@ export default function FloatingWidgets({ onApplyNow }: FloatingWidgetsProps) {
           href="https://wa.me/919712358689?text=Hi%20TarkAI!%20I%27d%20like%20to%20know%20more%20about%20admission."
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackMetaEvent('Contact', { content_name: 'Admission Floating WhatsApp', content_category: 'WhatsApp' })}
           className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all"
           title="Chat on WhatsApp"
           aria-label="Chat on WhatsApp"

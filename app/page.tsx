@@ -10,6 +10,7 @@ import { FaMicrochip } from "@react-icons/all-files/fa/FaMicrochip";
 import { FaChartLine } from "@react-icons/all-files/fa/FaChartLine";
 import { FaUsers } from "@react-icons/all-files/fa/FaUsers";
 import ScrollToTop from "./components/ScrollToTop";
+import TrackedContactLink from "./components/TrackedContactLink";
 import dynamic from "next/dynamic";
 
 const HomeWaypoints = dynamic(() => import("./components/HomeWaypoints"));
@@ -128,16 +129,18 @@ export default async function Home() {
               </div>
 
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 w-full">
-                <a
+                <TrackedContactLink
                   href="https://wa.me/919712358689?text=Hi%20TARK%20AI!%20I%27d%20like%20to%20book%20a%20free%20demo%20class."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 h-12.5 sm:h-13.5 text-[15px] sm:text-[16px] font-semibold leading-[1.2] rounded-xl transition-all duration-300 shadow-[0_4px_14px_0_rgba(45,165,163,0.3)] hover:shadow-[0_6px_20px_rgba(45,165,163,0.4)] hover:-translate-y-0.5 bg-linear-to-r from-brand-accent to-[#1d8280] text-white"
                   id="hero-whatsapp-cta"
+                  trackingLabel="Hero Book Free Demo WhatsApp"
+                  trackingCategory="WhatsApp"
                 >
                   <FaWhatsapp className="text-lg" aria-hidden="true" focusable="false" />
                   Book a Free Demo Class
-                </a>
+                </TrackedContactLink>
                 <Link
                   href="/programs"
                   className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 h-12.5 sm:h-13.5 text-[15px] sm:text-[16px] font-semibold leading-[1.2] rounded-xl transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 bg-white text-brand-darkest border-2 border-brand-accent/20 hover:border-brand-accent"
@@ -171,25 +174,29 @@ export default async function Home() {
               <span>Kyros Business Center, 404 &amp; 405, Sarthana Jakat Naka, Surat 395013</span>
             </a>
             <span className="hidden md:block text-brand-accent/30">|</span>
-            <a
+            <TrackedContactLink
               href="tel:+919712358689"
               className="flex items-center gap-2 text-brand-light/80 hover:text-white transition-colors"
               id="trust-strip-phone"
+              trackingLabel="Home Trust Strip Phone"
+              trackingCategory="Phone Call"
             >
               <FaPhone className="text-brand-accent shrink-0" aria-hidden="true" focusable="false" />
               <span>+91 97123 58689</span>
-            </a>
+            </TrackedContactLink>
             <span className="hidden md:block text-brand-accent/30">|</span>
-            <a
+            <TrackedContactLink
               href="https://wa.me/919712358689?text=Hi%20TARK%20AI!%20I%27d%20like%20to%20book%20a%20free%20demo%20class."
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-green-400 hover:text-green-300 font-bold transition-colors"
               id="trust-strip-whatsapp"
+              trackingLabel="Home Trust Strip WhatsApp Free Demo"
+              trackingCategory="WhatsApp"
             >
               <FaWhatsapp className="text-lg shrink-0" aria-hidden="true" focusable="false" />
               <span>WhatsApp Us — Book a Free Demo</span>
-            </a>
+            </TrackedContactLink>
           </div>
         </div>
       </section>

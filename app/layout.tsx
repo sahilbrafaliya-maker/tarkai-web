@@ -6,6 +6,7 @@ import ScrollProgressBar from "./components/ScrollProgressBar";
 import ChunkLoadHandler from "./components/ChunkLoadHandler";
 import SmoothScrolling from "./components/SmoothScrolling";
 import KeyboardNavigation from "./components/KeyboardNavigation";
+import MetaPixel from "./components/MetaPixel";
 
 const Footer = dynamic(() => import("./components/Footer"));
 const FloatingCTA = dynamic(() => import("./components/FloatingCTA"));
@@ -285,6 +286,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <MetaPixel />
       </body>
     </html>
   );

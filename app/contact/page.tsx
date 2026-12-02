@@ -25,6 +25,7 @@ import GeometricShapes from "../components/GeometricShapes";
 import BackgroundText from "../components/BackgroundText";
 import PageHeader from "../components/PageHeader";
 import { programs as programsData } from "@/data/programsData";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 const ContactSchema = z.object({
     firstName: z.string().optional(),
@@ -124,6 +125,8 @@ export default function ContactPage() {
         setSubmitStatus({ type: null, message: "" });
 
         try {
+            const selectedProgramName = programs.find(p => p.id === selectedProgram)?.name || selectedProgram;
+
             const response = await fetch('/api/contact', {
                 method: 'POST',
                 headers: {
@@ -131,13 +134,17 @@ export default function ContactPage() {
                 },
                 body: JSON.stringify({
                     ...data,
-                    program: programs.find(p => p.id === selectedProgram)?.name || selectedProgram
+                    program: selectedProgramName
                 }),
             });
 
             const resData = await response.json();
 
             if (response.ok) {
+                trackMetaEvent('Lead', {
+                    content_name: selectedProgramName || 'General Inquiry',
+                    content_category: 'Contact Page Inquiry',
+                });
                 setSubmitStatus({ type: 'success', message: "Message sent! We'll get back to you shortly." });
                 reset();
                 setSelectedProgram("");
@@ -436,7 +443,13 @@ export default function ContactPage() {
                                 <div>
                                     <h3 className="text-[18px] font-bold text-brand-darkest mb-1">Chat with us</h3>
                                     <p className="text-[15px] text-gray-600 font-medium">
-                                        <a href="mailto:info@tarkaiedtech.com" className="hover:text-brand-accent transition-colors">info@tarkaiedtech.com</a>
+                                        <a
+                                            href="mailto:info@tarkaiedtech.com"
+                                            onClick={() => trackMetaEvent('Contact', { content_name: 'Contact Page Email', content_category: 'Email' })}
+                                            className="hover:text-brand-accent transition-colors"
+                                        >
+                                            info@tarkaiedtech.com
+                                        </a>
                                     </p>
                                 </div>
                             </div>
@@ -449,7 +462,7 @@ export default function ContactPage() {
                                     <h3 className="text-[18px] font-bold text-brand-darkest mb-1">Office Hours</h3>
                                     <p className="text-[15px] text-gray-600 font-medium mb-1">Monday to Saturday: <span className="font-bold text-gray-800">10:00 AM - 6:00 PM</span></p>
                                     <p className="text-[15px] text-gray-600 font-medium">
-                                        Phone: <a href="tel:+919712358689" className="font-bold text-brand-darkest hover:text-brand-accent transition-colors">+91 97123 58689</a>
+                                        Phone: <a href="tel:+919712358689" onClick={() => trackMetaEvent('Contact', { content_name: 'Contact Page Phone', content_category: 'Phone Call' })} className="font-bold text-brand-darkest hover:text-brand-accent transition-colors">+91 97123 58689</a>
                                     </p>
                                 </div>
                             </div>
@@ -512,6 +525,7 @@ export default function ContactPage() {
                         href="https://wa.me/919712358689?text=Hi%20TarkAI!%20I%27d%20like%20to%20book%20a%20free%20demo%20class."
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackMetaEvent('Contact', { content_name: 'Contact Page Book Free Demo WhatsApp', content_category: 'WhatsApp' })}
                         className="inline-flex items-center gap-2 bg-[#111827] text-white px-8 py-3.5 rounded-xl font-bold hover:bg-gray-800 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                     >
                         <FaWhatsapp className="text-[20px]" />

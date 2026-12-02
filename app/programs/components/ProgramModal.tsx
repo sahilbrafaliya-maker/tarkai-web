@@ -11,6 +11,7 @@ import { FaLaptopCode } from "@react-icons/all-files/fa/FaLaptopCode";
 import { FaUserTie } from "@react-icons/all-files/fa/FaUserTie";
 import { FaBriefcase } from "@react-icons/all-files/fa/FaBriefcase";
 import SuccessModal from '@/app/components/SuccessModal';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -87,6 +88,11 @@ export default function ProgramModal({ isOpen, onClose, modalType, activeProgram
             if (!res.ok) {
                 throw new Error(resData.error || 'Failed to submit enquiry.');
             }
+
+            trackMetaEvent('Lead', {
+                content_name: activeProgramTitle,
+                content_category: modalType === 'brochure' ? 'Brochure Request' : 'Program Enrollment Inquiry',
+            });
 
             // If it's a brochure request, immediately trigger the download in browser
             if (modalType === 'brochure') {

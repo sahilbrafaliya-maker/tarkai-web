@@ -10,6 +10,7 @@ import { FaBullseye } from "@react-icons/all-files/fa/FaBullseye";
 import { FaCalendarAlt } from "@react-icons/all-files/fa/FaCalendarAlt";
 import { FaTag } from "@react-icons/all-files/fa/FaTag";
 import { FaLayerGroup } from "@react-icons/all-files/fa/FaLayerGroup";
+import MetaViewContent from "@/app/components/MetaViewContent";
 
 export async function generateStaticParams() {
     return programs.map((program) => ({
@@ -126,6 +127,13 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
 
     return (
         <div className="bg-white min-h-screen">
+            <MetaViewContent
+                slug={program.slug}
+                title={program.title}
+                subtitle={program.subtitle}
+                duration={program.duration}
+                level={(program as { level?: string }).level}
+            />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}

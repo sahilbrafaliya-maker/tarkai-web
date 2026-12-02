@@ -9,6 +9,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import Link from "next/link";
 import SuccessModal from "./SuccessModal";
 import GeometricShapes from "./GeometricShapes";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 interface FAQItem {
     question: string;
@@ -82,6 +83,10 @@ export default function FAQSection() {
             const data = await res.json();
 
             if (res.ok) {
+                trackMetaEvent('Lead', {
+                    content_name: 'FAQ Question Form',
+                    content_category: 'Student Enquiry',
+                });
                 setStatus('success');
                 setFeedback(data.message || 'Question sent! We will get back to you soon.');
                 setQuestion('');
