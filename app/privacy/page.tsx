@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import TrackedContactLink from '../components/TrackedContactLink';
 
 export const metadata: Metadata = {
     title: 'Privacy Policy',
@@ -96,7 +97,7 @@ const PrivacyPage = () => {
                     <div className="bg-brand-lightest/40 p-5 rounded-2xl border border-brand-accent/10 mt-4 space-y-2 text-[14px]">
                         <p><strong>TARK AI EdTech Private Limited</strong></p>
                         <p>📍 Kyros Business Center, 404 &amp; 405, Sarthana Jakat Naka, Surat, Gujarat 395013</p>
-                        <p>📧 Email: <a href="mailto:info@tarkaiedtech.com" className="text-brand-accent hover:underline">info@tarkaiedtech.com</a></p>
+                        <p>📧 Email: <TrackedContactLink href="mailto:info@tarkaiedtech.com" trackingLabel="Privacy Policy Email" trackingCategory="Email" className="text-brand-accent hover:underline">info@tarkaiedtech.com</TrackedContactLink></p>
                         <p>📞 Phone: +91 97123 58689</p>
                     </div>
                 </div>

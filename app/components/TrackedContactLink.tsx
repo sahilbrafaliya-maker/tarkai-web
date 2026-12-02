@@ -1,15 +1,17 @@
 'use client';
 
 import React from 'react';
-import { trackMetaEvent, type MetaEventParams } from '@/lib/metaPixel';
+import { trackMetaEvent, type MetaEventParams, type MetaStandardEvent } from '@/lib/metaPixel';
 
 interface TrackedContactLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  eventName?: MetaStandardEvent;
   trackingLabel: string;
-  trackingCategory: 'WhatsApp' | 'Phone Call' | 'Email' | 'Direct Contact';
+  trackingCategory: 'WhatsApp' | 'Phone Call' | 'Email' | 'Location' | 'Direct Contact';
   trackingParams?: MetaEventParams;
 }
 
 export default function TrackedContactLink({
+  eventName = 'Contact',
   trackingLabel,
   trackingCategory,
   trackingParams,
@@ -18,7 +20,7 @@ export default function TrackedContactLink({
   ...rest
 }: TrackedContactLinkProps) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    trackMetaEvent('Contact', {
+    trackMetaEvent(eventName, {
       content_name: trackingLabel,
       content_category: trackingCategory,
       ...trackingParams,

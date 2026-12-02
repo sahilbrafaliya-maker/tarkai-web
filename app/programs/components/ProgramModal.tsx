@@ -93,6 +93,12 @@ export default function ProgramModal({ isOpen, onClose, modalType, activeProgram
                 content_name: activeProgramTitle,
                 content_category: modalType === 'brochure' ? 'Brochure Request' : 'Program Enrollment Inquiry',
             });
+            if (modalType === 'enroll') {
+                trackMetaEvent('SubmitApplication', {
+                    content_name: activeProgramTitle,
+                    content_category: 'Program Enrollment Application',
+                });
+            }
 
             // If it's a brochure request, immediately trigger the download in browser
             if (modalType === 'brochure') {

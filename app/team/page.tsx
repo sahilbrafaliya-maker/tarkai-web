@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import BackgroundText from '../components/BackgroundText';
 import PageHeader from '../components/PageHeader';
+import MetaViewContent from '../components/MetaViewContent';
 import dynamic from 'next/dynamic';
 // import { FaChartLine } from "@react-icons/all-files/fa/FaChartLine";
 // import { FaBrain } from "@react-icons/all-files/fa/FaBrain";
@@ -54,6 +55,11 @@ export default function TeamPage() {
 
     return (
         <div className="bg-white min-h-screen pb-20 relative overflow-hidden">
+            <MetaViewContent
+                slug="team"
+                title="TarkAI EdTech Faculty & Team"
+                category="Team & Faculty"
+            />
             <GeometricShapes hideTopLeftHexagon={true} hideTriangle={true} variant="team-page" />
             <PageHeader
                 badge="OUR TEAM"

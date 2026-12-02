@@ -4,6 +4,9 @@ export type MetaStandardEvent =
   | 'Lead'
   | 'Contact'
   | 'Schedule'
+  | 'SubmitApplication'
+  | 'FindLocation'
+  | 'Search'
   | 'CompleteRegistration';
 
 export interface MetaEventParams {

@@ -1,37 +1,46 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { trackMetaEvent } from '@/lib/metaPixel';
 
 interface MetaViewContentProps {
   slug: string;
   title: string;
+  category?: string;
   subtitle?: string;
   duration?: string;
   level?: string;
 }
 
+let lastViewSlug = '';
+let lastViewTimestamp = 0;
+
 export default function MetaViewContent({
   slug,
   title,
+  category,
   subtitle,
   duration,
   level,
 }: MetaViewContentProps) {
-  const lastTrackedSlugRef = useRef<string | null>(null);
-
   useEffect(() => {
-    if (!slug || lastTrackedSlugRef.current === slug) return;
-    lastTrackedSlugRef.current = slug;
+    if (!slug) return;
+    const now = Date.now();
+    // Prevent duplicate ViewContent from React Strict Mode double-mount
+    if (lastViewSlug === slug && now - lastViewTimestamp < 1500) {
+      return;
+    }
+    lastViewSlug = slug;
+    lastViewTimestamp = now;
 
     trackMetaEvent('ViewContent', {
       content_name: title,
       content_ids: [slug],
-      content_category: level || 'AI & Data Science Program',
+      content_category: category || level || 'AI & Data Science Program',
       ...(subtitle ? { program_subtitle: subtitle } : {}),
       ...(duration ? { program_duration: duration } : {}),
     });
-  }, [slug, title, subtitle, duration, level]);
+  }, [slug, title, category, subtitle, duration, level]);
 
   return null;
 }

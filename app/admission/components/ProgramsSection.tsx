@@ -2,6 +2,7 @@
 
 import React from 'react';
 import GeometricShapes from '@/app/components/GeometricShapes';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 interface ProgramsProps {
   onEnroll: () => void;
@@ -102,7 +103,13 @@ export default function ProgramsSection({ onEnroll }: ProgramsProps) {
 
               {/* Action CTA */}
               <button
-                onClick={onEnroll}
+                onClick={() => {
+                  trackMetaEvent('ViewContent', {
+                    content_name: program.title,
+                    content_category: 'Admission Demo Program CTA',
+                  });
+                  onEnroll();
+                }}
                 id={`enroll-${program.title.toLowerCase().replace(/\s+/g, '-').substring(0, 20)}`}
                 className="w-full py-2.5 sm:py-3.5 rounded-xl bg-[#00737a] hover:bg-[#005a60] text-white font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 mt-2 sm:mt-4 cursor-pointer"
               >

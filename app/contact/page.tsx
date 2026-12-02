@@ -24,6 +24,7 @@ import SuccessModal from '../components/SuccessModal';
 import GeometricShapes from "../components/GeometricShapes";
 import BackgroundText from "../components/BackgroundText";
 import PageHeader from "../components/PageHeader";
+import MetaViewContent from "../components/MetaViewContent";
 import { programs as programsData } from "@/data/programsData";
 import { trackMetaEvent } from "@/lib/metaPixel";
 
@@ -160,6 +161,11 @@ export default function ContactPage() {
 
     return (
         <div className="bg-white min-h-screen relative overflow-hidden">
+            <MetaViewContent
+                slug="contact"
+                title="Contact TarkAI EdTech"
+                category="Contact & Demo Inquiry"
+            />
             <GeometricShapes hideTopLeftHexagon={true} hideTriangle={true} variant="contact" />
             <PageHeader 
               badge="CONTACT US"

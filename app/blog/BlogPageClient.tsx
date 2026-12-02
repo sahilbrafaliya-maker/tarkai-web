@@ -4,6 +4,7 @@ import { useState } from 'react';
 import GeometricShapes from '../components/GeometricShapes';
 import BackgroundText from '../components/BackgroundText';
 import PageHeader from '../components/PageHeader';
+import MetaViewContent from '../components/MetaViewContent';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'motion/react';
@@ -35,6 +36,11 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
 
     return (
         <div className="bg-white min-h-screen pb-20 relative overflow-hidden">
+            <MetaViewContent
+                slug="blog-listing"
+                title="TarkAI Blog & Insights"
+                category="Blog"
+            />
             <GeometricShapes hideTopLeftHexagon={true} hideTriangle={true} variant="page-background" />
             <PageHeader 
                 badge="OUR BLOG"

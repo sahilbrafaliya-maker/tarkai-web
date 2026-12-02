@@ -11,6 +11,7 @@ import { FaChartLine } from "@react-icons/all-files/fa/FaChartLine";
 import { FaUsers } from "@react-icons/all-files/fa/FaUsers";
 import ScrollToTop from "./components/ScrollToTop";
 import TrackedContactLink from "./components/TrackedContactLink";
+import MetaViewContent from "./components/MetaViewContent";
 import dynamic from "next/dynamic";
 
 const HomeWaypoints = dynamic(() => import("./components/HomeWaypoints"));
@@ -100,6 +101,11 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <MetaViewContent
+        slug="home"
+        title="TARK AI EdTech Home"
+        category="Landing Page"
+      />
       {/* Old Hero Section */}
       <section className="relative bg-linear-to-b from-white to-[#E8F8F8] min-h-[80vh] flex items-center justify-center overflow-hidden pt-20 sm:pt-24 pb-10 md:pb-18 lg:pb-26">
 
@@ -163,16 +169,19 @@ export default async function Home() {
       <section className="bg-brand-darkest text-white py-5 border-t border-brand-accent/20" aria-label="Contact and location information">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-10 text-sm">
-            <a
+            <TrackedContactLink
               href="https://maps.google.com/?q=Kyros+Business+Center+Sarthana+Jakat+Naka+Surat+Gujarat"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-brand-light/80 hover:text-white transition-colors"
               id="address-map-link"
+              eventName="FindLocation"
+              trackingLabel="Home Surat Campus Google Maps"
+              trackingCategory="Location"
             >
               <FaMapMarkerAlt className="text-brand-accent shrink-0" aria-hidden="true" focusable="false" />
               <span>Kyros Business Center, 404 &amp; 405, Sarthana Jakat Naka, Surat 395013</span>
-            </a>
+            </TrackedContactLink>
             <span className="hidden md:block text-brand-accent/30">|</span>
             <TrackedContactLink
               href="tel:+919712358689"

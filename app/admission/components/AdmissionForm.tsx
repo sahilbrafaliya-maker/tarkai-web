@@ -306,6 +306,10 @@ export default function AdmissionForm() {
         content_name: data.demoSession || data.courseInterested,
         content_category: 'Free 3-Day Demo Class',
       });
+      trackMetaEvent('SubmitApplication', {
+        content_name: data.courseInterested,
+        content_category: 'Admission & Demo Application',
+      });
 
       setApplicationId(result.applicationId);
       setSubmittedName(data.fullName);
