@@ -80,6 +80,7 @@ export default function DiwaliOfferPopup() {
       return;
     }
 
+    if (isSubmitting) return;
     setIsSubmitting(true);
     const targetEmail = email.trim();
 
@@ -91,28 +92,23 @@ export default function DiwaliOfferPopup() {
       });
 
       const data = await res.json();
-      if (!res.ok && data.error) {
-        setErrorMessage(data.error);
+      if (!res.ok) {
+        setErrorMessage(data.error || "Unable to register right now. Please try again.");
         setIsSubmitting(false);
         return;
       }
 
-      if (res.ok) {
-        trackMetaEvent("Lead", {
-          content_name: "Diwali 10% Offer Popup",
-          content_category: "Promotional Offer Enquiry",
-        });
-      }
+      trackMetaEvent("Subscribe", {
+        content_name: "Diwali 10% Offer Popup",
+        content_category: "Newsletter",
+      });
 
       setSubmittedEmail(targetEmail);
       setIsSubmitted(true);
       fireFestiveConfetti();
     } catch (err) {
       console.warn("Subscription request error:", err);
-      // Fallback graceful confirmation
-      setSubmittedEmail(targetEmail);
-      setIsSubmitted(true);
-      fireFestiveConfetti();
+      setErrorMessage("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

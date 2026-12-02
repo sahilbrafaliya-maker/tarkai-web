@@ -26,24 +26,26 @@ export async function POST(request: Request) {
 
     const cleanEmail = email.toLowerCase().trim();
 
-    // 1. Persist subscriber in MongoDB (asynchronously so DB latency doesn't block email delivery)
-    const dbPromise = (async () => {
-      try {
-        await dbConnect();
-        await NewsletterSubscriber.findOneAndUpdate(
-          { email: cleanEmail },
-          { 
-            email: cleanEmail,
-            source,
-            promoCode: '10%_DIWALI_OFFER',
-            updatedAt: new Date()
-          },
-          { upsert: true, new: true }
-        );
-      } catch (dbErr) {
-        console.warn('Database note: Failed to persist subscriber:', dbErr);
-      }
-    })();
+    // 1. Persist subscriber in MongoDB synchronously before responding/tracking
+    try {
+      await dbConnect();
+      await NewsletterSubscriber.findOneAndUpdate(
+        { email: cleanEmail },
+        {
+          email: cleanEmail,
+          source,
+          promoCode: '10%_DIWALI_OFFER',
+          updatedAt: new Date()
+        },
+        { upsert: true, new: true }
+      );
+    } catch {
+      console.error('[Newsletter API] MongoDB persistence failed');
+      return NextResponse.json(
+        { error: 'Unable to save subscription right now. Please try again.' },
+        { status: 500 }
+      );
+    }
 
     // 2. Configure Nodemailer Transporter with explicit timeouts
     const smtpPort = parseInt((process.env.SMTP_PORT || '587').trim(), 10);
@@ -152,15 +154,14 @@ https://tarkaiedtech.com
       text: `A new visitor claimed the Diwali 10% discount:\n\nEmail: ${cleanEmail}\nSource: ${source}\nDate: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
     };
 
-    // 5. Send emails in parallel
-    const [userMailResult, adminMailResult] = await Promise.allSettled([
+    // 5. Send emails in parallel (non-fatal if SMTP fails after DB persistence)
+    const [userMailResult] = await Promise.allSettled([
       transporter.sendMail(userMailOptions),
       adminEmails.length > 0 ? transporter.sendMail(adminMailOptions) : Promise.resolve(),
-      dbPromise
     ]);
 
-    let userMailSuccess = userMailResult.status === 'fulfilled';
-    let userMailError = userMailResult.status === 'rejected' ? String(userMailResult.reason) : null;
+    const userMailSuccess = userMailResult.status === 'fulfilled';
+    const userMailError = userMailResult.status === 'rejected' ? String(userMailResult.reason) : null;
 
     if (!userMailSuccess) {
       console.error('Failed to send email to student:', userMailError);

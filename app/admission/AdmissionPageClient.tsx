@@ -9,7 +9,6 @@ import ProgramsSection from '@/app/admission/components/ProgramsSection';
 import FAQSection from '@/app/admission/components/FAQSection';
 import FloatingWidgets from '@/app/admission/components/FloatingWidgets';
 import PageHeader from '@/app/components/PageHeader';
-import MetaViewContent from '@/app/components/MetaViewContent';
 
 export default function AdmissionPageClient() {
   const formRef = useRef<HTMLDivElement>(null);
@@ -20,11 +19,6 @@ export default function AdmissionPageClient() {
 
   return (
     <main className="min-h-screen bg-[#edf2f6] text-[#0f172a] overflow-x-hidden font-sans">
-      <MetaViewContent
-        slug="admission-free-demo"
-        title="AI & Data Science Admissions & Free 3-Day Demo"
-        category="Admissions"
-      />
       <PageHeader 
         badge="ADMISSION"
         title={

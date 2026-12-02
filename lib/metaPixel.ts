@@ -5,6 +5,7 @@ export type MetaStandardEvent =
   | 'Contact'
   | 'Schedule'
   | 'SubmitApplication'
+  | 'Subscribe'
   | 'FindLocation'
   | 'Search'
   | 'CompleteRegistration';
@@ -17,10 +18,14 @@ export interface MetaEventParams {
   [key: string]: string | number | boolean | string[] | undefined;
 }
 
+export interface MetaTrackOptions {
+  eventID?: string;
+}
+
 type FbqFunction = {
   (command: 'init', pixelId: string): void;
-  (command: 'track', eventName: MetaStandardEvent | string, params?: MetaEventParams): void;
-  (command: 'trackCustom', eventName: string, params?: MetaEventParams): void;
+  (command: 'track', eventName: MetaStandardEvent | string, params?: MetaEventParams, options?: MetaTrackOptions): void;
+  (command: 'trackCustom', eventName: string, params?: MetaEventParams, options?: MetaTrackOptions): void;
   (command: 'consent', action: 'grant' | 'revoke'): void;
   callMethod?: (...args: unknown[]) => void;
   queue?: unknown[];
@@ -41,7 +46,41 @@ declare global {
 export const META_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID || '').trim();
 
 const CONSENT_STORAGE_KEY = 'tarkai_cookie_consent';
-const pendingEvents: Array<{ eventName: MetaStandardEvent; params?: MetaEventParams }> = [];
+const pendingEvents: Array<{
+  eventName: MetaStandardEvent;
+  params?: MetaEventParams;
+  options?: MetaTrackOptions;
+}> = [];
+
+/**
+ * Generates a unique event_id for browser/server Meta event deduplication.
+ */
+export function generateMetaEventId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `trk_${crypto.randomUUID()}`;
+  }
+  return `trk_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+}
+
+/**
+ * Reads Meta _fbp and _fbc cookies (if present and consent granted) for CAPI matching.
+ */
+export function getMetaBrowserCookies(): { fbp?: string; fbc?: string } {
+  if (typeof document === 'undefined' || !hasMetaConsent()) {
+    return {};
+  }
+  try {
+    const cookies = document.cookie.split(';').map((c) => c.trim());
+    const fbpCookie = cookies.find((c) => c.startsWith('_fbp='));
+    const fbcCookie = cookies.find((c) => c.startsWith('_fbc='));
+    return {
+      ...(fbpCookie ? { fbp: decodeURIComponent(fbpCookie.slice(5)) } : {}),
+      ...(fbcCookie ? { fbc: decodeURIComponent(fbcCookie.slice(5)) } : {}),
+    };
+  } catch {
+    return {};
+  }
+}
 
 export function isMetaPixelConfigured(): boolean {
   return META_PIXEL_ID.length > 0;
@@ -119,7 +158,9 @@ export function flushPendingMetaEvents(): void {
     const item = pendingEvents.shift();
     if (!item) continue;
     try {
-      if (item.params) {
+      if (item.options?.eventID) {
+        window.fbq('track', item.eventName, item.params || {}, item.options);
+      } else if (item.params) {
         window.fbq('track', item.eventName, item.params);
       } else {
         window.fbq('track', item.eventName);
@@ -134,20 +175,26 @@ export function flushPendingMetaEvents(): void {
  * Reusable Meta Pixel standard event helper.
  * Safe when Pixel ID is missing, blocked by ad-blockers, or called during SSR.
  */
-export function trackMetaEvent(eventName: MetaStandardEvent, params?: MetaEventParams): void {
+export function trackMetaEvent(
+  eventName: MetaStandardEvent,
+  params?: MetaEventParams,
+  options?: MetaTrackOptions
+): void {
   if (typeof window === 'undefined' || !isMetaPixelConfigured() || !hasMetaConsent()) {
     return;
   }
 
   try {
     if (typeof window.fbq === 'function' && window.__tarkaiMetaPixelInitialized) {
-      if (params) {
+      if (options?.eventID) {
+        window.fbq('track', eventName, params || {}, options);
+      } else if (params) {
         window.fbq('track', eventName, params);
       } else {
         window.fbq('track', eventName);
       }
     } else {
-      pendingEvents.push({ eventName, params });
+      pendingEvents.push({ eventName, params, options });
     }
   } catch {
     // Never break application flow if tracking fails or is blocked

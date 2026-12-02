@@ -11,7 +11,12 @@ import { FaLaptopCode } from "@react-icons/all-files/fa/FaLaptopCode";
 import { FaUserTie } from "@react-icons/all-files/fa/FaUserTie";
 import { FaBriefcase } from "@react-icons/all-files/fa/FaBriefcase";
 import SuccessModal from '@/app/components/SuccessModal';
-import { trackMetaEvent } from '@/lib/metaPixel';
+import {
+    generateMetaEventId,
+    getMetaBrowserCookies,
+    hasMetaConsent,
+    trackMetaEvent,
+} from '@/lib/metaPixel';
 
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -65,8 +70,13 @@ export default function ProgramModal({ isOpen, onClose, modalType, activeProgram
     });
 
     const onSubmit = async (data: ProgramFormData) => {
+        if (isSubmitting) return;
         setIsSubmitting(true);
         setToastMessage(null);
+
+        const eventId = generateMetaEventId();
+        const { fbp, fbc } = getMetaBrowserCookies();
+        const trackingConsent = hasMetaConsent();
 
         try {
             const res = await fetch('/api/inquiry', {
@@ -80,6 +90,11 @@ export default function ProgramModal({ isOpen, onClose, modalType, activeProgram
                     program: activeProgramTitle,
                     type: modalType,
                     brochureUrl: activeBrochureUrl,
+                    eventId,
+                    fbp,
+                    fbc,
+                    eventSourceUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+                    trackingConsent,
                 }),
             });
 
@@ -89,15 +104,15 @@ export default function ProgramModal({ isOpen, onClose, modalType, activeProgram
                 throw new Error(resData.error || 'Failed to submit enquiry.');
             }
 
-            trackMetaEvent('Lead', {
-                content_name: activeProgramTitle,
-                content_category: modalType === 'brochure' ? 'Brochure Request' : 'Program Enrollment Inquiry',
-            });
-            if (modalType === 'enroll') {
-                trackMetaEvent('SubmitApplication', {
-                    content_name: activeProgramTitle,
-                    content_category: 'Program Enrollment Application',
-                });
+            if (!resData.duplicate) {
+                trackMetaEvent(
+                    'Lead',
+                    {
+                        content_name: activeProgramTitle,
+                        content_category: modalType === 'brochure' ? 'Brochure Request' : 'Program Enrollment Inquiry',
+                    },
+                    { eventID: resData.eventId || eventId }
+                );
             }
 
             // If it's a brochure request, immediately trigger the download in browser

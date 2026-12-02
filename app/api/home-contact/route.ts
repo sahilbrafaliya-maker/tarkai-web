@@ -1,14 +1,86 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import dbConnect from '@/lib/mongodb';
+import EnquiryLead from '@/models/EnquiryLead';
+import { validateFullName, validateEmailAddress } from '@/lib/securityValidation';
+import {
+    generateServerMetaEventId,
+    isValidMetaEventId,
+    sendMetaCapiEvent,
+    splitFullName,
+} from '@/lib/metaCapi';
 
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { name, email, message } = body;
+        const {
+            name,
+            email,
+            message,
+            eventId: rawEventId,
+            fbp,
+            fbc,
+            eventSourceUrl,
+            trackingConsent,
+        } = body;
 
-        // Basic Validation
+        if (rawEventId !== undefined && rawEventId !== null && !isValidMetaEventId(rawEventId)) {
+            return NextResponse.json({ error: 'Invalid tracking event identifier.' }, { status: 400 });
+        }
+        const eventId = isValidMetaEventId(rawEventId)
+            ? rawEventId.trim()
+            : generateServerMetaEventId();
+
+        // Validation
         if (!name || !email || !message) {
             return NextResponse.json({ error: 'All fields are required.' }, { status: 400 });
+        }
+
+        const nameVal = validateFullName(name);
+        if (!nameVal.isValid) {
+            return NextResponse.json({ error: nameVal.error || 'Please enter a valid name.' }, { status: 400 });
+        }
+
+        const emailVal = validateEmailAddress(email);
+        if (!emailVal.isValid) {
+            return NextResponse.json({ error: emailVal.error || 'Please enter a valid email address.' }, { status: 400 });
+        }
+
+        // Persist in MongoDB with eventId idempotency
+        let savedLeadId: unknown = null;
+        try {
+            await dbConnect();
+            const existing = await EnquiryLead.findOne({ eventId }).lean();
+            if (existing) {
+                return NextResponse.json(
+                    { success: true, duplicate: true, message: 'Message already recorded!', eventId },
+                    { status: 200 }
+                );
+            }
+
+            const created = await EnquiryLead.create({
+                eventId,
+                source: 'home_contact',
+                name: String(name).trim(),
+                email: String(email).trim().toLowerCase(),
+                message: String(message).trim(),
+                capiStatus: 'pending',
+                emailStatus: 'pending',
+            });
+            savedLeadId = created._id;
+        } catch (dbErr: unknown) {
+            const mongoErr = dbErr as { code?: number };
+            if (mongoErr?.code === 11000) {
+                return NextResponse.json(
+                    { success: true, duplicate: true, message: 'Message already recorded!', eventId },
+                    { status: 200 }
+                );
+            }
+            console.error('[Home Contact API] MongoDB persistence failed');
+            return NextResponse.json(
+                { error: 'Failed to save your message. Please try again later.' },
+                { status: 500 }
+            );
         }
 
         // Configure Nodemailer Transporter
@@ -47,8 +119,6 @@ export async function POST(request: Request) {
             `,
         };
 
-        await transporter.sendMail(adminMailOptions);
-
         // 2. Send Auto-Reply to User
         const userMailOptions = {
             from: `"TarkAI Team" <${process.env.EMAIL_USER}>`,
@@ -77,9 +147,55 @@ export async function POST(request: Request) {
             `,
         };
 
-        await transporter.sendMail(userMailOptions);
+        let emailStatus: 'sent' | 'failed' = 'failed';
+        try {
+            await transporter.sendMail(adminMailOptions);
+            await transporter.sendMail(userMailOptions);
+            emailStatus = 'sent';
+        } catch {
+            console.error('[Home Contact API] Email delivery failed (enquiry remains saved)');
+        }
 
-        return NextResponse.json({ success: true, message: 'Message sent successfully!' }, { status: 200 });
+        const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+            request.headers.get('x-real-ip') || undefined;
+        const { firstName, lastName } = splitFullName(String(name));
+        const capiResult = await sendMetaCapiEvent({
+            eventName: 'Lead',
+            eventId,
+            eventSourceUrl: eventSourceUrl || request.headers.get('referer') || 'https://tarkaiedtech.com/',
+            trackingConsent,
+            userData: {
+                email: String(email).trim().toLowerCase(),
+                firstName,
+                lastName,
+                clientIpAddress: ip,
+                clientUserAgent: request.headers.get('user-agent') || undefined,
+                fbp: fbp || undefined,
+                fbc: fbc || undefined,
+            },
+            customData: {
+                content_name: 'Home Contact Form',
+                content_category: 'Contact Inquiry',
+            },
+        });
+
+        if (savedLeadId) {
+            await EnquiryLead.updateOne(
+                { _id: savedLeadId },
+                { emailStatus, capiStatus: capiResult.status }
+            ).catch(() => {});
+        }
+
+        return NextResponse.json(
+            {
+                success: true,
+                message: 'Message sent successfully!',
+                eventId,
+                capiStatus: capiResult.status,
+                emailStatus,
+            },
+            { status: 200 }
+        );
 
     } catch (error) {
         console.error('Email send error:', error);

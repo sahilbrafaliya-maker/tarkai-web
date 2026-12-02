@@ -9,7 +9,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import Link from "next/link";
 import SuccessModal from "./SuccessModal";
 import GeometricShapes from "./GeometricShapes";
-import { trackMetaEvent } from "@/lib/metaPixel";
+import { generateMetaEventId, trackMetaEvent } from "@/lib/metaPixel";
 
 interface FAQItem {
     question: string;
@@ -70,23 +70,28 @@ export default function FAQSection() {
             return;
         }
 
+        if (status === 'loading') return;
         setStatus('loading');
         setFeedback('');
+
+        const eventId = generateMetaEventId();
 
         try {
             const res = await fetch('/api/faq-question', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ question, mobile: mobileTrimmed }),
+                body: JSON.stringify({ question, mobile: mobileTrimmed, eventId }),
             });
 
             const data = await res.json();
 
             if (res.ok) {
-                trackMetaEvent('Lead', {
-                    content_name: 'FAQ Question Form',
-                    content_category: 'Student Enquiry',
-                });
+                if (!data.duplicate) {
+                    trackMetaEvent('Contact', {
+                        content_name: 'FAQ Question Form',
+                        content_category: 'FAQ Question',
+                    });
+                }
                 setStatus('success');
                 setFeedback(data.message || 'Question sent! We will get back to you soon.');
                 setQuestion('');

@@ -1,6 +1,14 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import dbConnect from '@/lib/mongodb';
+import EnquiryLead from '@/models/EnquiryLead';
 import { validateFullName, validateEmailAddress, validateMobileNumber } from '@/lib/securityValidation';
+import {
+    generateServerMetaEventId,
+    isValidMetaEventId,
+    sendMetaCapiEvent,
+    splitFullName,
+} from '@/lib/metaCapi';
 
 // Simple in-memory rate limiting (max 5 requests per minute per IP)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
@@ -37,7 +45,30 @@ export async function POST(request: Request) {
         }
 
         const data = await request.json();
-        const { name, email, phone, branch, program, type, brochureUrl } = data;
+        const {
+            name,
+            email,
+            phone,
+            branch,
+            program,
+            type,
+            brochureUrl,
+            eventId: rawEventId,
+            fbp,
+            fbc,
+            eventSourceUrl,
+            trackingConsent,
+        } = data;
+
+        if (rawEventId !== undefined && rawEventId !== null && !isValidMetaEventId(rawEventId)) {
+            return NextResponse.json(
+                { error: 'Invalid tracking event identifier.' },
+                { status: 400 }
+            );
+        }
+        const eventId = isValidMetaEventId(rawEventId)
+            ? rawEventId.trim()
+            : generateServerMetaEventId();
 
         // Basic presence validation
         if (!name || !email || !phone || !program || !type) {
@@ -78,6 +109,55 @@ export async function POST(request: Request) {
         };
         const resolvedBrochurePath = brochureUrl || brochureMap[cleanProgram] || '/TarkAI Edtech Brochure.pdf';
         const brochureDownloadUrl = `https://tarkaiedtech.com${encodeURI(resolvedBrochurePath)}`;
+
+        // Persist in MongoDB with eventId idempotency
+        const source = type === 'brochure' ? 'program_brochure' : 'program_enroll';
+        let savedLeadId: unknown = null;
+        try {
+            await dbConnect();
+            const existing = await EnquiryLead.findOne({ eventId }).lean();
+            if (existing) {
+                return NextResponse.json(
+                    {
+                        message: 'Inquiry already recorded',
+                        duplicate: true,
+                        eventId,
+                        brochureUrl: type === 'brochure' ? resolvedBrochurePath : undefined,
+                    },
+                    { status: 200 }
+                );
+            }
+
+            const created = await EnquiryLead.create({
+                eventId,
+                source,
+                name: cleanName,
+                email: cleanEmail,
+                phone: cleanPhone,
+                program: cleanProgram,
+                capiStatus: 'pending',
+                emailStatus: 'pending',
+            });
+            savedLeadId = created._id;
+        } catch (dbErr: unknown) {
+            const mongoErr = dbErr as { code?: number };
+            if (mongoErr?.code === 11000) {
+                return NextResponse.json(
+                    {
+                        message: 'Inquiry already recorded',
+                        duplicate: true,
+                        eventId,
+                        brochureUrl: type === 'brochure' ? resolvedBrochurePath : undefined,
+                    },
+                    { status: 200 }
+                );
+            }
+            console.error('[Inquiry API] MongoDB persistence failed');
+            return NextResponse.json(
+                { error: 'Failed to save your enquiry. Please try again later.' },
+                { status: 500 }
+            );
+        }
 
         // Configure Nodemailer Transporter
         const transporter = nodemailer.createTransport({
@@ -125,16 +205,17 @@ Brochure: ${resolvedBrochurePath}
             `,
         };
 
-        // Send Admin Notification Email
-        await transporter.sendMail(mailOptions);
+        let emailStatus: 'sent' | 'failed' = 'failed';
+        try {
+            await transporter.sendMail(mailOptions);
 
-        // If it's a brochure request, send the brochure to the user
-        if (type === 'brochure') {
-            const userMailOptions = {
-                from: `"TarkAI EdTech" <${process.env.EMAIL_USER}>`,
-                to: cleanEmail,
-                subject: `Your TarkAI EdTech Brochure - ${cleanProgram}`,
-                text: `
+            // If it's a brochure request, send the brochure to the user
+            if (type === 'brochure') {
+                const userMailOptions = {
+                    from: `"TarkAI EdTech" <${process.env.EMAIL_USER}>`,
+                    to: cleanEmail,
+                    subject: `Your TarkAI EdTech Brochure - ${cleanProgram}`,
+                    text: `
 Hi ${cleanName},
 
 Thank you for your interest in TarkAI EdTech!
@@ -147,7 +228,7 @@ If you have any questions, feel free to reply to this email or contact us at +91
 Best regards,
 TarkAI EdTech Team
                 `,
-                html: `
+                    html: `
                     <div style="font-family: Arial, sans-serif; padding: 30px; color: #333; max-width: 600px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff; text-align: center;">
                         <h2 style="color: #186474; margin-top: 0;">Hi ${cleanName},</h2>
                         <p style="font-size: 16px; margin: 15px 0;">Thank you for your interest in the <strong>${cleanProgram}</strong> program at TarkAI EdTech!</p>
@@ -158,14 +239,14 @@ TarkAI EdTech Team
                         <p style="font-size: 12px; color: #64748b; margin-bottom: 0;">Best regards,<br>TarkAI EdTech Team</p>
                     </div>
                 `,
-            };
-            await transporter.sendMail(userMailOptions);
-        } else if (type === 'enroll') {
-            const enrollMailOptions = {
-                from: `"TarkAI EdTech" <${process.env.EMAIL_USER}>`,
-                to: cleanEmail,
-                subject: `Application Received - ${cleanProgram} at TarkAI EdTech`,
-                text: `
+                };
+                await transporter.sendMail(userMailOptions);
+            } else if (type === 'enroll') {
+                const enrollMailOptions = {
+                    from: `"TarkAI EdTech" <${process.env.EMAIL_USER}>`,
+                    to: cleanEmail,
+                    subject: `Application Received - ${cleanProgram} at TarkAI EdTech`,
+                    text: `
 Hi ${cleanName},
 
 Thank you for applying to the ${cleanProgram} program at TarkAI EdTech!
@@ -177,7 +258,7 @@ If you have any immediate questions, feel free to reply to this email or call us
 Best regards,
 TarkAI EdTech Team
                 `,
-                html: `
+                    html: `
                     <div style="font-family: Arial, sans-serif; padding: 30px; color: #333; max-width: 600px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff; text-align: center;">
                         <h2 style="color: #186474; margin-top: 0;">Hi ${cleanName},</h2>
                         <p style="font-size: 16px; margin: 15px 0;">Thank you for applying to the <strong>${cleanProgram}</strong> program at TarkAI EdTech!</p>
@@ -187,13 +268,49 @@ TarkAI EdTech Team
                         <p style="font-size: 12px; color: #64748b; margin-bottom: 0;">Best regards,<br>TarkAI EdTech Team</p>
                     </div>
                 `,
-            };
-            await transporter.sendMail(enrollMailOptions);
+                };
+                await transporter.sendMail(enrollMailOptions);
+            }
+            emailStatus = 'sent';
+        } catch {
+            console.error('[Inquiry API] Email delivery failed (enquiry remains saved)');
         }
 
-        return NextResponse.json({ 
+        const { firstName, lastName } = splitFullName(cleanName);
+        const capiResult = await sendMetaCapiEvent({
+            eventName: 'Lead',
+            eventId,
+            eventSourceUrl: eventSourceUrl || request.headers.get('referer') || 'https://tarkaiedtech.com/programs',
+            trackingConsent,
+            userData: {
+                email: cleanEmail,
+                phone: cleanPhone,
+                firstName,
+                lastName,
+                clientIpAddress: ip,
+                clientUserAgent: request.headers.get('user-agent') || undefined,
+                fbp: fbp || undefined,
+                fbc: fbc || undefined,
+            },
+            customData: {
+                content_name: cleanProgram,
+                content_category: type === 'brochure' ? 'Brochure Request' : 'Program Enrollment Inquiry',
+            },
+        });
+
+        if (savedLeadId) {
+            await EnquiryLead.updateOne(
+                { _id: savedLeadId },
+                { emailStatus, capiStatus: capiResult.status }
+            ).catch(() => {});
+        }
+
+        return NextResponse.json({
             message: 'Inquiry processed successfully',
-            brochureUrl: type === 'brochure' ? resolvedBrochurePath : undefined 
+            brochureUrl: type === 'brochure' ? resolvedBrochurePath : undefined,
+            eventId,
+            capiStatus: capiResult.status,
+            emailStatus,
         }, { status: 200 });
     } catch (error) {
         console.error('Inquiry send error:', error);

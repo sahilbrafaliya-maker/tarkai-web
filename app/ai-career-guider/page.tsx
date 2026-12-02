@@ -3,7 +3,6 @@ import Link from "next/link";
 import { FaBrain } from "@react-icons/all-files/fa/FaBrain";
 import { FaChartLine } from "@react-icons/all-files/fa/FaChartLine";
 import { FaMapMarkedAlt } from "@react-icons/all-files/fa/FaMapMarkedAlt";
-import MetaViewContent from "../components/MetaViewContent";
 
 export const metadata: Metadata = {
     title: "AI Career Guidance Portal & Roadmaps",
@@ -17,11 +16,6 @@ export const metadata: Metadata = {
 export default function AICareerGuiderPage() {
     return (
         <div className="min-h-screen bg-white">
-            <MetaViewContent
-                slug="ai-career-guider"
-                title="AI Career Guidance Portal"
-                category="Career Guidance"
-            />
             {/* Hero Section */}
             <section className="relative pt-32 pb-20 bg-brand-lightest overflow-hidden">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">

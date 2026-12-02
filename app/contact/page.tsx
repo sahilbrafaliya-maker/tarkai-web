@@ -24,9 +24,13 @@ import SuccessModal from '../components/SuccessModal';
 import GeometricShapes from "../components/GeometricShapes";
 import BackgroundText from "../components/BackgroundText";
 import PageHeader from "../components/PageHeader";
-import MetaViewContent from "../components/MetaViewContent";
 import { programs as programsData } from "@/data/programsData";
-import { trackMetaEvent } from "@/lib/metaPixel";
+import {
+    generateMetaEventId,
+    getMetaBrowserCookies,
+    hasMetaConsent,
+    trackMetaEvent,
+} from "@/lib/metaPixel";
 
 const ContactSchema = z.object({
     firstName: z.string().optional(),
@@ -122,8 +126,13 @@ export default function ContactPage() {
     }, []);
 
     const onSubmit = async (data: ContactFormData) => {
+        if (isSubmitting) return;
         setIsSubmitting(true);
         setSubmitStatus({ type: null, message: "" });
+
+        const eventId = generateMetaEventId();
+        const { fbp, fbc } = getMetaBrowserCookies();
+        const trackingConsent = hasMetaConsent();
 
         try {
             const selectedProgramName = programs.find(p => p.id === selectedProgram)?.name || selectedProgram;
@@ -135,17 +144,28 @@ export default function ContactPage() {
                 },
                 body: JSON.stringify({
                     ...data,
-                    program: selectedProgramName
+                    program: selectedProgramName,
+                    eventId,
+                    fbp,
+                    fbc,
+                    eventSourceUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+                    trackingConsent,
                 }),
             });
 
             const resData = await response.json();
 
             if (response.ok) {
-                trackMetaEvent('Lead', {
-                    content_name: selectedProgramName || 'General Inquiry',
-                    content_category: 'Contact Page Inquiry',
-                });
+                if (!resData.duplicate) {
+                    trackMetaEvent(
+                        'Lead',
+                        {
+                            content_name: selectedProgramName || 'General Inquiry',
+                            content_category: 'Contact Page Inquiry',
+                        },
+                        { eventID: resData.eventId || eventId }
+                    );
+                }
                 setSubmitStatus({ type: 'success', message: "Message sent! We'll get back to you shortly." });
                 reset();
                 setSelectedProgram("");
@@ -161,11 +181,6 @@ export default function ContactPage() {
 
     return (
         <div className="bg-white min-h-screen relative overflow-hidden">
-            <MetaViewContent
-                slug="contact"
-                title="Contact TarkAI EdTech"
-                category="Contact & Demo Inquiry"
-            />
             <GeometricShapes hideTopLeftHexagon={true} hideTriangle={true} variant="contact" />
             <PageHeader 
               badge="CONTACT US"

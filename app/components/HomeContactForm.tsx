@@ -7,7 +7,12 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import SuccessModal from "./SuccessModal";
-import { trackMetaEvent } from "@/lib/metaPixel";
+import {
+  generateMetaEventId,
+  getMetaBrowserCookies,
+  hasMetaConsent,
+  trackMetaEvent,
+} from "@/lib/metaPixel";
 
 const ContactSchema = z.object({
   name: z.string().min(1, "This field is required."),
@@ -37,23 +42,41 @@ export default function HomeContactForm() {
   });
 
   const onSubmit = async (data: ContactFormData) => {
+    if (status === 'loading') return;
     setStatus('loading');
     setFeedback('');
+
+    const eventId = generateMetaEventId();
+    const { fbp, fbc } = getMetaBrowserCookies();
+    const trackingConsent = hasMetaConsent();
 
     try {
       const res = await fetch('/api/home-contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          eventId,
+          fbp,
+          fbc,
+          eventSourceUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+          trackingConsent,
+        }),
       });
 
       const resData = await res.json();
 
       if (res.ok) {
-        trackMetaEvent('Lead', {
-          content_name: 'Home Contact Form',
-          content_category: 'Contact Inquiry',
-        });
+        if (!resData.duplicate) {
+          trackMetaEvent(
+            'Lead',
+            {
+              content_name: 'Home Contact Form',
+              content_category: 'Contact Inquiry',
+            },
+            { eventID: resData.eventId || eventId }
+          );
+        }
         setStatus('success');
         setFeedback(resData.message || 'Message sent successfully!');
         reset();

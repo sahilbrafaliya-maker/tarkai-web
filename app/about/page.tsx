@@ -8,7 +8,6 @@ import BackgroundText from '../components/BackgroundText';
 import PageHeader from '../components/PageHeader';
 import GeometricShapes from '../components/GeometricShapes';
 import CallToActionVideo from '../components/CallToActionVideo';
-import MetaViewContent from '../components/MetaViewContent';
 
 export const metadata: Metadata = {
     title: "About Us | Leading AI Institute in Surat",
@@ -21,11 +20,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
     return (
         <div className="bg-white min-h-screen pb-20 relative overflow-hidden">
-            <MetaViewContent
-                slug="about"
-                title="About TarkAI EdTech"
-                category="About Institute"
-            />
             <GeometricShapes hideTopLeftHexagon={true} hideTriangle={true} variant="about-page" />
             
             {/* New Hero Section with Video */}

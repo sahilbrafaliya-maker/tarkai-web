@@ -8,7 +8,12 @@ import { motion, AnimatePresence } from 'motion/react';
 import { validateFullName, validateEmailAddress, validateMobileNumber } from '@/lib/securityValidation';
 import { FaExclamationCircle } from "@react-icons/all-files/fa/FaExclamationCircle";
 import SuccessModal from '../../components/SuccessModal';
-import { trackMetaEvent } from '@/lib/metaPixel';
+import {
+  generateMetaEventId,
+  getMetaBrowserCookies,
+  hasMetaConsent,
+  trackMetaEvent,
+} from '@/lib/metaPixel';
 
 // ─── Validation Schema ────────────────────────────────────────────────────────
 const FormSchema = z.object({
@@ -256,14 +261,24 @@ export default function AdmissionForm() {
   };
 
   const onSubmit = async (data: FormData) => {
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setSubmitError(null);
+
+    const eventId = generateMetaEventId();
+    const { fbp, fbc } = getMetaBrowserCookies();
+    const trackingConsent = hasMetaConsent();
 
     try {
       const recaptchaToken = await executeRecaptcha();
       const payload = {
         ...data,
         recaptchaToken: recaptchaToken || undefined,
+        eventId,
+        fbp,
+        fbc,
+        eventSourceUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+        trackingConsent,
       };
 
       // Direct client-side backup push to Google Apps Script (no-cors mode)
@@ -298,18 +313,16 @@ export default function AdmissionForm() {
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Submission failed');
 
-      trackMetaEvent('Lead', {
-        content_name: data.courseInterested,
-        content_category: 'Admission & Demo Form',
-      });
-      trackMetaEvent('Schedule', {
-        content_name: data.demoSession || data.courseInterested,
-        content_category: 'Free 3-Day Demo Class',
-      });
-      trackMetaEvent('SubmitApplication', {
-        content_name: data.courseInterested,
-        content_category: 'Admission & Demo Application',
-      });
+      if (!result.duplicate) {
+        trackMetaEvent(
+          'Lead',
+          {
+            content_name: data.courseInterested,
+            content_category: 'Admission & Demo Form',
+          },
+          { eventID: result.eventId || eventId }
+        );
+      }
 
       setApplicationId(result.applicationId);
       setSubmittedName(data.fullName);

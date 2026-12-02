@@ -13,7 +13,6 @@ import { FaLinkedin } from "@react-icons/all-files/fa/FaLinkedin";
 import { FaTwitter } from "@react-icons/all-files/fa/FaTwitter";
 import { FaTimes } from "@react-icons/all-files/fa/FaTimes";
 import GeometricShapes from '@/app/components/GeometricShapes';
-import MetaViewContent from '@/app/components/MetaViewContent';
 
 interface Blog {
     _id: string;
@@ -94,11 +93,6 @@ export default function BlogDetailClient({ blog, otherPosts }: BlogDetailClientP
 
     return (
         <div className="min-h-screen bg-white relative overflow-hidden">
-            <MetaViewContent
-                slug={blog.slug || String(blog.id)}
-                title={blog.title}
-                category={displayTag || 'Blog Article'}
-            />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}

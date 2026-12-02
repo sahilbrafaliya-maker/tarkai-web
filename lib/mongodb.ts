@@ -1,4 +1,14 @@
+import dns from 'dns';
 import mongoose from 'mongoose';
+
+// Fallback for Windows local environments where Node c-ares defaults to 127.0.0.1 with no local DNS daemon
+const currentDnsServers = dns.getServers();
+if (
+    currentDnsServers.length === 1 &&
+    (currentDnsServers[0] === '127.0.0.1' || currentDnsServers[0] === '::1')
+) {
+    dns.setServers(['8.8.8.8', '1.1.1.1']);
+}
 
 const MONGODB_URI = process.env.MONGODB_URI;
 

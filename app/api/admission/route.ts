@@ -4,6 +4,12 @@ import { z } from 'zod';
 import dbConnect from '@/lib/mongodb';
 import AdmissionLead from '@/models/AdmissionLead';
 import { validateFullName, validateEmailAddress, validateMobileNumber } from '@/lib/securityValidation';
+import {
+  generateServerMetaEventId,
+  isValidMetaEventId,
+  sendMetaCapiEvent,
+  splitFullName,
+} from '@/lib/metaCapi';
 
 // ─── Schema ─────────────────────────────────────────────────────────────────
 const AdmissionSchema = z.object({
@@ -20,6 +26,12 @@ const AdmissionSchema = z.object({
   courseInterested: z.string().min(1, 'Please select your program interest'),
   demoSession: z.string().nullable().optional(),
   recaptchaToken: z.string().nullable().optional(),
+  // Meta tracking & deduplication
+  eventId: z.string().nullable().optional(),
+  fbp: z.string().nullable().optional(),
+  fbc: z.string().nullable().optional(),
+  eventSourceUrl: z.string().nullable().optional(),
+  trackingConsent: z.boolean().optional(),
   // Metadata
   utmSource: z.string().nullable().optional(),
   utmMedium: z.string().nullable().optional(),
@@ -88,6 +100,14 @@ export async function POST(request: NextRequest) {
 
     const data = parseResult.data;
 
+    if (data.eventId && !isValidMetaEventId(data.eventId)) {
+      return NextResponse.json(
+        { error: 'Invalid tracking event identifier.' },
+        { status: 400 }
+      );
+    }
+    const eventId = data.eventId ? data.eventId.trim() : generateServerMetaEventId();
+
     // ── reCAPTCHA v3 Verification ──────────────────────────────────────────────
     const secretKey = process.env.RECAPTCHA_SECRET_KEY;
     if (secretKey && data.recaptchaToken) {
@@ -102,7 +122,6 @@ export async function POST(request: NextRequest) {
           }),
         });
         const verifyData = await verifyRes.json();
-        console.log('reCAPTCHA verification result:', verifyData);
 
         if (!verifyData.success || verifyData.score < 0.3) {
           return NextResponse.json(
@@ -120,6 +139,7 @@ export async function POST(request: NextRequest) {
 
     const cleanData = {
       applicationId,
+      eventId,
       fullName: sanitize(data.fullName),
       mobile: sanitize(data.mobile),
       email: sanitize(data.email),
@@ -127,18 +147,51 @@ export async function POST(request: NextRequest) {
       courseInterested: sanitize(data.courseInterested),
       demoSession: sanitize(data.demoSession || data.courseInterested),
       submissionTime,
-      ip,
+      capiStatus: 'pending' as const,
+      emailStatus: 'pending' as const,
     };
 
-    console.log('New Admission Form Lead Received:', cleanData);
-
-    // ── Save Lead in MongoDB Database ─────────────────────────────────────────
+    // ── Save Lead in MongoDB Database (with eventId idempotency) ───────────────
+    let createdLeadId: unknown = null;
     try {
       await dbConnect();
-      await AdmissionLead.create(cleanData);
-      console.log('✅ Lead saved to MongoDB database:', cleanData.applicationId);
-    } catch (dbErr) {
-      console.warn('MongoDB save warning (continuing to email & sheet):', dbErr);
+      const existing = await AdmissionLead.findOne({ eventId }).lean();
+      if (existing) {
+        return NextResponse.json(
+          {
+            success: true,
+            duplicate: true,
+            message: 'Application already recorded',
+            applicationId: (existing as { applicationId?: string }).applicationId || applicationId,
+            eventId,
+            capiStatus: (existing as { capiStatus?: string }).capiStatus || 'sent',
+          },
+          { status: 200 }
+        );
+      }
+
+      const created = await AdmissionLead.create(cleanData);
+      createdLeadId = created._id;
+    } catch (dbErr: unknown) {
+      const mongoErr = dbErr as { code?: number };
+      if (mongoErr?.code === 11000) {
+        const existing = await AdmissionLead.findOne({ eventId }).lean();
+        return NextResponse.json(
+          {
+            success: true,
+            duplicate: true,
+            message: 'Application already recorded',
+            applicationId: (existing as { applicationId?: string } | null)?.applicationId || applicationId,
+            eventId,
+          },
+          { status: 200 }
+        );
+      }
+      console.error('[Admission API] MongoDB persistence failed');
+      return NextResponse.json(
+        { error: 'Unable to save your application right now. Please try again.' },
+        { status: 500 }
+      );
     }
 
     // ── Email Notification via Nodemailer ─────────────────────────────────────
@@ -148,6 +201,7 @@ export async function POST(request: NextRequest) {
     const rawSmtpPass = process.env.SMTP_PASS || process.env.EMAIL_PASS || '';
     const cleanSmtpPass = rawSmtpPass.replace(/\s+/g, '');
     const notificationEmail = process.env.NOTIFICATION_EMAIL || 'info@tarkaiedtech.com, sahil.b.rafaliya@gmail.com';
+    let emailStatus: 'sent' | 'failed' = 'failed';
 
     if (smtpUser && cleanSmtpPass) {
       try {
@@ -158,7 +212,7 @@ export async function POST(request: NextRequest) {
           auth: { user: smtpUser, pass: cleanSmtpPass },
         });
 
-        // Email to Admin (info@tarkaiedtech.com + sahil.b.rafaliya@gmail.com)
+        // Email to Admin
         await transporter.sendMail({
           from: `"TarkAI Admission Portal" <${smtpUser}>`,
           to: notificationEmail,
@@ -183,7 +237,6 @@ export async function POST(request: NextRequest) {
             </div>
           `,
         });
-        console.log('✅ Admin Lead Notification Email sent successfully to:', notificationEmail);
 
         // Confirmation Email to Applicant
         await transporter.sendMail({
@@ -209,10 +262,40 @@ export async function POST(request: NextRequest) {
             </div>
           `,
         });
-        console.log('✅ Student Confirmation Email sent successfully to:', cleanData.email);
-      } catch (mailErr) {
-        console.error('Nodemailer error (lead saved successfully):', mailErr);
+        emailStatus = 'sent';
+      } catch {
+        console.error('[Admission API] Email notification failed (lead remains saved)');
       }
+    }
+
+    // ── Meta Conversions API (bounded, awaited, non-fatal) ────────────────────
+    const { firstName, lastName } = splitFullName(cleanData.fullName);
+    const capiResult = await sendMetaCapiEvent({
+      eventName: 'Lead',
+      eventId,
+      eventSourceUrl: data.eventSourceUrl || request.headers.get('referer') || 'https://tarkaiedtech.com/admission',
+      trackingConsent: data.trackingConsent,
+      userData: {
+        email: cleanData.email,
+        phone: cleanData.mobile,
+        firstName,
+        lastName,
+        clientIpAddress: ip,
+        clientUserAgent: request.headers.get('user-agent') || undefined,
+        fbp: data.fbp || undefined,
+        fbc: data.fbc || undefined,
+      },
+      customData: {
+        content_name: cleanData.courseInterested,
+        content_category: 'Admission & Demo Form',
+      },
+    });
+
+    if (createdLeadId) {
+      await AdmissionLead.updateOne(
+        { _id: createdLeadId },
+        { capiStatus: capiResult.status, emailStatus }
+      ).catch(() => {});
     }
 
     // ── Forward Lead to Google Apps Script / Sheet ─────────────────────────────
@@ -245,6 +328,9 @@ export async function POST(request: NextRequest) {
         success: true,
         message: 'Application submitted successfully',
         applicationId: cleanData.applicationId,
+        eventId,
+        capiStatus: capiResult.status,
+        emailStatus,
       },
       { status: 200 }
     );

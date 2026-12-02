@@ -8,7 +8,6 @@ import { motion } from 'motion/react';
 import { programs } from '@/data/programsData';
 import PageHeader from '../components/PageHeader';
 import ProgramOverview from '../components/ProgramOverview';
-import MetaViewContent from '../components/MetaViewContent';
 import { trackMetaEvent } from '@/lib/metaPixel';
 import dynamic from 'next/dynamic';
 
@@ -54,11 +53,6 @@ export default function ProgramsPage() {
 
     return (
         <div className="bg-[#FAFAFA] min-h-screen relative">
-            <MetaViewContent
-                slug="programs-catalog"
-                title="AI & Data Science Programs"
-                category="Program Catalog"
-            />
             {/* Animated Data Grid Background for Hero Area */}
             <div className="absolute top-0 left-0 w-full h-[70vh] overflow-hidden pointer-events-none z-0">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[32px_32px] mask-[radial-gradient(ellipse_60%_60%_at_50%_10%,#000_70%,transparent_100%)]"></div>

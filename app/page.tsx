@@ -11,7 +11,6 @@ import { FaChartLine } from "@react-icons/all-files/fa/FaChartLine";
 import { FaUsers } from "@react-icons/all-files/fa/FaUsers";
 import ScrollToTop from "./components/ScrollToTop";
 import TrackedContactLink from "./components/TrackedContactLink";
-import MetaViewContent from "./components/MetaViewContent";
 import dynamic from "next/dynamic";
 
 const HomeWaypoints = dynamic(() => import("./components/HomeWaypoints"));
@@ -101,11 +100,6 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <MetaViewContent
-        slug="home"
-        title="TARK AI EdTech Home"
-        category="Landing Page"
-      />
       {/* Old Hero Section */}
       <section className="relative bg-linear-to-b from-white to-[#E8F8F8] min-h-[80vh] flex items-center justify-center overflow-hidden pt-20 sm:pt-24 pb-10 md:pb-18 lg:pb-26">
 

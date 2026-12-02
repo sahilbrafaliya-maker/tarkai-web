@@ -1,14 +1,66 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import dbConnect from '@/lib/mongodb';
+import EnquiryLead from '@/models/EnquiryLead';
+import { validateMobileNumber } from '@/lib/securityValidation';
+import { generateServerMetaEventId, isValidMetaEventId } from '@/lib/metaCapi';
 
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { question, mobile } = body;
+        const { question, mobile, eventId: rawEventId } = body;
 
-        // Basic Validation
-        if (!question || !mobile) {
+        if (rawEventId !== undefined && rawEventId !== null && !isValidMetaEventId(rawEventId)) {
+            return NextResponse.json({ error: 'Invalid tracking event identifier.' }, { status: 400 });
+        }
+        const eventId = isValidMetaEventId(rawEventId)
+            ? rawEventId.trim()
+            : generateServerMetaEventId();
+
+        // Validation
+        if (!question || !mobile || !String(question).trim()) {
             return NextResponse.json({ error: 'Question and Mobile number are required.' }, { status: 400 });
+        }
+
+        const phoneVal = validateMobileNumber(String(mobile));
+        if (!phoneVal.isValid) {
+            return NextResponse.json({ error: phoneVal.error || 'Please enter a valid mobile number.' }, { status: 400 });
+        }
+
+        // Persist in MongoDB with eventId idempotency
+        let savedLeadId: unknown = null;
+        try {
+            await dbConnect();
+            const existing = await EnquiryLead.findOne({ eventId }).lean();
+            if (existing) {
+                return NextResponse.json(
+                    { success: true, duplicate: true, message: 'Question already recorded!', eventId },
+                    { status: 200 }
+                );
+            }
+
+            const created = await EnquiryLead.create({
+                eventId,
+                source: 'faq_question',
+                phone: String(mobile).trim(),
+                message: String(question).trim(),
+                capiStatus: 'skipped_consent',
+                emailStatus: 'pending',
+            });
+            savedLeadId = created._id;
+        } catch (dbErr: unknown) {
+            const mongoErr = dbErr as { code?: number };
+            if (mongoErr?.code === 11000) {
+                return NextResponse.json(
+                    { success: true, duplicate: true, message: 'Question already recorded!', eventId },
+                    { status: 200 }
+                );
+            }
+            console.error('[FAQ API] MongoDB persistence failed');
+            return NextResponse.json(
+                { error: 'Failed to save your question. Please try again later.' },
+                { status: 500 }
+            );
         }
 
         // Configure Nodemailer Transporter
@@ -44,10 +96,20 @@ export async function POST(request: Request) {
             `,
         };
 
-        // Send Email
-        await transporter.sendMail(mailOptions);
+        // Send Email (non-fatal if SMTP fails after DB persistence)
+        let emailStatus: 'sent' | 'failed' = 'failed';
+        try {
+            await transporter.sendMail(mailOptions);
+            emailStatus = 'sent';
+        } catch {
+            console.error('[FAQ API] Email delivery failed (question remains saved)');
+        }
 
-        return NextResponse.json({ success: true, message: 'Question sent successfully!' }, { status: 200 });
+        if (savedLeadId) {
+            await EnquiryLead.updateOne({ _id: savedLeadId }, { emailStatus }).catch(() => {});
+        }
+
+        return NextResponse.json({ success: true, message: 'Question sent successfully!', eventId, emailStatus }, { status: 200 });
 
     } catch (error) {
         console.error('Email send error:', error);
