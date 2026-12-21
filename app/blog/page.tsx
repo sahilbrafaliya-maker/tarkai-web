@@ -1,10 +1,5 @@
-import dbConnect from '@/lib/mongodb';
-import Blog from '@/models/Blog';
 import { Metadata } from 'next';
 import BlogPageClient from './BlogPageClient';
-
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
 
 export const metadata: Metadata = {
     title: 'Insights & Blog | TARK AI EdTech',
@@ -28,19 +23,6 @@ export const metadata: Metadata = {
     }
 };
 
-export default async function BlogPage() {
-    let blogPosts: any[] = [];
-    try {
-        await dbConnect();
-        // Fetch all blog posts
-        const blogs = await Blog.find({});
-        // Stringify Mongoose documents to avoid Next.js server-to-client transfer errors
-        blogPosts = JSON.parse(JSON.stringify(blogs)).sort(
-            (a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()
-        );
-    } catch (error) {
-        console.error('Failed to pre-render blogs server-side:', error);
-    }
-
-    return <BlogPageClient initialBlogs={blogPosts} />;
+export default function BlogPage() {
+    return <BlogPageClient initialBlogs={[]} />;
 }

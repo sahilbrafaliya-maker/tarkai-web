@@ -28,33 +28,33 @@ export default function ScrollAnimations() {
             if (className.includes("gsap-fade-up")) {
                 gsapRef.fromTo(
                     element,
-                    { opacity: 0, y: 50 },
+                    { opacity: 0, y: 28 },
                     {
                         opacity: 1,
                         y: 0,
-                        duration: 1,
+                        duration: 0.75,
                         ease: "power3.out",
                         scrollTrigger: {
                             trigger: element,
-                            start: "top 85%",
-                            toggleActions: "play none none reverse",
+                            start: "top 88%",
+                            toggleActions: "play none none none",
                         },
                     }
                 );
             } else if (className.includes("gsap-stagger")) {
                 gsapRef.fromTo(
                     element.children,
-                    { opacity: 0, y: 30 },
+                    { opacity: 0, y: 26 },
                     {
                         opacity: 1,
                         y: 0,
-                        duration: 0.8,
-                        stagger: 0.2,
-                        ease: "power2.out",
+                        duration: 0.65,
+                        stagger: 0.1,
+                        ease: "power3.out",
                         scrollTrigger: {
                             trigger: element,
-                            start: "top 80%",
-                            toggleActions: "play none none reverse",
+                            start: "top 88%",
+                            toggleActions: "play none none none",
                         },
                     }
                 );
@@ -143,7 +143,7 @@ export default function ScrollAnimations() {
             });
         };
 
-        // Delay starting the observer to avoid main thread blocking during critical path
+        // Start observer right after hydration
         const timer = setTimeout(() => {
             observer = new IntersectionObserver(handleIntersect, {
                 root: null,
@@ -163,7 +163,7 @@ export default function ScrollAnimations() {
             selectors.forEach(selector => {
                 document.querySelectorAll(selector).forEach(el => observer.observe(el));
             });
-        }, 800);
+        }, 100);
 
         return () => {
             clearTimeout(timer);

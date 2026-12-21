@@ -99,7 +99,7 @@ export default function AboutLayout({
                     ]
                 },
                 "sameAs": [
-                    "https://www.linkedin.com/company/111475196/",
+                    "https://www.linkedin.com/company/tarkai-edtech-private-limited",
                     "https://www.instagram.com/tarkaiedtech/",
                     "https://www.facebook.com/tarkaiedtech/"
                 ]

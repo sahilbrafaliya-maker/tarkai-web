@@ -137,70 +137,209 @@ export function CompleteJourney({ benefits }: { benefits?: RoadmapViewerProps['b
     );
 }
 
-export default function RoadmapViewer({ roadmap, benefits }: RoadmapViewerProps) {
+const CARD_THEMES = [
+    {
+        // 1. Bold Sky Blue
+        card: "bg-linear-to-br from-[#D6EEFF] via-[#E8F5FF] to-[#BAE0FF] border-[#0284C7]/20 text-[#071518] shadow-[0_12px_32px_-12px_rgba(2,132,199,0.22)]",
+        iconBox: "bg-[#0284C7] text-white shadow-[0_6px_16px_rgba(2,132,199,0.3)]",
+        title: "text-[#071518]",
+        desc: "text-slate-700",
+        divider: "divide-[#071518]/12 border-[#071518]/12",
+        topicText: "text-slate-800",
+        topicNum: "text-[#0369A1]",
+        watermark: "text-[#071518]/[0.06]",
+    },
+    {
+        // 2. Bold Violet
+        card: "bg-linear-to-br from-[#E6DBFF] via-[#F0E9FF] to-[#D4C0FF] border-[#7C3AED]/20 text-[#071518] shadow-[0_12px_32px_-12px_rgba(124,58,237,0.22)]",
+        iconBox: "bg-[#7C3AED] text-white shadow-[0_6px_16px_rgba(124,58,237,0.3)]",
+        title: "text-[#071518]",
+        desc: "text-slate-700",
+        divider: "divide-[#071518]/12 border-[#071518]/12",
+        topicText: "text-slate-800",
+        topicNum: "text-[#6D28D9]",
+        watermark: "text-[#071518]/[0.06]",
+    },
+    {
+        // 3. Bold Warm Amber
+        card: "bg-linear-to-br from-[#FFE5BA] via-[#FFF0D6] to-[#FFD28A] border-[#D97706]/20 text-[#071518] shadow-[0_12px_32px_-12px_rgba(217,119,6,0.22)]",
+        iconBox: "bg-[#D97706] text-white shadow-[0_6px_16px_rgba(217,119,6,0.3)]",
+        title: "text-[#071518]",
+        desc: "text-slate-700",
+        divider: "divide-[#071518]/12 border-[#071518]/12",
+        topicText: "text-slate-800",
+        topicNum: "text-[#B45309]",
+        watermark: "text-[#071518]/[0.06]",
+    },
+    {
+        // 4. Bold Teal
+        card: "bg-linear-to-br from-[#CCF1F4] via-[#E1F7F9] to-[#B2E8ED] border-[#20A6A8]/25 text-[#071518] shadow-[0_12px_32px_-12px_rgba(32,166,168,0.25)]",
+        iconBox: "bg-[#20A6A8] text-white shadow-[0_6px_16px_rgba(32,166,168,0.3)]",
+        title: "text-[#071518]",
+        desc: "text-slate-700",
+        divider: "divide-[#071518]/12 border-[#071518]/12",
+        topicText: "text-slate-800",
+        topicNum: "text-[#147A7C]",
+        watermark: "text-[#071518]/[0.06]",
+    },
+    {
+        // 5. Bold Emerald
+        card: "bg-linear-to-br from-[#C9F5DF] via-[#E0FAED] to-[#A7ECCA] border-[#059669]/20 text-[#071518] shadow-[0_12px_32px_-12px_rgba(5,150,105,0.22)]",
+        iconBox: "bg-[#059669] text-white shadow-[0_6px_16px_rgba(5,150,105,0.3)]",
+        title: "text-[#071518]",
+        desc: "text-slate-700",
+        divider: "divide-[#071518]/12 border-[#071518]/12",
+        topicText: "text-slate-800",
+        topicNum: "text-[#047857]",
+        watermark: "text-[#071518]/[0.06]",
+    },
+    {
+        // 6. Bold Rose
+        card: "bg-linear-to-br from-[#FFD6E1] via-[#FFE8EE] to-[#FFB8CC] border-[#E11D48]/20 text-[#071518] shadow-[0_12px_32px_-12px_rgba(225,29,72,0.2)]",
+        iconBox: "bg-[#E11D48] text-white shadow-[0_6px_16px_rgba(225,29,72,0.3)]",
+        title: "text-[#071518]",
+        desc: "text-slate-700",
+        divider: "divide-[#071518]/12 border-[#071518]/12",
+        topicText: "text-slate-800",
+        topicNum: "text-[#BE123C]",
+        watermark: "text-[#071518]/[0.06]",
+    },
+];
+
+function getModuleIcon(index: number) {
+    const icons = [
+        <svg key="0" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>,
+        <svg key="1" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>,
+        <svg key="2" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+        </svg>,
+        <svg key="3" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>,
+        <svg key="4" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>,
+        <svg key="5" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+        </svg>,
+    ];
+    return icons[index % icons.length];
+}
+
+function RoadmapCard({
+    step,
+    index,
+}: {
+    step: RoadmapViewerProps["roadmap"][number];
+    index: number;
+}) {
+    const theme = CARD_THEMES[index % CARD_THEMES.length];
+    const moduleNum = String(index + 1).padStart(2, "0");
+
     return (
-        <div className="w-full pb-4 sm:pb-8">
-            {/* Header Section */}
-            <div className="flex justify-center items-center mb-5 sm:mb-16 px-4 sm:px-0">
-                <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-bold text-brand-darkest leading-tight tracking-[-0.02em] text-center">
-                    Program Roadmap
-                </h2>
+        <div
+            className={`${theme.card} relative overflow-hidden rounded-3xl sm:rounded-4xl p-6 sm:p-8 lg:p-9 border transition-transform duration-300 hover:-translate-y-1`}
+        >
+            {/* Subtle Oversized Module Watermark */}
+            <span
+                aria-hidden="true"
+                className={`pointer-events-none select-none absolute -top-3 right-5 text-[84px] sm:text-[96px] font-black leading-none tracking-tighter ${theme.watermark}`}
+            >
+                {moduleNum}
+            </span>
+
+            <div className="relative z-10">
+                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center ${theme.iconBox}`}>
+                    {getModuleIcon(index)}
+                </div>
+
+                <h3 className={`text-xl sm:text-[23px] font-bold leading-snug tracking-tight mt-5 ${theme.title}`}>
+                    {step.phase}
+                </h3>
+
+                {step.desc && (
+                    <p className={`text-[14px] sm:text-[15px] leading-relaxed mt-2 ${theme.desc}`}>
+                        {step.desc}
+                    </p>
+                )}
+
+                {step.topics && step.topics.length > 0 && (
+                    <ul className="mt-4 space-y-2">
+                        {step.topics.map((topic: string, k: number) => (
+                            <li
+                                key={k}
+                                className={`flex items-start gap-2.5 text-[13.5px] sm:text-[14.5px] leading-snug ${theme.topicText}`}
+                            >
+                                <span className={`mt-1.5 w-1.5 h-1.5 rounded-full bg-current shrink-0 ${theme.topicNum}`} />
+                                <span>{topic}</span>
+                            </li>
+                        ))}
+                    </ul>
+                )}
             </div>
+        </div>
+    );
+}
 
-            {/* Zigzag Timeline Container */}
-            <div className="relative w-full max-w-5xl mx-auto px-0 sm:px-6">
-                {/* Center Vertical Track (Hidden on mobile) */}
-                <div className="hidden md:block absolute left-1/2 top-4 bottom-0 w-0.5 bg-brand-accent/30 -translate-x-1/2 rounded-full"></div>
+export default function RoadmapViewer({ roadmap, benefits }: RoadmapViewerProps) {
+    const leftColumn = roadmap
+        .map((step, index) => ({ step, index }))
+        .filter(({ index }) => index % 2 === 1);
+    const rightColumn = roadmap
+        .map((step, index) => ({ step, index }))
+        .filter(({ index }) => index % 2 === 0);
 
-                {/* Vertical Track for Mobile */}
-                <div className="md:hidden absolute left-3.5 sm:left-6 top-3.5 bottom-8 w-0.5 bg-brand-accent/30 rounded-full"></div>
+    const heading = (
+        <div>
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#EBF7F8] text-[#20A6A8] text-xs font-bold uppercase tracking-wider mb-3">
+                Curriculum Blueprint
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.1] tracking-[-0.02em] text-[#071518]">
+                Program{" "}
+                <span
+                    className="font-normal text-[#20A6A8]"
+                    style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                >
+                    Roadmap.
+                </span>
+            </h2>
+            <p className="text-[14.5px] sm:text-[15.5px] text-slate-500 leading-relaxed mt-3 max-w-md">
+                Step-by-step hands-on modules taking you from core foundations to production-ready deployment.
+            </p>
+        </div>
+    );
 
-                {/* Modules */}
-                {roadmap.map((step, i) => (
-                    <div key={i} className={`relative flex flex-col md:flex-row items-start mb-4 sm:mb-8 last:mb-0 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} ${i > 0 ? 'md:-mt-26 lg:-mt-38' : ''}`}>
-                        
-                        {/* Timeline Node - Top Aligned */}
-                        <div className="absolute left-3.5 sm:left-6 md:left-1/2 top-3 sm:top-5 md:top-8 w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 bg-white border-2 border-brand-accent rounded-full -translate-x-1/2 z-20 flex items-center justify-center shadow-[0_0_0_4px_rgba(32,166,168,0.15)]">
-                            <span className="text-[11px] sm:text-[12px] md:text-[14px] font-bold text-brand-darkest">{i + 1}</span>
-                        </div>
-
-                        {/* Card Content Area */}
-                        <div className={`w-full md:w-1/2 pl-8 sm:pl-16 md:pl-0 relative ${i % 2 === 0 ? 'md:pr-12 lg:pr-16' : 'md:pl-12 lg:pl-16'}`}>
-                            
-                            {/* Horizontal Connector Line (Hidden on mobile) - Aligned with Node */}
-                            <div className={`hidden md:block absolute top-13 w-6 lg:w-10 h-0.5 bg-brand-accent/30 ${i % 2 === 0 ? 'right-6 lg:right-6' : 'left-6 lg:left-6'}`}></div>
-
-                            {/* Boxed Content Wrapper */}
-                            <div className="bg-white rounded-2xl sm:rounded-4xl p-3.5 sm:p-6 lg:p-8 shadow-[0_8px_30px_-15px_rgba(0,0,0,0.08)] border border-gray-100 hover:border-brand-accent/30 hover:shadow-[0_8px_30px_-10px_rgba(32,166,168,0.15)] transition-all duration-300 group flex flex-col">
-                                <div className="text-[11px] sm:text-[13px] font-bold text-brand-accent uppercase tracking-widest">
-                                    Module {i + 1}
-                                </div>
-                                <h4 className="text-[16px] sm:text-[22px] font-bold text-gray-900 mt-1 leading-snug group-hover:text-brand-accent transition-colors">
-                                    {step.phase}
-                                </h4>
-                                <p className="text-gray-600 text-[13px] sm:text-[15px] leading-relaxed mt-1.5 sm:mt-3">
-                                    {step.desc}
-                                </p>
-                                
-                                {step.topics && (
-                                    <ul className="mt-2.5 sm:mt-4 space-y-1.5 sm:space-y-2 text-[12px] sm:text-[14px] text-gray-600">
-                                        {step.topics.map((topic: string, k: number) => (
-                                            <li key={k} className="flex items-start gap-2 sm:gap-3">
-                                                <span className="text-gray-400 mt-1.5 text-[6px] shrink-0">●</span>
-                                                <span className="leading-snug sm:leading-relaxed wrap-break-word">{topic}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
-                        </div>
-                        
-                        {/* Empty Space for the other side */}
-                        <div className="hidden md:block md:w-1/2"></div>
-                    </div>
+    return (
+        <div className="w-full py-4 sm:py-8">
+            {/* Mobile Linear Layout */}
+            <div className="md:hidden space-y-5">
+                <div className="mb-6">{heading}</div>
+                {roadmap.map((step, index) => (
+                    <RoadmapCard key={index} step={step} index={index} />
                 ))}
             </div>
-            
+
+            {/* Desktop Staggered 2-Column Layout */}
+            <div className="hidden md:grid md:grid-cols-2 gap-7 lg:gap-8 items-start">
+                <div className="space-y-7 lg:space-y-8">
+                    <div className="pt-2 pb-4">{heading}</div>
+                    {leftColumn.map(({ step, index }) => (
+                        <RoadmapCard key={index} step={step} index={index} />
+                    ))}
+                </div>
+
+                <div className="space-y-7 lg:space-y-8">
+                    {rightColumn.map(({ step, index }) => (
+                        <RoadmapCard key={index} step={step} index={index} />
+                    ))}
+                </div>
+            </div>
+
             {/* Unified Footer/Benefits (Fallback if passed directly to RoadmapViewer) */}
             {benefits && (
                 <CompleteJourney benefits={benefits} />

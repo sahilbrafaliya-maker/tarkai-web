@@ -7,13 +7,19 @@ import { programs } from "@/data/programsData";
 
 export default function ProgramOverview() {
     return (
-        <section className="bg-white py-4 sm:py-10 lg:py-12 relative z-20 border-t border-gray-50 overflow-hidden">
+        <section className="bg-white py-6 sm:py-8 lg:py-10 relative z-20 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-                <div className="text-center mb-3 sm:mb-8 md:mb-10">
-                    <h2 className="text-[22px] sm:text-[36px] font-black leading-tight text-brand-darkest tracking-tight">
-                        Your AI Career <span className="text-brand-accent">Starts Here</span>
+                <div className="text-center mb-5 sm:mb-8">
+                    <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-[#071518]">
+                        Your AI Career{" "}
+                        <span
+                            className="font-normal text-[#071518]"
+                            style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                        >
+                            Starts Here.
+                        </span>
                     </h2>
-                    <p className="text-gray-500 text-[13px] sm:text-[15px] mt-2 sm:mt-3 font-medium max-w-2xl mx-auto">
+                    <p className="text-slate-500 text-[13.5px] sm:text-[15px] mt-2.5 font-normal max-w-2xl mx-auto">
                         Explore specialized programs, discover your area of interest, and choose the learning path that fits your career aspirations.
                     </p>
                 </div>
@@ -44,7 +50,7 @@ export default function ProgramOverview() {
                                 return (
                                     <div 
                                         key={idx} 
-                                        className="group relative overflow-hidden p-3.5 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl cursor-default flex flex-col bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-brand-accent/20 transition-all duration-300 w-65 sm:w-72 md:w-80 h-auto whitespace-normal shrink-0"
+                                        className="group relative overflow-hidden p-4 sm:p-5 lg:p-6 rounded-3xl cursor-default flex flex-col bg-[#F5F5F7] hover:bg-[#EAF7F7]/80 transition-all duration-300 w-65 sm:w-72 md:w-80 h-auto whitespace-normal shrink-0"
                                     >
                                         {/* Active Gradient Glow */}
                                         <div className="absolute inset-0 bg-linear-to-br from-transparent via-transparent to-brand-lightest/30 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
@@ -55,7 +61,7 @@ export default function ProgramOverview() {
                                             {/* Top Section */}
                                             <div className="shrink-0 flex items-start justify-between">
                                                 <div>
-                                                    <h3 className="text-[16px] sm:text-[18px] lg:text-[20px] font-extrabold leading-snug text-brand-darkest mt-1">
+                                                    <h3 className="text-[16px] sm:text-[18px] lg:text-[20px] font-bold leading-snug text-[#071518] mt-1">
                                                         {prog.title}
                                                     </h3>
                                                 </div>
@@ -84,11 +90,6 @@ export default function ProgramOverview() {
                                                         <FiBookOpen className="text-brand-accent w-3 h-3 md:w-3.5 md:h-3.5" />
                                                         <span className="text-[11px] md:text-[12px] font-bold text-brand-darkest">{modulesCount} Modules</span>
                                                     </div>
-                                                    {(prog as any).fee && (
-                                                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-lightest/60 rounded-full border border-brand-accent/20">
-                                                            <span className="text-[11px] md:text-[12px] font-bold text-brand-accent">{(prog as any).fee}</span>
-                                                        </div>
-                                                    )}
                                                     <div className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-lightest/40 rounded-full border border-brand-accent/10">
                                                         <FiCheckCircle className="text-brand-accent w-3 h-3 md:w-3.5 md:h-3.5" />
                                                         <span className="text-[11px] md:text-[12px] font-bold text-brand-darkest">Founder-led Mentorship</span>

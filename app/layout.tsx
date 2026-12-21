@@ -8,8 +8,9 @@ import SmoothScrolling from "./components/SmoothScrolling";
 import KeyboardNavigation from "./components/KeyboardNavigation";
 import MetaPixel from "./components/MetaPixel";
 
+const HomeContactSection = dynamic(() => import("./components/HomeContactSection"));
 const Footer = dynamic(() => import("./components/Footer"));
-const FloatingCTA = dynamic(() => import("./components/FloatingCTA"));
+const WhatsAppButton = dynamic(() => import("./components/WhatsAppButton"));
 
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -99,7 +100,7 @@ const jsonLd = {
       "priceRange": "₹₹",
       "currenciesAccepted": "INR",
       "paymentAccepted": "Cash, Credit Card, Bank Transfer, UPI",
-      "hasMap": "https://maps.google.com/?q=Kyros+Business+Center+Sarthana+Jakat+Naka+Surat+Gujarat",
+      "hasMap": "https://maps.app.goo.gl/HPFQeGcfNR1dZpMT8",
       "contactPoint": [
         {
           "@type": "ContactPoint",
@@ -196,7 +197,7 @@ const jsonLd = {
         ]
       },
       "sameAs": [
-        "https://www.linkedin.com/company/111475196/",
+        "https://www.linkedin.com/company/tarkai-edtech-private-limited",
         "https://www.instagram.com/tarkaiedtech/",
         "https://www.facebook.com/tarkaiedtech/",
         "https://wa.me/919712358689"
@@ -279,8 +280,9 @@ export default function RootLayout({
           <main id="main-content">
             {children}
           </main>
+          <HomeContactSection />
           <Footer />
-          <FloatingCTA />
+          <WhatsAppButton />
         </SmoothScrolling>
         <script
           type="application/ld+json"

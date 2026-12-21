@@ -22,8 +22,8 @@ const programs = [
     description: "From intelligent databases to agentic systems—craft full-stack AI experiences that are production ready. Master the art of building scalable, efficient, and ethical AI solutions driving the next generation of software.",
     highlights: ["Full-stack ML systems", "LLM fine-tuning", "Agent orchestration", "Production Deployment"],
     icon: <FaRocket />,
-    color: "bg-[#20A6A8]",
-    image: "/AI_ML.png",
+    color: "bg-[#EBF7F8]",
+    image: "/images/courses/AI_ML.png",
     featured: true
   },
   {
@@ -34,8 +34,8 @@ const programs = [
     description: "Transform noisy data into boardroom narratives and predictive models leaders can act on instantly. Learn advanced statistical analysis, machine learning pipelines, and the art of data storytelling.",
     highlights: ["Analytics storytelling", "Spark-powered ML pipelines", "Big Data Visualization", "Business Intelligence"],
     icon: <FaChalkboardTeacher />,
-    color: "bg-[#20A6A8]",
-    image: "/Data_Science.png"
+    color: "bg-[#F2EEFE]",
+    image: "/images/courses/Data_Science.png"
   },
   {
     id: "future-founders",
@@ -45,8 +45,8 @@ const programs = [
     description: "A playful launchpad for teens and first-time builders to code, analyze, and present their first AI ideas. We nurture the entrepreneurial spirit combined with technical prowess to create the founders of tomorrow.",
     highlights: ["Creative coding sprints", "Responsible AI mindset", "Prototype Development", "Pitching & Strategy"],
     icon: <FaLightbulb />,
-    color: "bg-[#20A6A8]",
-    image: "/Future_Founder.png"
+    color: "bg-[#FFF4E6]",
+    image: "/images/courses/Future_Founder.png"
   },
   {
     id: "green-intel",
@@ -56,8 +56,8 @@ const programs = [
     description: "Decode carbon markets, architect ESG dashboards, and advise on climate-positive strategies with data. Use technology to solve the most pressing challenges of our time.",
     highlights: ["Emission analytics", "Carbon market storytelling", "ESG Reporting", "Climate Modeling"],
     icon: <FaLeaf />,
-    color: "bg-[#20A6A8]",
-    image: "/Climate_Analytics.png"
+    color: "bg-[#EAF9F0]",
+    image: "/images/courses/Climate_Analytics.png"
   }
 ];
 
@@ -65,27 +65,48 @@ import { motion } from "motion/react";
 
 export default function SignaturePrograms() {
   return (
-    <section className="bg-[#FFFFFF] pb-8 lg:pb-16 z-30 relative">
+    <section className="bg-[#FFFFFF] pb-8 lg:pb-16 z-30 relative overflow-x-clip">
       <GeometricShapes variant="curriculum" />
+
+      {/* Subtle 3D Glass Accent Graphics in Open Side Margins */}
+      <div className="hidden xl:block absolute top-14 right-10 w-28 h-28 pointer-events-none select-none opacity-85 rotate-6 z-10" aria-hidden="true">
+        <Image
+          src="/images/accents/accent-neural-orb.png"
+          alt=""
+          fill
+          sizes="112px"
+          className="object-contain drop-shadow-[0_16px_28px_rgba(32,166,168,0.16)]"
+          unoptimized
+        />
+      </div>
+      <div className="hidden xl:block absolute bottom-32 left-10 w-24 h-24 pointer-events-none select-none opacity-75 -rotate-12 z-10" aria-hidden="true">
+        <Image
+          src="/images/accents/accent-spark-prism.png"
+          alt=""
+          fill
+          sizes="96px"
+          className="object-contain drop-shadow-[0_14px_24px_rgba(32,166,168,0.14)]"
+          unoptimized
+        />
+      </div>
       
       <div className="relative">
         {/* Absolute wrapper that ends earlier, so the sticky header gets pushed up at the same time as the last card */}
         <div className="absolute inset-x-0 top-0 z-40 pointer-events-none" style={{ bottom: '500px' }}>
-          <div className="relative top-0 pt-4 md:pt-6 lg:pt-8 pb-3 md:pb-4 bg-[#FFFFFF]/95 backdrop-blur-sm w-full border-b border-gray-50 shadow-[0_4px_20px_rgba(0,0,0,0.02)] pointer-events-auto">
+          <div className="relative top-0 pt-4 md:pt-6 lg:pt-8 pb-3 md:pb-4 bg-[#FFFFFF] w-full pointer-events-auto">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="text-center max-w-5xl mx-auto gsap-fade-up">
-                <div className="flex items-center justify-center gap-4 mb-6">
-                  <div className="w-8 h-px bg-[#20A6A8]/40"></div>
-                  <div className="px-5 py-1.5 rounded-full bg-[#20A6A8]/10 text-[#20A6A8] border border-[#20A6A8]/20 text-[13px] sm:text-[14px] font-medium leading-normal">
-                    Our Curriculum
-                  </div>
-                  <div className="w-8 h-px bg-[#20A6A8]/40"></div>
-                </div>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.15] tracking-[-0.03em] text-[#0F1C1E] mb-3">
-                   Master the Skills That Shape the <span className="text-[#20A6A8]">Future of Tech</span>
+              <div className="text-center max-w-3xl mx-auto gsap-fade-up">
+                <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-[#071518] mb-3.5">
+                  Master the Skills That <br />
+                  <span
+                    className="font-normal text-[#071518]"
+                    style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                  >
+                    Shape the Future of Tech.
+                  </span>
                 </h2>
-                <p className="text-[15px] sm:text-[16px] font-normal leading-[1.65] text-slate-500 max-w-3xl mx-auto">
-                  Build real-world expertise in AI, emerging technologies, and modern digital skills through designed to prepare you for the future of technology.
+                <p className="text-[13px] sm:text-[14.5px] font-normal leading-[1.6] text-slate-500 max-w-lg mx-auto">
+                  Build real-world expertise in AI, emerging technologies, and modern digital skills designed to prepare you for the future of technology.
                 </p>
               </div>
             </div>
@@ -114,17 +135,19 @@ export default function SignaturePrograms() {
 const ProgramCard = ({ program, idx }: any) => {
   return (
     <div
-      className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center bg-white p-6 md:p-8 lg:p-10 rounded-4xl border border-gray-100 shadow-[0_15px_40px_-10px_rgba(0,0,0,0.06)] overflow-hidden group hover:shadow-[0_20px_50px_-10px_rgba(32,166,168,0.1)] hover:border-[#20A6A8]/20 transition-all duration-500 origin-top h-auto md:h-128"
+      className={`w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center ${program.color} p-6 md:p-8 lg:p-10 rounded-4xl overflow-hidden group transition-all duration-500 origin-center h-auto md:h-128 ${
+        idx % 2 === 0
+          ? "lg:-rotate-[1.2deg] lg:-translate-x-3"
+          : "lg:rotate-[1.2deg] lg:translate-x-3"
+      }`}
     >
       {/* Text Content */}
-      <div className="space-y-4 md:space-y-5 relative z-10 flex flex-col justify-center h-full">
+      <div className={`space-y-4 md:space-y-5 relative z-10 flex flex-col justify-center h-full ${idx % 2 === 1 ? "lg:order-2" : "lg:order-1"}`}>
         <div>
-          <div className="inline-block px-3 py-1.5 rounded-full bg-[#20A6A8]/10 border border-[#20A6A8]/20 mb-3">
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#20A6A8]">
-              {program.subtitle}
-            </span>
-          </div>
-          <h3 className="text-[22px] sm:text-[24px] lg:text-[28px] font-bold leading-[1.2] tracking-tight text-[#0D1C2E] mb-3">
+          <p className="text-[13px] sm:text-[14px] font-semibold tracking-wide text-[#20A6A8] mb-2">
+            {program.subtitle}
+          </p>
+          <h3 className="text-[26px] sm:text-[30px] lg:text-[34px] font-bold leading-[1.15] tracking-tight text-[#071518] mb-3">
             {program.title}
           </h3>
           <p className="text-[14px] sm:text-[15px] lg:text-[16px] font-medium leading-[1.6] text-slate-500">
@@ -144,16 +167,16 @@ const ProgramCard = ({ program, idx }: any) => {
         <div className="pt-3">
           <Link
             href={`/programs#${program.id}`}
-            className="inline-flex items-center justify-center gap-2 bg-[#0D1C2E] hover:bg-[#20A6A8] text-white font-bold text-[14px] sm:text-[15px] leading-[1.2] rounded-xl px-6 py-3 transition-all duration-300 shadow-lg hover:shadow-[0_15px_30px_rgba(32,166,168,0.3)] hover:-translate-y-1 group"
+            className="inline-flex items-center justify-center gap-2 bg-[#0D1C2E] hover:bg-[#20A6A8] text-white font-bold text-[14px] sm:text-[15px] leading-[1.2] rounded-full px-7 py-3.5 transition-all duration-300 shadow-lg hover:shadow-teal-glow hover:-translate-y-0.5 active:scale-[0.97] group"
           >
             Explore Program
-            <FaArrowRight className="text-sm group-hover:translate-x-1 transition-transform" />
+            <svg className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
           </Link>
         </div>
       </div>
 
       {/* Image - 50% split with 4/3 aspect ratio */}
-      <div className="hidden md:flex relative group z-10 w-full items-center justify-center">
+      <div className={`hidden md:flex relative group z-10 w-full items-center justify-center ${idx % 2 === 1 ? "lg:order-1" : "lg:order-2"}`}>
         <Link href={`/programs#${program.id}`} className="block w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5 transform transition-all duration-700 hover:scale-[1.03] hover:shadow-[0_20px_40px_rgba(32,166,168,0.2)] aspect-4/3 relative">
           <Image
             src={program.image}

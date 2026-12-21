@@ -245,6 +245,25 @@ body {
     line-height: 1.65;
 }
 
+/* =========================================
+   iOS UI Elevation & Glass Utilities
+   ========================================= */
+.shadow-ios {
+    box-shadow: 0 4px 20px -2px rgba(24, 100, 116, 0.06), 0 1px 3px rgba(15, 28, 30, 0.04);
+}
+
+.shadow-ios-lg {
+    box-shadow: 0 16px 40px -8px rgba(24, 100, 116, 0.14), 0 4px 12px -2px rgba(32, 166, 168, 0.08);
+}
+
+.shadow-teal-glow {
+    box-shadow: 0 8px 24px -4px rgba(32, 166, 168, 0.32);
+}
+
+.shadow-ios-nav {
+    box-shadow: 0 8px 32px rgba(15, 28, 30, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
 @keyframes continuous-marquee {
     0% {
         transform: translate3d(0, 0, 0);
@@ -264,38 +283,6 @@ body {
 
 .animate-continuous-marquee.is-paused {
     animation-play-state: paused;
-}
-
-/* =========================================
-   Custom Browser Scrollbar (Sleek Style)
-   ========================================= */
-
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-
-::-webkit-scrollbar-button {
-    display: none;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--color-brand-accent, #20A6A8);
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--color-brand-dark, #186474);
-}
-
-/* For Firefox */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-brand-accent, #20A6A8) transparent;
 }
 
 .card-hover-wave {
@@ -355,7 +342,8 @@ body {
 }
 
 /* Mobile responsive view: Why TarkAI is Surat's Best Choice section cards */
-@media (max-width: 767px), (hover: none) {
+@media (max-width: 767px),
+(hover: none) {
     .why-tarkai-card .card-hover-wave {
         transition: clip-path 0.5s cubic-bezier(0.25, 1, 0.5, 1), -webkit-clip-path 0.5s cubic-bezier(0.25, 1, 0.5, 1);
     }

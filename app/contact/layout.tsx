@@ -54,7 +54,7 @@ export default function ContactLayout({
                 "email": "info@tarkaiedtech.com",
                 "priceRange": "₹₹",
                 "currenciesAccepted": "INR",
-                "hasMap": "https://maps.google.com/?q=Kyros+Business+Center+Sarthana+Jakat+Naka+Surat+Gujarat",
+                "hasMap": "https://maps.app.goo.gl/HPFQeGcfNR1dZpMT8",
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "Kyros Business Center, 404 & 405, beside Ashirwad Society, Sarthana Jakat Naka",
@@ -99,7 +99,7 @@ export default function ContactLayout({
                     }
                 ],
                 "sameAs": [
-                    "https://www.linkedin.com/company/111475196/",
+                    "https://www.linkedin.com/company/tarkai-edtech-private-limited",
                     "https://www.instagram.com/tarkaiedtech/",
                     "https://www.facebook.com/tarkaiedtech/"
                 ]

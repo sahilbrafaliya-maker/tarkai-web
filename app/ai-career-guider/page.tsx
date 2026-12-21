@@ -29,7 +29,7 @@ export default function AICareerGuiderPage() {
                     <div className="animate-fade-in-up delay-200">
                         <Link
                             href="/contact"
-                            className="inline-block px-8 py-4 bg-brand-accent text-white font-bold text-[16px] sm:text-[18px] rounded-xl shadow-lg hover:bg-brand-dark transition-all duration-300 transform hover:scale-105"
+                            className="inline-block px-8 py-4 bg-brand-accent text-white font-bold text-[16px] sm:text-[18px] rounded-full shadow-teal-glow hover:bg-brand-dark transition-all duration-300 transform hover:scale-105 active:scale-[0.97]"
                         >
                             Start Your Assessment
                         </Link>

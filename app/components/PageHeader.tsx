@@ -16,11 +16,11 @@ export default function PageHeader({ badge, title, description }: PageHeaderProp
         
         {/* Badge */}
         <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2 sm:mb-6 animate-fade-in-up">
-          <div className="w-12 h-px bg-[#20A6A8]/40"></div>
-          <span className="text-[#20A6A8] text-[11px] sm:text-[12px] font-semibold tracking-[0.2em] uppercase">
+          <div className="w-10 h-px bg-[#20A6A8]/40"></div>
+          <span className="px-4 py-1.5 rounded-full bg-[#20A6A8]/12 border border-[#20A6A8]/25 text-[#9FEFFF] text-[11px] sm:text-[12px] font-semibold tracking-[0.18em] uppercase backdrop-blur-md">
             {badge}
           </span>
-          <div className="w-12 h-px bg-[#20A6A8]/40"></div>
+          <div className="w-10 h-px bg-[#20A6A8]/40"></div>
         </div>
 
         {/* Title */}

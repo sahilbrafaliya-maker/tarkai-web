@@ -107,7 +107,7 @@ const teamJsonLd = {
               },
               "knowsAbout": ["Data Science", "Climate Technology", "AI-driven Analytics", "Entrepreneurship"],
               "sameAs": [
-                "https://www.linkedin.com/company/tark-ai"
+                "https://www.linkedin.com/company/tarkai-edtech-private-limited"
               ]
             }
           },
@@ -132,7 +132,7 @@ const teamJsonLd = {
               },
               "knowsAbout": ["Artificial Intelligence", "Machine Learning", "MLOps", "Data Science", "Mentorship"],
               "sameAs": [
-                "https://www.linkedin.com/company/tark-ai"
+                "https://www.linkedin.com/company/tarkai-edtech-private-limited"
               ]
             }
           },

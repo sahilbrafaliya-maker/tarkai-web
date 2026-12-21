@@ -1,15 +1,10 @@
 "use client";
 
-import { useState } from 'react';
-import GeometricShapes from '../components/GeometricShapes';
-import BackgroundText from '../components/BackgroundText';
-import PageHeader from '../components/PageHeader';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { motion } from 'motion/react';
 import { FaCalendarAlt } from "@react-icons/all-files/fa/FaCalendarAlt";
 
-// Type definition for Blog Post
 interface BlogPost {
     id: number;
     slug?: string;
@@ -27,74 +22,128 @@ interface BlogPageClientProps {
     initialBlogs: BlogPost[];
 }
 
-export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
-    const [blogPosts] = useState<BlogPost[]>(initialBlogs);
-    const [showAll, setShowAll] = useState(false);
+const BLOG_CARD_THEMES = [
+    { bg: 'bg-[#EBF7F8] hover:bg-[#DFF2F3]', accentText: 'text-[#20A6A8]' },
+    { bg: 'bg-[#F2EEFE] hover:bg-[#EAE3FD]', accentText: 'text-[#7C3AED]' },
+    { bg: 'bg-[#FFF4E6] hover:bg-[#FFEBD1]', accentText: 'text-[#D97706]' },
+    { bg: 'bg-[#EAF9F0] hover:bg-[#DCF4E6]', accentText: 'text-[#059669]' },
+    { bg: 'bg-[#FDF2F8] hover:bg-[#FCE7F3]', accentText: 'text-[#DB2777]' },
+    { bg: 'bg-[#EFF6FF] hover:bg-[#DBEAFE]', accentText: 'text-[#2563EB]' },
+];
 
-    const visiblePosts = showAll ? blogPosts : blogPosts.slice(0, 3);
+export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
+    const [blogPosts, setBlogPosts] = useState<BlogPost[]>(initialBlogs);
+    const [isLoading, setIsLoading] = useState(initialBlogs.length === 0);
+    const [visibleCount, setVisibleCount] = useState(4);
+
+    useEffect(() => {
+        if (initialBlogs.length > 0) return;
+        let active = true;
+        fetch('/api/blogs')
+            .then((res) => (res.ok ? res.json() : []))
+            .then((data) => {
+                if (!active) return;
+                const list = Array.isArray(data) ? data : data?.blogs || [];
+                const sorted = [...list].sort(
+                    (a: BlogPost, b: BlogPost) => new Date(b.date).getTime() - new Date(a.date).getTime()
+                );
+                setBlogPosts(sorted);
+            })
+            .catch(() => {})
+            .finally(() => {
+                if (active) setIsLoading(false);
+            });
+        return () => {
+            active = false;
+        };
+    }, [initialBlogs.length]);
 
     return (
-        <div className="bg-white min-h-screen pb-20 relative overflow-hidden">
-            <GeometricShapes hideTopLeftHexagon={true} hideTriangle={true} variant="page-background" />
-            <PageHeader 
-                badge="OUR BLOG"
-                title={<>INSIGHTS &amp; <span className="text-[#20A6A8]">IDEAS</span></>}
-                description="Explore the frontier of Artificial Intelligence, Data Science, and the future of work."
-            />
+        <div className="bg-[#FFFFFF] min-h-screen pb-16 relative overflow-x-clip">
+            {/* Editorial Left/Right Magazine Header for /blog */}
+            <section className="relative pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8">
+                        <motion.h1
+                            initial={{ opacity: 0, y: 18 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                            className="text-4xl sm:text-[46px] md:text-[54px] lg:text-[58px] font-bold leading-[1.06] tracking-[-0.03em] text-[#071518] text-left"
+                        >
+                            Insights &amp; <br />
+                            <span
+                                className="font-normal text-[#071518]"
+                                style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                            >
+                                AI Perspectives.
+                            </span>
+                        </motion.h1>
+                        <motion.p
+                            initial={{ opacity: 0, y: 14 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                            className="text-[14.5px] sm:text-[16px] font-normal leading-[1.6] text-slate-500 max-w-md md:text-right"
+                        >
+                            Deep dives into Artificial Intelligence, Data Science, Climate Analytics, and career-building insights from our IIIT Lucknow mentors.
+                        </motion.p>
+                    </div>
+                </div>
+            </section>
 
-            {/* Header Section */}
-            <div className="bg-brand-lightest py-20 relative overflow-hidden hidden">
-                <BackgroundText text="BLOGS" />
-            </div>
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 relative z-10">
-                {blogPosts.length === 0 ? (
-                    <div className="text-center py-20">
-                        <div className="bg-gray-50 rounded-3xl p-10 max-w-2xl mx-auto border border-gray-100">
-                            <h3 className="text-[22px] sm:text-[24px] lg:text-[26px] font-bold text-gray-400 mb-2">No Content Yet</h3>
-                            <p className="text-[15px] sm:text-[16px] text-gray-500">Stay tuned! Insightful articles are coming soon.</p>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+                {/* Articles List (1 Horizontal Rectangle Card per Row) */}
+                {isLoading ? (
+                    <div className="flex flex-col gap-6 w-full">
+                        {[0, 1, 2].map((i) => (
+                            <div key={i} className="bg-[#F5F5F7] rounded-4xl p-5 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center animate-pulse">
+                                <div className="lg:col-span-5 h-56 sm:h-64 rounded-3xl bg-white/80" />
+                                <div className="lg:col-span-7 space-y-3">
+                                    <div className="h-5 w-28 bg-white rounded-full" />
+                                    <div className="h-7 w-4/5 bg-slate-200 rounded-full" />
+                                    <div className="h-4 w-full bg-slate-200/80 rounded-full" />
+                                    <div className="h-4 w-2/3 bg-slate-200/80 rounded-full" />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                ) : blogPosts.length === 0 ? (
+                    <div className="text-center py-16">
+                        <div className="bg-[#F5F5F7] rounded-4xl p-10 max-w-2xl mx-auto">
+                            <h3 className="text-[22px] sm:text-[24px] font-bold text-[#071518] mb-2">No Articles Yet</h3>
+                            <p className="text-[15px] text-slate-500">Stay tuned! Insightful articles are coming soon.</p>
                         </div>
                     </div>
                 ) : (
                     <div className="flex flex-col w-full">
-                        <div className="flex flex-col sm:flex-row justify-between items-center mb-10 gap-6 w-full">
-                            <div className="flex items-center gap-3">
-                                <div className="w-2 h-8 rounded-full bg-brand-accent" />
-                                <h2 className="text-2xl sm:text-3xl font-bold text-brand-darkest tracking-tight">Latest <span className="text-brand-accent">Articles</span></h2>
-                            </div>
-                            {!showAll && blogPosts.length > 3 && (
-                                <button
-                                    onClick={() => setShowAll(true)}
-                                    className="group relative inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-white text-brand-darkest font-semibold tracking-wide text-[13px] sm:text-[14px] rounded-full border border-gray-200 overflow-hidden transition-all duration-500 hover:border-brand-accent hover:shadow-[0_8px_25px_-10px_rgba(32,166,168,0.4)] hover:-translate-y-0.5 cursor-pointer shrink-0"
+                        <div className="mb-8 w-full">
+                            <h2 className="text-2xl sm:text-3xl font-bold text-[#071518] tracking-tight">
+                                Latest{" "}
+                                <span
+                                    className="font-normal text-[#071518]"
+                                    style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
                                 >
-                                    <div className="absolute inset-0 bg-brand-lightest/40 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-in-out" />
-                                    <span className="relative z-10">View All Articles</span>
-                                    <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-brand-accent/10 text-brand-accent group-hover:bg-brand-accent group-hover:text-white transition-colors duration-500">
-                                        <svg className="w-3.5 h-3.5 transition-transform duration-500 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                                        </svg>
-                                    </div>
-                                </button>
-                            )}
+                                    Articles.
+                                </span>
+                            </h2>
                         </div>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
-                            {visiblePosts.map((post, index) => (
+
+                        <div className="flex flex-col gap-6 w-full">
+                            {blogPosts.slice(0, visibleCount).map((post, index) => (
                                 <BlogCard key={post.id} post={post} index={index} />
                             ))}
                         </div>
-                        {showAll && blogPosts.length > 3 && (
-                            <div className="flex justify-center mt-12 mb-4 w-full">
+
+                        {visibleCount < blogPosts.length && (
+                            <div className="mt-10 flex justify-center">
                                 <button
-                                    onClick={() => setShowAll(false)}
-                                    className="group relative inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-white text-brand-darkest font-semibold tracking-wide text-[13px] sm:text-[14px] rounded-full border border-gray-200 overflow-hidden transition-all duration-500 hover:border-brand-accent hover:shadow-[0_8px_25px_-10px_rgba(32,166,168,0.4)] hover:-translate-y-0.5 cursor-pointer"
+                                    type="button"
+                                    onClick={() => setVisibleCount((prev) => prev + 4)}
+                                    className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#071518] hover:bg-[#20A6A8] text-white text-sm sm:text-[15px] font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer shadow-sm"
                                 >
-                                    <div className="absolute inset-0 bg-brand-lightest/40 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out" />
-                                    <span className="relative z-10">View Less Articles</span>
-                                    <div className="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-brand-accent/10 text-brand-accent group-hover:bg-brand-accent group-hover:text-white transition-colors duration-500">
-                                        <svg className="w-3.5 h-3.5 transition-transform duration-500 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
-                                        </svg>
-                                    </div>
+                                    <span>View More Articles</span>
+                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                                    </svg>
                                 </button>
                             </div>
                         )}
@@ -105,65 +154,64 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
     );
 }
 
-function BlogCard({ post, index }: { post: BlogPost, index: number }) {
+function BlogCard({ post, index }: { post: BlogPost; index: number }) {
     const imageUrl = post.coverImage || post.image || '/Logo.png';
-    const displayCategory = post.tag || post.category || 'Blog';
+    const displayCategory = post.tag || post.category || 'Insights';
+    const theme = BLOG_CARD_THEMES[index % BLOG_CARD_THEMES.length];
+    const isReversed = index % 2 === 1;
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="group w-full"
-        >
-            <Link href={`/blog/${post.slug || post.id}`} className="block h-full">
-                <div className="bg-white/60 backdrop-blur-md rounded-xl shadow-sm overflow-hidden transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2 group-hover:border-brand-accent/30 flex flex-col h-full relative">
-
-                    {/* Image */}
-                    <div className="relative h-52 overflow-hidden shrink-0 bg-gray-50/50">
-                        {/* Blurred background image to prevent empty spaces (CSS background to avoid empty alt text) */}
-                        <div
-                            className="absolute inset-0 bg-cover bg-center blur-md opacity-25 scale-105 pointer-events-none"
-                            style={{ backgroundImage: `url(${imageUrl})` }}
-                            aria-hidden="true"
-                        />
-                        {/* Crisp contained foreground image */}
-                        <Image
+        <div className="block w-full">
+            <div className={`${theme.bg} rounded-4xl p-5 sm:p-7 lg:p-8 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center lg:min-h-96`}>
+                {/* Cover Image */}
+                <div className={`lg:col-span-6 flex items-center justify-center order-1 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <div className="rounded-3xl overflow-hidden max-w-full">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
                             src={imageUrl}
                             alt={post.title || "TARK AI Blog Article"}
-                            fill
-                            className="object-contain transition-transform duration-700 group-hover:scale-105 relative z-10"
+                            className="block max-h-64 sm:max-h-76 lg:max-h-84 w-auto max-w-full h-auto rounded-3xl"
                             draggable={false}
                         />
-                        {/* Tag on image top-right */}
-                        <div className="absolute top-3 right-3 z-20">
-                            <span className="inline-block px-3 py-1 rounded-full text-[12px] font-bold uppercase tracking-[0.12em] text-white bg-brand-accent shadow-md">
+                    </div>
+                </div>
+
+                {/* Content */}
+                <div className={`lg:col-span-6 flex flex-col justify-between gap-4 text-left order-2 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div>
+                        <div className="flex flex-wrap items-center gap-3 mb-3.5">
+                            <span className={`inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${theme.accentText} bg-white shadow-2xs`}>
                                 {displayCategory}
                             </span>
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                                <FaCalendarAlt className={theme.accentText} size={11} />
+                                {post.date}
+                            </span>
                         </div>
-                    </div>
 
-                    {/* Content */}
-                    <div className="p-5 flex flex-col gap-2 flex-1">
-                        {/* Date between image and title */}
-                        <span className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium text-gray-400">
-                            <FaCalendarAlt className="text-brand-accent" size={10} />
-                            {post.date}
-                        </span>
-                        <div className="border-t border-gray-100" />
-                        <h3 className="text-[18px] sm:text-[20px] font-semibold text-brand-darkest leading-snug group-hover:text-brand-accent transition-colors">
+                        <h3 className="text-2xl sm:text-[28px] lg:text-[34px] font-bold text-[#071518] leading-[1.16] tracking-tight mb-3.5">
                             {post.title}
                         </h3>
-                        <p className="text-[13px] sm:text-[14px] font-normal leading-[1.65] text-gray-600 flex-1">
+
+                        <p className="text-[14px] sm:text-[15.5px] font-normal leading-[1.65] text-slate-600 line-clamp-3">
                             {post.description}
                         </p>
                     </div>
 
-                    {/* Glow */}
-                    <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-brand-accent opacity-10 blur-3xl rounded-full group-hover:opacity-30 transition-opacity duration-500 pointer-events-none" />
+                    <div className="pt-2">
+                        <Link
+                            href={`/blog/${post.slug || post.id}`}
+                            prefetch={false}
+                            className="group/btn inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#071518] hover:bg-[#20A6A8] text-white text-xs sm:text-[13.5px] font-semibold transition-colors duration-300"
+                        >
+                            <span>Read Article</span>
+                            <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </Link>
+                    </div>
                 </div>
-            </Link>
-        </motion.div>
+            </div>
+        </div>
     );
 }

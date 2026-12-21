@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, AnimatePresence } from "motion/react";
 import { FaCalendarAlt } from "@react-icons/all-files/fa/FaCalendarAlt";
-import dynamic from "next/dynamic";
-
-const GeometricShapes = dynamic(() => import("./GeometricShapes"));
+import { FaChevronLeft } from "@react-icons/all-files/fa/FaChevronLeft";
+import { FaChevronRight } from "@react-icons/all-files/fa/FaChevronRight";
 
 interface BlogPost {
     id: number;
@@ -21,358 +21,205 @@ interface BlogPost {
     color?: string;
 }
 
+const BLOG_CARD_THEMES = [
+    { bg: "bg-[#EBF7F8]", accentText: "text-[#20A6A8]" },
+    { bg: "bg-[#F2EEFE]", accentText: "text-[#7C3AED]" },
+    { bg: "bg-[#FFF5EC]", accentText: "text-[#D97706]" },
+    { bg: "bg-[#ECFDF5]", accentText: "text-[#059669]" },
+];
+
 interface HomeBlogSectionProps {
     latestBlogs?: BlogPost[];
 }
 
 export default function HomeBlogSection({ latestBlogs }: HomeBlogSectionProps) {
-    const isHoveredRef = useRef(false);
-    const isVisibleRef = useRef(true);
-    const sectionRef = useRef<HTMLElement>(null);
     const [fetchedBlogs, setFetchedBlogs] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState(!latestBlogs || latestBlogs.length === 0);
-    const [isMobile, setIsMobile] = useState(false);
-    const scrollRef = useRef<HTMLDivElement>(null);
-    const isTouchingRef = useRef(false);
-    const resumeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-    useEffect(() => {
-        const checkMobile = () => {
-            setIsMobile(window.innerWidth < 1024);
-        };
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
-    // Only run mobile auto-scroll when section is in viewport
-    useEffect(() => {
-        if (!sectionRef.current) return;
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                isVisibleRef.current = entry.isIntersecting;
-            },
-            { threshold: 0.05 }
-        );
-        observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
-
-    // On load on mobile, start from middle to enable swiping both directions
-    useEffect(() => {
-        if (!scrollRef.current || !isMobile) return;
-        const setInitialPos = () => {
-            if (scrollRef.current) {
-                const oneSet = scrollRef.current.scrollWidth / 4;
-                if (oneSet > 0 && scrollRef.current.scrollLeft === 0) {
-                    scrollRef.current.scrollLeft = oneSet;
-                }
-            }
-        };
-        setInitialPos();
-        const timer = setTimeout(setInitialPos, 300);
-        return () => clearTimeout(timer);
-    }, [isMobile]);
-
-    // Continuous auto-scroll on mobile when not interacting
-    useEffect(() => {
-        if (!isMobile) return;
-        let animationFrameId: number;
-        let lastTime = performance.now();
-        let cachedOneSet = 0;
-
-        const updateMetrics = () => {
-            if (scrollRef.current) {
-                cachedOneSet = scrollRef.current.scrollWidth / 4;
-            }
-        };
-        updateMetrics();
-        window.addEventListener('resize', updateMetrics);
-
-        const playScroll = (time: number) => {
-            if (isVisibleRef.current && !isTouchingRef.current && !isHoveredRef.current && scrollRef.current) {
-                if (time - lastTime >= 16) {
-                    if (!cachedOneSet) updateMetrics();
-                    const el = scrollRef.current;
-                    if (cachedOneSet > 0) {
-                        if (el.scrollLeft >= cachedOneSet * 2) {
-                            el.scrollLeft -= cachedOneSet;
-                        } else {
-                            el.scrollLeft += 1;
-                        }
-                    }
-                    lastTime = time;
-                }
-            }
-            animationFrameId = requestAnimationFrame(playScroll);
-        };
-
-        animationFrameId = requestAnimationFrame(playScroll);
-        return () => {
-            if (animationFrameId) cancelAnimationFrame(animationFrameId);
-            window.removeEventListener('resize', updateMetrics);
-            if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
-        };
-    }, [isMobile]);
-
-    const handleTouchStart = () => {
-        isTouchingRef.current = true;
-        isHoveredRef.current = true;
-        if (scrollRef.current) {
-            scrollRef.current.style.scrollSnapType = 'x mandatory';
-        }
-        if (resumeTimeoutRef.current) {
-            clearTimeout(resumeTimeoutRef.current);
-            resumeTimeoutRef.current = null;
-        }
-    };
-
-    const handleTouchEnd = () => {
-        isTouchingRef.current = false;
-        if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
-        resumeTimeoutRef.current = setTimeout(() => {
-            if (!isTouchingRef.current) {
-                if (scrollRef.current) {
-                    scrollRef.current.style.scrollSnapType = 'none';
-                }
-                isHoveredRef.current = false;
-            }
-        }, 2000);
-    };
-
-    const handleScroll = () => {
-        if (!scrollRef.current || !isMobile) return;
-        const el = scrollRef.current;
-        const oneSet = el.scrollWidth / 4;
-        if (oneSet > 0) {
-            if (el.scrollLeft >= oneSet * 3) {
-                el.scrollLeft -= oneSet;
-            } else if (el.scrollLeft <= 50) {
-                el.scrollLeft += oneSet;
-            }
-        }
-    };
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [direction, setDirection] = useState(1);
 
     useEffect(() => {
         if (!latestBlogs || latestBlogs.length === 0) {
-            fetch('/api/blogs')
-                .then(res => res.json())
-                .then(data => {
-                    const sorted = data.sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, 4);
+            fetch("/api/blogs")
+                .then((res) => res.json())
+                .then((data) => {
+                    const sorted = Array.isArray(data)
+                        ? data
+                              .sort((a: BlogPost, b: BlogPost) => new Date(b.date).getTime() - new Date(a.date).getTime())
+                              .slice(0, 6)
+                        : [];
                     setFetchedBlogs(sorted);
                     setLoading(false);
                 })
-                .catch(err => {
+                .catch((err) => {
                     console.error(err);
                     setLoading(false);
                 });
         }
     }, [latestBlogs]);
 
-    const displayBlogs = (latestBlogs && latestBlogs.length > 0) ? latestBlogs : fetchedBlogs;
+    const displayBlogs = latestBlogs && latestBlogs.length > 0 ? latestBlogs : fetchedBlogs;
 
     if (!loading && displayBlogs.length === 0) return null;
 
-    const featuredPost = displayBlogs[0];
-    const scrollBlogs = displayBlogs.slice(1);
+    const total = displayBlogs.length;
+    const safeIndex = total > 0 ? currentIndex % total : 0;
+    const post = displayBlogs[safeIndex];
+
+    const handlePrev = () => {
+        if (total <= 1) return;
+        setDirection(-1);
+        setCurrentIndex((prev) => (prev - 1 + total) % total);
+    };
+
+    const handleNext = () => {
+        if (total <= 1) return;
+        setDirection(1);
+        setCurrentIndex((prev) => (prev + 1) % total);
+    };
+
+    if (loading || !post) {
+        return (
+            <section className="py-10 sm:py-12 lg:py-14 bg-[#F8FCFC]">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="h-80 rounded-4xl bg-white/80 animate-pulse border border-[#20A6A8]/15" />
+                </div>
+            </section>
+        );
+    }
+
+    const imageUrl = post.coverImage || post.image || "/Logo.png";
+    const displayCategory = post.tag || post.category || "Insights";
+    const theme = BLOG_CARD_THEMES[safeIndex % BLOG_CARD_THEMES.length];
 
     return (
-        <section ref={sectionRef} className="pt-8 pb-10 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-28 bg-[#EAF7F7] relative z-20 overflow-hidden">
-            <GeometricShapes />
-            <div className="max-w-350 mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-                
-                {/* Header Container */}
-                <div className="relative mb-6 sm:mb-12 lg:mb-16 max-w-full mx-auto flex flex-col items-center">
-                    
-                    {/* Centered Content */}
-                    <div className="text-center max-w-4xl mx-auto flex flex-col items-center">
-                        <div className="flex items-center justify-center gap-4 mb-4 sm:mb-6">
-                            <div className="w-12 h-px bg-[#20A6A8]/40"></div>
-                            <div className="px-5 py-1.5 rounded-full bg-[#20A6A8]/10 text-[#20A6A8] border border-[#20A6A8]/20 text-[13px] sm:text-[14px] font-medium leading-normal tracking-wide">
-                                Latest Updates
-                            </div>
-                            <div className="w-12 h-px bg-[#20A6A8]/40"></div>
-                        </div>
+        <section id="blog" className="py-10 sm:py-12 lg:py-14 bg-[#F8FCFC] relative overflow-hidden">
+            {/* Subtle Ambient Glow */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#9FEFFF]/20 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#20A6A8]/10 rounded-full blur-[120px] pointer-events-none" />
 
-                        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.15] tracking-[-0.03em] text-[#0F1C1E] mb-3 sm:mb-6">
-                            Discover Latest <span className="text-[#20A6A8]">Insights & News</span>
-                        </h2>
-                        
-                        <p className="text-[15px] sm:text-[16px] lg:text-[17px] font-normal leading-relaxed text-slate-500 max-w-3xl mx-auto px-4">
-                            Stay up-to-date with the latest trends, expert insights, and success stories. Learn about industry shifts, technical tutorials, and career advice to accelerate your learning journey and stay ahead in the AI revolution.
-                        </p>
-                    </div>
+            {/* Subtle 3D Glass Accent Graphic in Open Side Margin */}
+            <div className="hidden lg:block absolute top-12 left-8 xl:left-16 w-28 h-20 pointer-events-none select-none opacity-80 -rotate-6 z-0" aria-hidden="true">
+                <Image
+                    src="/images/accents/accent-chat-bubble.png"
+                    alt=""
+                    fill
+                    sizes="112px"
+                    className="object-contain drop-shadow-[0_14px_24px_rgba(32,166,168,0.14)]"
+                    unoptimized
+                />
+            </div>
 
-                    {/* Right-aligned Link (Desktop) */}
-                    <div className="hidden lg:flex absolute right-0 bottom-2 items-center">
-                        <Link href="/blog" className="text-[#20A6A8] hover:text-[#188082] text-[15px] font-semibold transition-colors duration-300 group flex items-center gap-1.5">
-                            View all articles 
-                            <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
-                        </Link>
-                    </div>
-
-                    {/* Right-aligned Link (Mobile/Tablet fallback - placed below text) */}
-                    <div className="lg:hidden mt-3 sm:mt-6 flex justify-end w-full px-4">
-                        <Link href="/blog" className="text-[#20A6A8] hover:text-[#188082] text-sm font-semibold transition-colors duration-300 group flex items-center gap-1.5">
-                            View all articles 
-                            <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
-                        </Link>
-                    </div>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                {/* Editorial Section Header */}
+                <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 gsap-fade-up">
+                    <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.08] tracking-[-0.03em] text-[#071518] mb-3.5">
+                        Discover Latest <br />
+                        <span
+                            className="font-normal text-[#071518]"
+                            style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                        >
+                            Insights &amp; News.
+                        </span>
+                    </h2>
+                    <p className="text-[13px] sm:text-[14.5px] font-normal leading-[1.6] text-slate-500 max-w-lg mx-auto">
+                        Stay up-to-date with the latest AI trends, technical tutorials, and career insights from our mentors.
+                    </p>
                 </div>
 
-                <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 w-full items-stretch">
-                    
-                    {/* Left Column (Featured Blog) */}
-                    <div className="lg:w-1/3 flex flex-col justify-start z-30">
-                        {featuredPost && (
-                            <Link href={`/blog/${featuredPost.slug || featuredPost.id}`} className="block h-92 sm:h-115 w-full group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-shadow duration-500 border border-white/50">
-                                {/* Background Image */}
-                                <Image
-                                    src={featuredPost.coverImage || featuredPost.image || '/Logo.png'}
-                                    alt={featuredPost.title || "TARK AI Featured Article"}
-                                    fill
-                                    className="object-cover transition-all duration-700 lg:group-hover:scale-105 lg:group-hover:blur-[3px]"
-                                />
-                                {/* Dark Gradient Overlay */}
-                                <div className="absolute inset-0 bg-linear-to-t from-[#0F1C1E] via-[#0F1C1E]/40 to-transparent pointer-events-none z-10 transition-opacity duration-300"></div>
-                                
-                                {/* Hover Dark Overlay (Just for darkening the blurred image) */}
-                                <div className="absolute inset-0 bg-[#0F1C1E]/50 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                                
-                                {/* Top-Right Badge */}
-                                <div className="absolute top-5 right-5 z-30 pointer-events-none">
-                                    <span className="inline-block px-4 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-[#0F1C1E] bg-white shadow-lg">
-                                       {featuredPost.tag || featuredPost.category || 'Featured'}
-                                    </span>
-                                </div>
-                                
-                                {/* Content on top */}
-                                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 flex flex-col gap-2 z-30">
-                                    <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug transition-colors duration-300">
-                                        {featuredPost.title}
-                                    </h3>
-                                    
-                                    {/* Hover Reveal Button Below Heading */}
-                                    <div className="flex justify-end w-full overflow-hidden h-0 group-hover:h-8 group-hover:mt-2 transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0">
-                                        <div className="inline-flex items-center gap-2 text-[#20A6A8] hover:text-white font-semibold text-[14px] transition-colors">
-                                            Read Article 
-                                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                            </svg>
+                {/* Single Rectangle iOS Blog Card */}
+                <div className="relative">
+                    <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                            key={post.slug || post.id}
+                            initial={{ opacity: 0, x: direction > 0 ? 32 : -32 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: direction > 0 ? -32 : 32 }}
+                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                            <div className="block w-full">
+                                <div className={`${theme.bg} rounded-4xl p-5 sm:p-7 lg:p-8 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center lg:min-h-96`}>
+                                    {/* Left: Full Uncropped Image */}
+                                    <div className="lg:col-span-6 flex items-center justify-center">
+                                        <div className="rounded-3xl overflow-hidden max-w-full">
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img
+                                                src={imageUrl}
+                                                alt={post.title || "TARK AI Blog Article"}
+                                                className="block max-h-64 sm:max-h-76 lg:max-h-84 w-auto max-w-full h-auto rounded-3xl"
+                                                draggable={false}
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {/* Right: Content */}
+                                    <div className="lg:col-span-6 flex flex-col justify-between gap-4 text-left">
+                                        <div>
+                                            {/* Category Pill + Date */}
+                                            <div className="flex flex-wrap items-center gap-3 mb-3.5">
+                                                <span className={`inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${theme.accentText} bg-white shadow-2xs`}>
+                                                    {displayCategory}
+                                                </span>
+                                                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                                                    <FaCalendarAlt className={theme.accentText} size={11} />
+                                                    {post.date}
+                                                </span>
+                                            </div>
+
+                                            {/* Title */}
+                                            <h3 className="text-2xl sm:text-[28px] lg:text-[34px] font-bold text-[#071518] leading-[1.16] tracking-tight mb-3.5">
+                                                {post.title}
+                                            </h3>
+
+                                            {/* Excerpt */}
+                                            <p className="text-[14px] sm:text-[15.5px] font-normal leading-[1.65] text-slate-600 line-clamp-3">
+                                                {post.description}
+                                            </p>
+                                        </div>
+
+                                        {/* Card Footer Action */}
+                                        <div className="pt-2">
+                                            <Link
+                                                href={`/blog/${post.slug || post.id}`}
+                                                prefetch={false}
+                                                className="group/btn inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#071518] hover:bg-[#20A6A8] text-white text-xs sm:text-[13.5px] font-semibold transition-colors duration-300"
+                                            >
+                                                <span>Read Article</span>
+                                                <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                                                </svg>
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>
-                            </Link>
-                        )}
-                    </div>
-
-                    {/* Right Column (Auto-Scroll on Desktop, Touch-Swipeable on Mobile) */}
-                    <div className="w-full max-w-full min-w-0 lg:w-2/3 overflow-hidden relative pt-4 lg:pt-0">
-                        {/* Fade edges */}
-                        <div className="hidden lg:block absolute top-0 bottom-0 left-0 w-8 sm:w-16 bg-linear-to-r from-[#EAF7F7] to-transparent z-10 pointer-events-none" />
-                        <div className="hidden lg:block absolute top-0 bottom-0 right-0 w-8 sm:w-16 bg-linear-to-l from-[#EAF7F7] to-transparent z-10 pointer-events-none" />
-                        
-                        <div 
-                            ref={scrollRef}
-                            onScroll={handleScroll}
-                            className="flex overflow-x-auto overflow-y-hidden lg:overflow-hidden items-center h-full w-full max-w-full touch-auto overscroll-x-contain sm:overscroll-x-auto custom-scrollbar-hide [&::-webkit-scrollbar]:hidden"
-                            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
-                            onMouseEnter={() => { if (!isMobile) isHoveredRef.current = true; }}
-                            onMouseLeave={() => { if (!isMobile) isHoveredRef.current = false; }}
-                            onTouchStart={handleTouchStart}
-                            onTouchEnd={handleTouchEnd}
-                            onTouchCancel={handleTouchEnd}
-                        >
-                            <div 
-                                className="flex gap-4 sm:gap-6 shrink-0 w-max lg:animate-[scroll-marquee-left_25s_linear_infinite] hover:[animation-play-state:paused]"
-                                
-                            >
-                                {[0, 1, 2, 3].map((setIndex) => (
-                                    <div key={setIndex} className="flex gap-6 shrink-0">
-                                        {scrollBlogs.map((post) => (
-                                            <div key={`${setIndex}-${post.id}`} className="w-68 sm:w-87.5 shrink-0 h-96 sm:h-110 flex snap-start sm:snap-align-none transform-[translateZ(0)]">
-                                                <BlogCard post={post} />
-                                            </div>
-                                        ))}
-                                    </div>
-                                ))}
                             </div>
-                        </div>
-                    </div>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
 
+                {/* Under-Card Apple-Style Circular < > Controls (Right Aligned) */}
+                <div className="mt-5 flex items-center justify-end gap-3">
+                    <button
+                        type="button"
+                        onClick={handlePrev}
+                        disabled={total <= 1}
+                        aria-label="Previous blog"
+                        className="w-9 h-9 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-600 hover:text-slate-800 flex items-center justify-center transition-colors active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    >
+                        <FaChevronLeft className="text-xs -ml-0.5" />
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={handleNext}
+                        disabled={total <= 1}
+                        aria-label="Next blog"
+                        className="w-9 h-9 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 hover:text-slate-900 flex items-center justify-center transition-colors active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    >
+                        <FaChevronRight className="text-xs -mr-0.5" />
+                    </button>
                 </div>
             </div>
-
-            <style dangerouslySetInnerHTML={{
-                __html: `
-                @keyframes scroll-marquee-left {
-                    0% { transform: translateX(0); }
-                    100% { transform: translateX(-50%); }
-                }
-                `
-            }} />
         </section>
-    );
-}
-
-function BlogCard({ post }: { post: BlogPost }) {
-    const imageUrl = post.coverImage || post.image || '/Logo.png';
-    const displayCategory = post.tag || post.category || 'Blog';
-
-    return (
-        <div className="group w-full h-full flex flex-col cursor-pointer">
-            <Link href={`/blog/${post.slug || post.id}`} className="block h-full flex-1">
-                <div className="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col h-full relative border border-gray-100">
-
-                    {/* Image */}
-                    <div className="relative h-52 overflow-hidden shrink-0 bg-gray-50/50">
-                        {/* Crisp contained foreground image */}
-                        <Image
-                            src={imageUrl}
-                            alt={post.title || "TARK AI Blog Article"}
-                            fill
-                            className="object-contain transition-transform duration-700 relative z-10"
-                            draggable={false}
-                        />
-
-                        {/* Hover Overlay with Read Article */}
-                        <div className="hidden lg:flex absolute inset-0 bg-[#0F1C1E]/70 backdrop-blur-[2px] z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-center justify-center">
-                            <div className="inline-flex items-center gap-2 text-white font-semibold text-[13px] translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                Read Article 
-                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                </svg>
-                            </div>
-                        </div>
-
-                        {/* Tag on image top-right */}
-                        <div className="absolute top-3 right-3 z-20">
-                            <span className="inline-block px-3 py-1 rounded-full text-[12px] font-bold uppercase tracking-[0.12em] text-white bg-brand-accent shadow-md">
-                                {displayCategory}
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-5 flex flex-col gap-2 flex-1 relative z-10">
-                        {/* Date between image and title */}
-                        <span className="flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium text-gray-400">
-                            <FaCalendarAlt className="text-brand-accent" size={10} />
-                            {post.date}
-                        </span>
-                        <div className="border-t border-gray-100" />
-                        <h3 className="text-[18px] sm:text-[20px] font-semibold text-brand-darkest leading-snug">
-                            {post.title}
-                        </h3>
-                        <p className="text-[13px] sm:text-[14px] font-normal leading-[1.65] text-gray-600 line-clamp-3 mb-2">
-                            {post.description}
-                        </p>
-                    </div>
-                </div>
-            </Link>
-        </div>
     );
 }

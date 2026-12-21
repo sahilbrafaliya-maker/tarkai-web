@@ -8,6 +8,7 @@ import { FaBars } from "@react-icons/all-files/fa/FaBars";
 import { FaTimes } from "@react-icons/all-files/fa/FaTimes";
 
 import { motion, AnimatePresence, Variants } from 'motion/react';
+import AdmissionPopup, { openAdmissionPopup } from './AdmissionPopup';
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -103,34 +104,34 @@ export default function Navbar() {
 
     const navLinks = [
         { name: 'Programs', href: '/programs' },
-        { name: 'Admissions', href: '/admission' },
-        { name: 'Blogs', href: '/blog' },
+        { name: 'Events', href: '/events' },
         { name: 'Team', href: '/team' },
         { name: 'About', href: '/about' },
+        { name: 'Contact', href: '/contact' },
     ];
 
     return (
-        <nav className={`fixed left-0 right-0 z-50 transition-all duration-500 flex justify-center ${isVisible ? 'translate-y-0' : '-translate-y-[150%]'} ${isScrolled ? 'top-4' : 'top-0'} ${!isScrolled && !isHome ? 'bg-white shadow-sm' : ''}`}>
+        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 flex justify-center ${isVisible ? 'translate-y-0' : '-translate-y-[150%]'} ${isScrolled ? 'bg-white/90 backdrop-blur-xl' : !isHome ? 'bg-white' : 'bg-transparent'}`}>
             <motion.div
                 initial={isHome ? "hidden" : "visible"}
                 animate="visible"
                 variants={containerVariants}
-                className={`flex justify-between items-center relative transition-all duration-500 ease-in-out px-4 sm:px-6 ${isScrolled
-                    ? 'w-[95%] max-w-5xl h-14 sm:h-16 rounded-full bg-brand-lightest/80 backdrop-blur-xl shadow-lg shadow-brand-dark/5'
-                    : 'w-full max-w-7xl h-16 sm:h-20 md:h-24 bg-transparent'
+                className={`flex justify-between items-center relative transition-all duration-300 ease-in-out w-full max-w-7xl px-4 sm:px-6 ${isScrolled
+                    ? 'h-16 sm:h-18'
+                    : 'h-16 sm:h-20 md:h-24'
                     }`}
             >
 
                 {/* Logo - Left Aligned */}
-                <motion.div variants={itemVariants} className="shrink-0 flex items-center">
-                    <Link href="/" className="flex items-center">
+                <motion.div variants={itemVariants} className="shrink-0 flex items-center p-0 m-0">
+                    <Link href="/" className="flex items-center p-0 m-0">
                         <Image
                             src="/Logo.png"
                             alt="TarkAI Logo"
-                            width={140}
-                            height={50}
-                            sizes="(max-width: 768px) 140px, 140px"
-                            className={`w-auto object-contain transition-all duration-300 ${isScrolled ? 'h-8 sm:h-10' : 'h-10 sm:h-14 md:h-16'}`}
+                            width={180}
+                            height={64}
+                            sizes="(max-width: 768px) 150px, 180px"
+                            className={`w-auto object-contain transition-all duration-300 ${isScrolled ? 'h-12 sm:h-14' : 'h-12 sm:h-14 md:h-16'}`}
                             priority
                             draggable={false}
                         />
@@ -138,9 +139,8 @@ export default function Navbar() {
                 </motion.div>
 
                 {/* Navigation Links - Centered (Desktop) */}
-                <motion.div
-                    layoutRoot
-                    className={`hidden md:flex items-center absolute left-1/2 transform -translate-x-1/2 ${isScrolled ? 'gap-1' : 'gap-2'}`}
+                <div
+                    className={`hidden md:flex items-center absolute left-1/2 transform -translate-x-1/2 ${isScrolled ? 'gap-2' : 'gap-4'}`}
                 >
                     {navLinks.map((link) => {
                         const isActive = pathname === link.href;
@@ -148,44 +148,51 @@ export default function Navbar() {
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                onClick={() => setHoveredLink(null)}
-                                onMouseEnter={() => setHoveredLink(link.name)}
-                                onMouseLeave={() => setHoveredLink(null)}
-                                className={`relative px-4 py-2 rounded-full text-[12px] sm:text-[13px] uppercase tracking-wide transition-colors duration-300 z-10 ${isActive ? 'font-semibold text-brand-darkest' : 'font-semibold text-brand-dark hover:text-brand-darkest'
-                                    }`}
+                                className={`group relative px-3 py-2 text-[14px] sm:text-[15px] font-semibold capitalize transition-all duration-200 hover:-translate-y-0.5 ${
+                                    isActive
+                                        ? 'text-[#20A6A8]'
+                                        : 'text-[#071518]/80 hover:text-[#20A6A8]'
+                                }`}
                             >
-                                {hoveredLink === link.name && (
-                                    <motion.span
-                                        layoutId="navbar-hover-pill"
-                                        className="absolute inset-0 bg-white/50 rounded-full -z-10"
-                                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                                    />
-                                )}
-                                {isActive && !hoveredLink && (
-                                    <span
-                                        className="absolute inset-0 bg-white/30 rounded-full -z-10 transition-opacity duration-200"
-                                    />
-                                )}
-                                {link.name}
+                                <span>{link.name}</span>
+                                <span
+                                    className={`absolute left-3 right-3 bottom-0.5 h-[2px] rounded-full bg-[#20A6A8] origin-center transition-transform duration-250 ease-out ${
+                                        isActive
+                                            ? 'scale-x-100'
+                                            : 'scale-x-0 group-hover:scale-x-100'
+                                    }`}
+                                />
                             </Link>
                         );
                     })}
-                </motion.div>
+                </div>
 
-                {/* Contact Button - Right Aligned (Desktop) */}
-                <motion.div variants={itemVariants} className="hidden md:flex items-center">
-                    <Link href="/contact" className={`relative group overflow-hidden rounded-full font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-brand-accent/30 active:scale-95 ${isScrolled ? 'px-6 py-2 text-[15px]' : 'px-8 py-3 text-[16px]'}`}>
+                {/* Contact Number & Inquire Now Button - Right Aligned (Desktop) */}
+                <motion.div variants={itemVariants} className="hidden md:flex items-center gap-2.5 shrink-0">
+                    <a
+                        href="tel:+919712358689"
+                        className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EBF7F8] hover:bg-[#D7F0F2] text-[#147A7C] text-[13.5px] font-semibold transition-colors whitespace-nowrap"
+                    >
+                        <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span>+91 97123 58689</span>
+                    </a>
+                    <button
+                        type="button"
+                        onClick={() => openAdmissionPopup()}
+                        className="relative group overflow-hidden rounded-full px-5 py-2 text-[13.5px] font-semibold text-white shadow-md transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-brand-accent/30 active:scale-95 cursor-pointer whitespace-nowrap"
+                    >
                         <span className="absolute inset-0 bg-linear-to-r from-brand-accent to-brand-dark transition-all duration-300 group-hover:scale-110"></span>
 
                         {/* Infinite Shimmer Wave */}
                         <span className="animate-wave z-10"></span>
 
                         <span className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></span>
-                        <span className="relative flex items-center gap-2 z-20">
-                            Book Demo
-                            <svg className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        <span className="relative flex items-center gap-1.5 z-20">
+                            Inquire Now
                         </span>
-                    </Link>
+                    </button>
                 </motion.div>
 
                 {/* Mobile Menu Button */}
@@ -214,7 +221,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.3, ease: 'easeInOut' }}
-                        className={`md:hidden absolute left-0 right-0 mx-3 sm:mx-4 mt-2 overflow-hidden rounded-2xl bg-brand-lightest/95 backdrop-blur-md border border-brand-accent/20 shadow-xl z-40 ${isScrolled ? 'top-16 sm:top-20' : 'top-18 sm:top-22 md:top-24'}`}
+                        className={`md:hidden absolute left-0 right-0 mx-3 sm:mx-4 mt-2 overflow-hidden rounded-3xl bg-white/90 backdrop-blur-2xl border border-white/70 shadow-ios-lg z-40 ${isScrolled ? 'top-16 sm:top-20' : 'top-18 sm:top-22 md:top-24'}`}
                     >
                         <div className="flex flex-col p-3 sm:p-4 space-y-1.5 sm:space-y-2">
                             {navLinks.map((link) => {
@@ -224,8 +231,8 @@ export default function Navbar() {
                                         key={link.name}
                                         href={link.href}
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className={`block w-full text-center px-3 py-2 sm:px-4 sm:py-3 rounded-xl text-[14px] sm:text-[16px] transition-all duration-200 ${isActive
-                                            ? 'font-semibold bg-brand-accent/10 text-brand-accent shadow-xs'
+                                        className={`block w-full text-center px-3 py-2 sm:px-4 sm:py-3 rounded-2xl text-[14px] sm:text-[16px] transition-all duration-200 ${isActive
+                                            ? 'font-semibold bg-brand-accent/12 text-brand-accent shadow-xs'
                                             : 'font-medium text-brand-dark hover:font-semibold hover:bg-brand-lightest/50 hover:text-brand-accent'
                                             }`}
                                     >
@@ -233,23 +240,27 @@ export default function Navbar() {
                                     </Link>
                                 );
                             })}
-                            <Link
-                                href="/contact"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                className="mt-2.5 sm:mt-4 w-full flex justify-center"
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setIsMobileMenuOpen(false);
+                                    openAdmissionPopup();
+                                }}
+                                className="mt-2.5 sm:mt-4 w-full flex justify-center cursor-pointer"
                             >
                                 <div className="relative group overflow-hidden px-6 py-2.5 sm:px-8 sm:py-3 rounded-full font-bold text-white shadow-xl transition-all duration-300 active:scale-95 w-full text-center text-[14px] sm:text-[16px]">
                                     <span className="absolute inset-0 bg-linear-to-r from-brand-accent to-brand-dark"></span>
                                     <span className="relative flex items-center justify-center gap-2 z-20">
-                                        Book Demo
-                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                        Inquire Now
+                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                                     </span>
                                 </div>
-                            </Link>
+                            </button>
                         </div>
                     </motion.div>
                 )}
             </AnimatePresence>
+            <AdmissionPopup />
         </nav>
     );
 }

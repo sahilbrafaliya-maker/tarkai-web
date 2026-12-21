@@ -102,12 +102,12 @@ export async function POST(request: Request) {
 
         // Resolve specific brochure
         const brochureMap: Record<string, string> = {
-            'Python Foundation': '/Python Course Brochure.pdf',
-            'Advanced Python': '/Python Course Brochure.pdf',
-            'Professional Data Analytics': '/Data Analystics Brochure.pdf',
-            'Data Science & Strategic Analytics': '/Data Analystics Brochure.pdf',
+            'Python Foundation': '/brochures/Python Course Brochure.pdf',
+            'Advanced Python': '/brochures/Python Course Brochure.pdf',
+            'Professional Data Analytics': '/brochures/Data Analystics Brochure.pdf',
+            'Data Science & Strategic Analytics': '/brochures/Data Analystics Brochure.pdf',
         };
-        const resolvedBrochurePath = brochureUrl || brochureMap[cleanProgram] || '/TarkAI Edtech Brochure.pdf';
+        const resolvedBrochurePath = brochureUrl || brochureMap[cleanProgram] || '/brochures/TarkAI Edtech Brochure.pdf';
         const brochureDownloadUrl = `https://tarkaiedtech.com${encodeURI(resolvedBrochurePath)}`;
 
         // Persist in MongoDB with eventId idempotency
