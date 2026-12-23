@@ -93,6 +93,267 @@ const testimonials = [
     location: 'Surat',
     text: 'TarkAI has given me a much better understanding of AI and Machine Learning. I really like that the sessions are focused on practical skills instead of only presentations. Building projects has made learning much more interesting.',
     tag: 'AI / ML Architect',
+  },
+  {
+    name: 'Nital Baldaniya',
+    role: 'Verified Student',
+    initials: 'NB',
+    rating: 5,
+    location: 'Surat',
+    text: 'Fantastic AI & ML course! The concepts are explained clearly from scratch, and the hands-on projects really help solidify what you learn. Supportive instructors and a very practical, industry-relevant syllabus. Worth every bit of time and effort!',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Dipesh Pardhi',
+    role: 'Verified Student',
+    initials: 'DP',
+    rating: 5,
+    location: 'Surat',
+    text: 'My experience with Tark AI Edtech Pvt. Ltd. has been good. The company provides a positive learning environment, with a focus on innovation, technology, and skill development. The team is supportive and the overall approach is professional.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Abhishek Mangroliya',
+    role: 'Verified Student',
+    initials: 'AM',
+    rating: 5,
+    location: 'Surat',
+    text: 'I had a great experience with Tarkai EdTech. The learning environment is good, the team is supportive, and the guidance is helpful. They provide valuable knowledge and focus on students\' learning and development. Overall, a good place to learn new skills and improve your career. Highly recommended!',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Aadi Sonani',
+    role: 'AI / ML Architect Student',
+    initials: 'AS',
+    rating: 5,
+    location: 'Surat',
+    text: 'I\'m currently learning AI/ML Architecture at Tark AI EdTech, and my experience has been really great. The teaching is good, Sahil Sir and Kashish Ma\'am are supportive, and we get to work on practical projects related to AI, ML, Deep Learning...',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Dharmesh Hadiya',
+    role: 'Verified Student',
+    initials: 'DH',
+    rating: 5,
+    location: 'Surat',
+    text: 'Really glad to see TarkAI bringing something new to the learning space. It\'s nice to see the focus on AI and practical skills. All the best to the team for what they\'re building. Keep growing!',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Shailesh Hadiya',
+    role: 'Verified Student',
+    initials: 'SH',
+    rating: 5,
+    location: 'Surat',
+    text: 'I completed a course at Tark AI EdTech Pvt. Ltd. The knowledge and skills I gained from the course have been very helpful in my college studies, strengthening my understanding of key concepts and supporting my overall academic development.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Pari Gupta',
+    role: 'Verified Student',
+    initials: 'PG',
+    rating: 5,
+    location: 'Surat',
+    text: 'Had a great experience with TarkAI Edtech Pvt. Ltd. The learning environment is excellent, and the teaching approach is very helpful and easy to understand. Overall, a wonderful experience. Highly recommended!',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Krisha Hirpara',
+    role: 'Verified Student',
+    initials: 'KH',
+    rating: 5,
+    location: 'Surat',
+    text: 'I am student of Tark AI EdTech and Sahil bhai and Kashish Ma\'am is so helpful for future advice. Well-structured lessons, regular practice, and helpful feedback whenever you get stuck.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Nikita Keshan',
+    role: 'Verified Student',
+    initials: 'NK',
+    rating: 5,
+    location: 'Surat',
+    text: 'Where AI meets education and innovation meets excellence! A promising platform with great potential. Keep growing, Tark AI!',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Abhishek Mangroliya',
+    role: 'Verified Student',
+    initials: 'AM',
+    rating: 5,
+    location: 'Surat',
+    text: 'Very good learning experience. I really liked the practical sessions and supportive teaching staff.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Suraj Katiyare',
+    role: 'Verified Student',
+    initials: 'SK',
+    rating: 5,
+    location: 'Surat',
+    text: 'TarkAI EdTech provides quality education in AI and technology. A good choice for students who want to build their technical skills.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Anurag Baghel',
+    role: 'Verified Student',
+    initials: 'AB',
+    rating: 5,
+    location: 'Surat',
+    text: 'TarkAI EdTech provides quality education in AI and emerging technologies. Worth learning here!',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Abhishek Mangroliya',
+    role: 'Verified Student',
+    initials: 'AM',
+    rating: 5,
+    location: 'Surat',
+    text: 'Great institute for learning Artificial Intelligence and Machine Learning. The teaching approach is practical and easy to understand.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Namrata Rakholiya',
+    role: 'Verified Student',
+    initials: 'NR',
+    rating: 5,
+    location: 'Surat',
+    text: 'Excellent institute for students interested in Artificial Intelligence. Highly recommended!',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Katariya Umesh',
+    role: 'Verified Student',
+    initials: 'KU',
+    rating: 5,
+    location: 'Surat',
+    text: 'Great initiative! Looking forward to seeing what TarkAI brings to the AI education space. Best wishes to the team.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Netra Desai',
+    role: 'Verified Student',
+    initials: 'ND',
+    rating: 5,
+    location: 'Surat',
+    text: 'Really good experience at TarkAI. The teaching style is simple, and concepts are explained properly.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Prince Vaghasiya',
+    role: 'Verified Student',
+    initials: 'PV',
+    rating: 5,
+    location: 'Surat',
+    text: 'Best place to learn AI and Machine Learning in Surat. Good teaching and hands-on projects.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Akash Ranpariya',
+    role: 'Verified Student',
+    initials: 'AR',
+    rating: 5,
+    location: 'Surat',
+    text: 'Great learning experience at TarkAI EdTech. The concepts are explained clearly, and practical learning is excellent.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Abhi',
+    role: 'Verified Student',
+    initials: 'AB',
+    rating: 5,
+    location: 'Surat',
+    text: 'One of the best places in Surat to learn AI. The trainers explain concepts clearly with real-world examples.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Sangeeta Dwivedi',
+    role: 'Verified Student',
+    initials: 'SD',
+    rating: 5,
+    location: 'Surat',
+    text: 'This is a very good foundation. If you want to learn something for your eyes, you can learn it.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Tarun Rajpara',
+    role: 'Verified Student',
+    initials: 'TR',
+    rating: 5,
+    location: 'Surat',
+    text: 'Excellent learning experience with practical knowledge, project-based learning, and helpful guidance.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Roshan Kathrotiya',
+    role: 'Verified Student',
+    initials: 'RK',
+    rating: 5,
+    location: 'Surat',
+    text: 'A great platform to develop technical skills and work on real-world projects.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Mr Manav Ghevariya',
+    role: 'Verified Student',
+    initials: 'MG',
+    rating: 5,
+    location: 'Surat',
+    text: 'Excellent interview preparation, resume building, and placement support. Helped me gain huge confidence in my career path.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Dharmesh Kalathiya',
+    role: 'Verified Student',
+    initials: 'DK',
+    rating: 5,
+    location: 'Surat',
+    text: 'Delivering real value in modern tech education. Thank you to the entire TARKAI team!',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Pinal Patel',
+    role: 'Verified Student',
+    initials: 'PP',
+    rating: 5,
+    location: 'Surat',
+    text: 'Perfect platform for beginners as well as advanced learners.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Deni Rafaliya',
+    role: 'AI / ML Architect Student',
+    initials: 'DR',
+    rating: 5,
+    location: 'Surat',
+    text: 'I am the student of AI/ML architect program at Tark AI. I am genuinely says that the course is very good and I am satisfied with the course structure and it\'s explanation by faculty of the Tark AI.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Gj Savaliya',
+    role: 'AI / ML Architect Student',
+    initials: 'GS',
+    rating: 5,
+    location: 'Surat',
+    text: 'I am student of ai/ml architecture program, content is very good, I am satisfied to tarkai journey',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Khenil Rafaliya',
+    role: 'Verified Student',
+    initials: 'KR',
+    rating: 5,
+    location: 'Surat',
+    text: 'I completed a course at Tark AI EdTech Pvt. Ltd., which proved to be highly beneficial for my academic journey after Class 12. The knowledge and skills I gained from the course have been very helpful in my college studies, strengthening my understanding of key concepts and supporting my overall academic development.',
+    tag: 'Google Review',
+  },
+  {
+    name: 'Bhanderi Prince H.',
+    role: 'AI Driven Statistical Analysis Student',
+    initials: 'BP',
+    rating: 5,
+    location: 'Surat',
+    text: 'Completely Fantastic learning journey as a part of "AI Driven Statistical Analysis course".',
+    tag: 'Google Review',
   }
 ];
 
@@ -142,9 +403,6 @@ export default function TestimonialsSection({ title, subtitle, limit }: Testimon
         </div>
         <div>
           <h4 className="font-bold text-[#0F1C1E] text-sm leading-tight">{t.name}</h4>
-          <p className="text-slate-500 text-[11.5px] font-medium mt-0.5">
-            {t.role} • {t.location}
-          </p>
         </div>
       </div>
     </div>
@@ -202,7 +460,7 @@ export default function TestimonialsSection({ title, subtitle, limit }: Testimon
 
         {/* Row 1 (Scroll Left) */}
         <div className="flex overflow-hidden group">
-          <div className="flex gap-5 shrink-0 animate-[testimonial-left_38s_linear_infinite] group-hover:[animation-play-state:paused] px-2.5">
+          <div className="flex gap-5 shrink-0 animate-[testimonial-left_135s_linear_infinite] group-hover:[animation-play-state:paused] px-2.5">
             {[...rowOne, ...rowOne].map((t, i) => renderCard(t, `r1-${i}-${t.name}`))}
           </div>
         </div>
@@ -210,7 +468,7 @@ export default function TestimonialsSection({ title, subtitle, limit }: Testimon
         {/* Row 2 (Scroll Right) */}
         {rowTwo.length > 0 && (
           <div className="flex overflow-hidden group">
-            <div className="flex gap-5 shrink-0 animate-[testimonial-right_42s_linear_infinite] group-hover:[animation-play-state:paused] px-2.5">
+            <div className="flex gap-5 shrink-0 animate-[testimonial-right_145s_linear_infinite] group-hover:[animation-play-state:paused] px-2.5">
               {[...rowTwo, ...rowTwo].map((t, i) => renderCard(t, `r2-${i}-${t.name}`))}
             </div>
           </div>
