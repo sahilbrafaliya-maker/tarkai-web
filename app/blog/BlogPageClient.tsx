@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { FaCalendarAlt } from "@react-icons/all-files/fa/FaCalendarAlt";
@@ -35,6 +35,7 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
     const [blogPosts, setBlogPosts] = useState<BlogPost[]>(initialBlogs);
     const [isLoading, setIsLoading] = useState(initialBlogs.length === 0);
     const [visibleCount, setVisibleCount] = useState(4);
+    const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
         if (initialBlogs.length > 0) return;
@@ -57,6 +58,24 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
             active = false;
         };
     }, [initialBlogs.length]);
+
+    useEffect(() => {
+        if (visibleCount >= blogPosts.length) return;
+        const sentinel = loadMoreRef.current;
+        if (!sentinel) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0]?.isIntersecting) {
+                    setVisibleCount((prev) => Math.min(prev + 4, blogPosts.length));
+                }
+            },
+            { rootMargin: '200px 0px' }
+        );
+
+        observer.observe(sentinel);
+        return () => observer.disconnect();
+    }, [visibleCount, blogPosts.length]);
 
     return (
         <div className="bg-[#FFFFFF] min-h-screen pb-16 relative overflow-x-clip">
@@ -134,18 +153,7 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
                         </div>
 
                         {visibleCount < blogPosts.length && (
-                            <div className="mt-10 flex justify-center">
-                                <button
-                                    type="button"
-                                    onClick={() => setVisibleCount((prev) => prev + 4)}
-                                    className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#071518] hover:bg-[#20A6A8] text-white text-sm sm:text-[15px] font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer shadow-sm"
-                                >
-                                    <span>View More Articles</span>
-                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                            </div>
+                            <div ref={loadMoreRef} className="h-8 w-full" aria-hidden="true" />
                         )}
                     </div>
                 )}

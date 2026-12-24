@@ -1,20 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 export default function Preloader() {
-    const pathname = usePathname();
     const [isLoaded, setIsLoaded] = useState(false);
     const preloaderRef = useRef<HTMLDivElement>(null);
     const logoRef = useRef<HTMLDivElement>(null);
 
-    const isAdmission = Boolean(pathname?.startsWith('/admission'));
-
     useEffect(() => {
-        if (isAdmission) return;
 
         const handleLoad = () => {
             // Add a small delay for smoother experience even on fast connections
@@ -28,10 +23,9 @@ export default function Preloader() {
             window.addEventListener("load", handleLoad);
             return () => window.removeEventListener("load", handleLoad);
         }
-    }, [isAdmission]);
+    }, []);
 
     useGSAP(() => {
-        if (isAdmission) return;
 
         if (isLoaded && preloaderRef.current) {
             const tl = gsap.timeline();
@@ -66,12 +60,7 @@ export default function Preloader() {
                 ease: "sine.inOut"
             });
         }
-    }, [isLoaded, isAdmission]);
-
-    // Render nothing on admission page AFTER calling all hooks
-    if (isAdmission) {
-        return null;
-    }
+    }, [isLoaded]);
 
     return (
         <div

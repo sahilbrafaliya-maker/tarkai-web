@@ -16,6 +16,7 @@ import GeometricShapes from "./GeometricShapes";
 const programs = [
   {
     id: "ai-architect",
+    slug: "ai-ml-architect-program",
     title: "AI / ML Architect Program",
     subtitle: "Architect the Future",
     duration: "9 Months",
@@ -28,6 +29,7 @@ const programs = [
   },
   {
     id: "data-science",
+    slug: "data-science-strategic-analytics",
     title: "Data Science & Strategic Analytics",
     subtitle: "Decipher the Data",
     duration: "9 Months",
@@ -39,6 +41,7 @@ const programs = [
   },
   {
     id: "future-founders",
+    slug: "future-founders-ai-foundation",
     title: "Future Founders – AI Foundation",
     subtitle: "Build Your Vision",
     duration: "3 Months",
@@ -50,6 +53,7 @@ const programs = [
   },
   {
     id: "green-intel",
+    slug: "green-intelligence-climate-analytics",
     title: "Green Intelligence – Climate Analytics",
     subtitle: "Sustain the Planet",
     duration: "3 Months",
@@ -105,15 +109,24 @@ export default function SignaturePrograms() {
                     Shape the Future of Tech.
                   </span>
                 </h2>
-                <p className="text-[13px] sm:text-[14.5px] font-normal leading-[1.6] text-slate-500 max-w-lg mx-auto">
+                <p className="text-[13px] sm:text-[14.5px] font-normal leading-[1.6] text-slate-500 max-w-lg mx-auto mb-5">
                   Build real-world expertise in AI, emerging technologies, and modern digital skills designed to prepare you for the future of technology.
                 </p>
+                <div className="flex justify-center">
+                  <Link
+                    href="/programs"
+                    className="inline-flex items-center justify-center gap-2 bg-[#0D1C2E] hover:bg-[#20A6A8] text-white font-bold text-[13.5px] sm:text-[14.5px] leading-[1.2] rounded-full px-6 py-3 transition-all duration-300 shadow-md hover:shadow-teal-glow hover:-translate-y-0.5 active:scale-[0.97] group"
+                  >
+                    View All Programs
+                    <svg className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="relative pt-55 md:pt-60 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="relative pt-68 md:pt-72 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           {programs.map((program, idx) => (
             <div 
               key={program.id}
@@ -166,7 +179,7 @@ const ProgramCard = ({ program, idx }: any) => {
         
         <div className="pt-3">
           <Link
-            href={`/programs#${program.id}`}
+            href={`/programs/${program.slug}`}
             className="inline-flex items-center justify-center gap-2 bg-[#0D1C2E] hover:bg-[#20A6A8] text-white font-bold text-[14px] sm:text-[15px] leading-[1.2] rounded-full px-7 py-3.5 transition-all duration-300 shadow-lg hover:shadow-teal-glow hover:-translate-y-0.5 active:scale-[0.97] group"
           >
             Explore Program
@@ -177,7 +190,7 @@ const ProgramCard = ({ program, idx }: any) => {
 
       {/* Image - 50% split with 4/3 aspect ratio */}
       <div className={`hidden md:flex relative group z-10 w-full items-center justify-center ${idx % 2 === 1 ? "lg:order-1" : "lg:order-2"}`}>
-        <Link href={`/programs#${program.id}`} className="block w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5 transform transition-all duration-700 hover:scale-[1.03] hover:shadow-[0_20px_40px_rgba(32,166,168,0.2)] aspect-4/3 relative">
+        <Link href={`/programs/${program.slug}`} className="block w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5 transform transition-all duration-700 hover:scale-[1.03] hover:shadow-[0_20px_40px_rgba(32,166,168,0.2)] aspect-4/3 relative">
           <Image
             src={program.image}
             alt={program.title}

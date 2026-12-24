@@ -114,7 +114,6 @@ export default function Footer() {
                             <li><Link href="/about" className="hover:text-[#9FEFFF] transition-colors">About Us</Link></li>
                             <li><Link href="/team" className="hover:text-[#9FEFFF] transition-colors">Our Team</Link></li>
                             <li><Link href="/events" className="hover:text-[#9FEFFF] transition-colors">Events</Link></li>
-                            <li><button type="button" onClick={() => openAdmissionPopup()} className="hover:text-[#9FEFFF] transition-colors cursor-pointer">Admissions</button></li>
                             <li><Link href="/blog" className="hover:text-[#9FEFFF] transition-colors">Blogs &amp; Insights</Link></li>
                             <li><Link href="/contact" className="hover:text-[#9FEFFF] transition-colors">Contact</Link></li>
                         </ul>

@@ -325,7 +325,7 @@ export default async function Home() {
                   4 Structured Career Tracks
                 </h3>
                 <p className="text-[#5C2B0C] text-[14px] leading-[1.6] mb-4 font-medium">
-                  AI/ML Architect (6M), Data Science (6M), Green Intelligence – Climate Analytics (3M), and Future Founders (3M) at Sarthana Jakat Naka.
+                  AI/ML Architect (9M), Data Science (9M), Green Intelligence – Climate Analytics (3M), and Future Founders (3M) at Sarthana Jakat Naka.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2E1403] group-hover:gap-2.5 transition-all">
                   Explore All Programs <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>

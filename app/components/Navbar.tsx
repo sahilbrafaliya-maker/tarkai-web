@@ -105,7 +105,6 @@ export default function Navbar() {
     const navLinks = [
         { name: 'Programs', href: '/programs' },
         { name: 'Events', href: '/events' },
-        { name: 'Team', href: '/team' },
         { name: 'About', href: '/about' },
         { name: 'Contact', href: '/contact' },
     ];
