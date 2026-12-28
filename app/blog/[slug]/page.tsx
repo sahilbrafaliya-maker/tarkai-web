@@ -190,7 +190,7 @@ export default async function BlogDetailPage({ params }: { params: Params }) {
         '@graph': [
             {
                 '@type': 'BreadcrumbList',
-                '@id': `https://tarkaiedtech.com/blog/${slug}/#breadcrumb`,
+                '@id': `https://tarkaiedtech.com/blog/${slug}#breadcrumb`,
                 itemListElement: [
                     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://tarkaiedtech.com' },
                     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://tarkaiedtech.com/blog' },
@@ -199,7 +199,7 @@ export default async function BlogDetailPage({ params }: { params: Params }) {
             },
             {
                 '@type': 'BlogPosting',
-                '@id': `https://tarkaiedtech.com/blog/${slug}/#article`,
+                '@id': `https://tarkaiedtech.com/blog/${slug}#article`,
                 headline: blogData.title,
                 description: clampDescription(
                     blogData.seoDescription?.trim() || blogData.description || `Read "${blogData.title}" from TARK AI EdTech.`

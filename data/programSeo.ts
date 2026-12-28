@@ -51,14 +51,14 @@ export function getProgramSeoMeta(slug: string, title: string, duration: string,
 
 export const RELATED_PROGRAMS: Record<string, string[]> = {
     'ai-ml-architect-program': ['generative-ai-llms', 'ai-agents-automation'],
-    'data-science-strategic-analytics': ['professional-data-analytics', 'advanced-sql-dbms'],
+    'data-science-strategic-analytics': ['professional-data-analytics', 'green-intelligence-climate-analytics'],
     'future-founders-ai-foundation': ['python-foundation', 'ai-ml-architect-program'],
     'green-intelligence-climate-analytics': ['data-science-strategic-analytics', 'professional-data-analytics'],
     'python-foundation': ['advanced-python', 'ai-ml-architect-program'],
     'advanced-python': ['ai-ml-architect-program', 'data-science-strategic-analytics'],
     'sql-dbms': ['advanced-sql-dbms', 'professional-data-analytics'],
     'advanced-sql-dbms': ['data-science-strategic-analytics', 'professional-data-analytics'],
-    'professional-data-analytics': ['sql-dbms', 'data-science-strategic-analytics'],
+    'professional-data-analytics': ['sql-dbms', 'green-intelligence-climate-analytics'],
     'generative-ai-llms': ['ai-agents-automation', 'ai-ml-architect-program'],
     'ai-agents-automation': ['generative-ai-llms', 'ai-ml-architect-program'],
 };

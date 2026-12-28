@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 const guiderJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://tarkaiedtech.com/ai-career-guider/#webpage",
+    "@id": "https://tarkaiedtech.com/ai-career-guider#webpage",
     "url": "https://tarkaiedtech.com/ai-career-guider",
     "name": "AI Career Guidance & Learning Roadmaps | TARK AI",
     "inLanguage": "en-IN",

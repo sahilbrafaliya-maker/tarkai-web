@@ -46,7 +46,7 @@ export default function AboutLayout({
         "@graph": [
             {
                 "@type": "AboutPage",
-                "@id": "https://tarkaiedtech.com/about/#webpage",
+                "@id": "https://tarkaiedtech.com/about#webpage",
                 "name": "About TARK AI EdTech Private Limited",
                 "description":
                     "TARK AI EdTech Private Limited provides mentor-led AI, Machine Learning, Data Science, and Climate Analytics training in Surat, Gujarat.",

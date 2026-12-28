@@ -45,7 +45,7 @@ export default function ContactLayout({
         "@graph": [
             {
                 "@type": "ContactPage",
-                "@id": "https://tarkaiedtech.com/contact/#webpage",
+                "@id": "https://tarkaiedtech.com/contact#webpage",
                 "name": "Contact TARK AI EdTech Surat — Book a Free 3-Day Demo Class",
                 "description":
                     "Contact TARK AI EdTech Private Limited in Surat to book a free 3-day demo class, ask about programs, or visit Kyros Business Center, Sarthana Jakat Naka.",

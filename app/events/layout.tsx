@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const eventsJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  '@id': 'https://tarkaiedtech.com/events/#webpage',
+  '@id': 'https://tarkaiedtech.com/events#webpage',
   url: 'https://tarkaiedtech.com/events',
   name: 'AI Seminars & Workshops in Surat | TARK AI EdTech',
   description:

@@ -114,7 +114,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
         "@graph": [
             {
                 "@type": "Course",
-                "@id": `https://tarkaiedtech.com/programs/${program.slug}/#course`,
+                "@id": `https://tarkaiedtech.com/programs/${program.slug}#course`,
                 "name": program.title,
                 "description": program.description[0],
                 "url": `https://tarkaiedtech.com/programs/${program.slug}`,
@@ -143,7 +143,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
             },
             {
                 "@type": "BreadcrumbList",
-                "@id": `https://tarkaiedtech.com/programs/${program.slug}/#breadcrumb`,
+                "@id": `https://tarkaiedtech.com/programs/${program.slug}#breadcrumb`,
                 "itemListElement": [
                     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tarkaiedtech.com" },
                     { "@type": "ListItem", "position": 2, "name": "Programs", "item": "https://tarkaiedtech.com/programs" },
@@ -152,7 +152,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
             },
             {
                 "@type": "FAQPage",
-                "@id": `https://tarkaiedtech.com/programs/${program.slug}/#faq`,
+                "@id": `https://tarkaiedtech.com/programs/${program.slug}#faq`,
                 "mainEntity": programFaqs.map((faq) => ({
                     "@type": "Question",
                     "name": faq.question,

@@ -69,7 +69,7 @@ export default async function BlogPage() {
     const blogCollectionJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        '@id': 'https://tarkaiedtech.com/blog/#webpage',
+        '@id': 'https://tarkaiedtech.com/blog#webpage',
         url: 'https://tarkaiedtech.com/blog',
         name: 'AI & Data Science Blog & Guides | TARK AI EdTech',
         description:

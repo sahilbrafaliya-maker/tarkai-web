@@ -27,6 +27,47 @@ const nextConfig = {
         destination: '/contact',
         statusCode: 301,
       },
+      // Permanent redirects for removed legacy blog URLs (avoid 308 -> 404 dead ends)
+      {
+        source: '/blog/best-ai-institute-in-surat-checklist',
+        destination: '/programs',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/tark-ai-edtech-signs-mou-with-vnsgu-department-of-statistics-to-advance-ai-data-science-machine-learning-education',
+        destination: '/events',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/the-tech-reality-check-career-current-market-ai-future',
+        destination: '/blog/ai-ml-roadmap-2027-for-beginners',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/how-to-become-ai-engineer-surat',
+        destination: '/programs/ai-ml-architect-program',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/how-ai-ml-engineers-will-be-hired-in-the-next-3-years',
+        destination: '/programs/ai-ml-architect-program',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/ai-course-fees-duration-surat-gujarat',
+        destination: '/programs',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/green-data-revolution-ai-statistics-carbon-markets',
+        destination: '/programs/green-intelligence-climate-analytics',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/ai-career-after-bca-bsc-btech-12th',
+        destination: '/blog/ai-ml-roadmap-2027-for-beginners',
+        statusCode: 301,
+      },
     ];
   },
   async headers() {
@@ -85,6 +126,42 @@ const nextConfig = {
           {
             key: 'X-Permitted-Cross-Domain-Policies',
             value: 'none',
+          },
+        ],
+      },
+      {
+        source: '/manifest.json',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/:path*.jfif',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/:path*.crdownload',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/search',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
           },
         ],
       },

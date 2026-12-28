@@ -8,7 +8,7 @@ export default function ProgramsPage() {
         "@graph": [
             {
                 "@type": "CollectionPage",
-                "@id": "https://tarkaiedtech.com/programs/#webpage",
+                "@id": "https://tarkaiedtech.com/programs#webpage",
                 "url": "https://tarkaiedtech.com/programs",
                 "name": "AI, Data Science & Python Courses in Surat | TARK AI",
                 "description":
@@ -26,7 +26,7 @@ export default function ProgramsPage() {
             },
             {
                 "@type": "ItemList",
-                "@id": "https://tarkaiedtech.com/programs/#itemlist",
+                "@id": "https://tarkaiedtech.com/programs#itemlist",
                 "name": "TARK AI EdTech Programs — Surat, Gujarat",
                 "description":
                     "11 structured AI, Machine Learning, Data Science, Python, SQL, and Climate Analytics programs taught in Surat, Gujarat by IIIT Lucknow M.Sc. alumni.",

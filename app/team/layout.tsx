@@ -40,7 +40,7 @@ const teamJsonLd = {
   "@graph": [
     {
       "@type": "AboutPage",
-      "@id": "https://tarkaiedtech.com/team/#webpage",
+      "@id": "https://tarkaiedtech.com/team#webpage",
       "url": "https://tarkaiedtech.com/team",
       "name": "Leadership Team & AI Mentors | TARK AI EdTech Surat",
       "description":
