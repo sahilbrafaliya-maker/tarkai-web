@@ -122,6 +122,9 @@ export default async function Home() {
 
             <div className="text-left flex flex-col justify-center max-w-2xl mx-auto md:mx-0 w-full z-10 order-1 md:py-10 lg:py-14">
               <h1 className="text-4xl sm:text-[46px] md:text-[54px] lg:text-[62px] font-bold text-[#071518] tracking-[-0.03em] mb-5 leading-[1.06]">
+                <span className="block text-sm sm:text-base font-semibold tracking-normal text-[#0F1C1E] mb-3 leading-snug">
+                  AI &amp; Machine Learning Courses in Surat
+                </span>
                 Where Intelligence <br />
                 <span
                   className="font-normal text-[#071518]"
