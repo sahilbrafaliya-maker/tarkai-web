@@ -68,9 +68,12 @@ jobs:
             # Extract new deployment
             echo "📂 Extracting new deployment..."
             cd /tmp
-            # Clean up old static sitemap files from host directory before extraction
+            # Clean up old static/removed files from host directory before extraction
             rm -f $DEPLOY_DIR/public/sitemap.xml
             rm -f $DEPLOY_DIR/public/sitemap.xml.bak
+            rm -f $DEPLOY_DIR/public/AI_ML_Architect_Program.jfif
+            rm -rf $DEPLOY_DIR/app/admission
+            rm -rf $DEPLOY_DIR/app/api/admission
             tar -xzf deploy.tar.gz -C $DEPLOY_DIR
             rm deploy.tar.gz
             
@@ -90,16 +93,13 @@ jobs:
             # Navigate to deployment directory
             cd $DEPLOY_DIR
             
-            # Stop and remove old containers
-            echo "🛑 Stopping old containers..."
-            docker compose down || true
-            
-            # Build and start new containers
+            # Build new image FIRST so the live container stays up if the build fails
             echo "🏗️  Building new Docker image..."
             docker compose build --no-cache
-            
+
+            # Swap containers only after a successful build
             echo "🚀 Starting new containers..."
-            docker compose up -d
+            docker compose up -d --remove-orphans
             
             # Wait for health check
             echo "⏳ Waiting for application to be healthy..."
