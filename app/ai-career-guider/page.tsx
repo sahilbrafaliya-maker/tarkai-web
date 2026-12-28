@@ -5,6 +5,14 @@ import { FaChartLine } from "@react-icons/all-files/fa/FaChartLine";
 import { FaMapMarkedAlt } from "@react-icons/all-files/fa/FaMapMarkedAlt";
 
 export const metadata: Metadata = {
+    keywords: [
+        "AI career guidance",
+        "AI career roadmap",
+        "how to become an AI engineer",
+        "data science roadmap",
+        "AI skills 2027",
+        "career after 12th in AI",
+    ],
     title: {
         absolute: "AI Career Guidance & Learning Roadmaps | TARK AI",
     },
