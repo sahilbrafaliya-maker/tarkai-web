@@ -1,6 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  keywords: [
+      "AI workshop in Surat",
+      "AI seminar in Surat",
+      "college AI workshop Gujarat",
+      "VNSGU AI MoU",
+      "TARK AI events",
+  ],
   title: {
     absolute: 'AI Seminars & Workshops in Surat | TARK AI EdTech',
   },
