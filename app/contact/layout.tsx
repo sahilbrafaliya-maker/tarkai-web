@@ -1,8 +1,16 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+    keywords: [
+        "AI classes in Sarthana",
+        "AI classes in Varachha",
+        "AI institute near me",
+        "computer classes in Sarthana Surat",
+        "free AI demo class Surat",
+        "TARK AI contact",
+    ],
     title: {
-        absolute: "Contact & Book Free 3-Day AI Demo | TARK AI EdTech",
+        absolute: "AI Classes in Sarthana, Surat | Contact TARK AI",
     },
     description:
         "Visit TARK AI EdTech at Kyros Business Center, Sarthana Jakat Naka, Surat or book a free 3-day AI demo class. Call or WhatsApp +91 97123 58689. Mon–Sat 10 AM–6 PM.",
@@ -10,7 +18,7 @@ export const metadata: Metadata = {
         canonical: "https://tarkaiedtech.com/contact",
     },
     openGraph: {
-        title: "Contact & Book Free 3-Day AI Demo | TARK AI EdTech",
+        title: "AI Classes in Sarthana, Surat | Contact TARK AI",
         description:
             "Visit TARK AI EdTech at Kyros Business Center, Sarthana Jakat Naka, Surat or book a free 3-day AI demo class. Call or WhatsApp +91 97123 58689. Mon–Sat 10 AM–6 PM.",
         url: "https://tarkaiedtech.com/contact",
@@ -28,7 +36,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Contact & Book Free 3-Day AI Demo | TARK AI EdTech",
+        title: "AI Classes in Sarthana, Surat | Contact TARK AI",
         description:
             "Visit TARK AI EdTech at Kyros Business Center, Sarthana Jakat Naka, Surat or book a free 3-day AI demo class. Call or WhatsApp +91 97123 58689. Mon–Sat 10 AM–6 PM.",
         images: ["/images/about/company-about.jpg"],
