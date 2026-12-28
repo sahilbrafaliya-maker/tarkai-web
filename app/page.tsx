@@ -28,16 +28,26 @@ import { HOME_FAQS } from "@/data/homeFaqs";
 
 
 export const metadata: Metadata = {
+  keywords: [
+      "AI course in Surat",
+      "best AI institute in Surat",
+      "AI and ML course in Surat",
+      "data science course in Surat",
+      "generative AI course in Surat",
+      "agentic AI course",
+      "AI classes in Gujarat",
+      "AI course after 12th",
+  ],
   title: {
-    absolute: "AI & Machine Learning Courses in Surat | TARK AI",
+    absolute: "AI, ML & Data Science Courses in Surat | TARK AI",
   },
-  description: "Learn AI, Machine Learning, Data Science & Climate Analytics in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
+  description: "Learn AI, Machine Learning, Data Science & Generative AI in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
   alternates: {
     canonical: "https://tarkaiedtech.com",
   },
   openGraph: {
-    title: "AI & Machine Learning Courses in Surat | TARK AI",
-    description: "Learn AI, Machine Learning, Data Science & Climate Analytics in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
+    title: "AI, ML & Data Science Courses in Surat | TARK AI",
+    description: "Learn AI, Machine Learning, Data Science & Generative AI in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
     url: "https://tarkaiedtech.com",
     siteName: "TARK AI EdTech",
     locale: "en_IN",
@@ -53,8 +63,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI & Machine Learning Courses in Surat | TARK AI",
-    description: "Learn AI, Machine Learning, Data Science & Climate Analytics in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
+    title: "AI, ML & Data Science Courses in Surat | TARK AI",
+    description: "Learn AI, Machine Learning, Data Science & Generative AI in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
     images: ["/images/about/company-about.jpg"],
   },
 };
@@ -66,8 +76,8 @@ const homePageJsonLd = {
       "@type": "WebPage",
       "@id": "https://tarkaiedtech.com/#webpage",
       "url": "https://tarkaiedtech.com",
-      "name": "AI & Machine Learning Courses in Surat | TARK AI",
-      "description": "Learn AI, Machine Learning, Data Science & Climate Analytics in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
+      "name": "AI, ML & Data Science Courses in Surat | TARK AI",
+      "description": "Learn AI, Machine Learning, Data Science & Generative AI in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
       "inLanguage": "en-IN",
       "isPartOf": { "@id": "https://tarkaiedtech.com/#website" },
       "about": { "@id": "https://tarkaiedtech.com/#organization" },
