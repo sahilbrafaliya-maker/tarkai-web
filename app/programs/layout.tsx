@@ -1,6 +1,16 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+    keywords: [
+        "AI courses in Surat",
+        "data science courses in Surat",
+        "Python classes in Surat",
+        "SQL course in Surat",
+        "data analytics course in Surat",
+        "generative AI course",
+        "AI agents course",
+        "IT courses in Surat",
+    ],
     title: {
         absolute: "AI, Data Science & Python Courses in Surat | TARK AI",
     },
