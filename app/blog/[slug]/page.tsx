@@ -98,6 +98,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
                 absolute: seoTitle,
             },
             description: seoDescription,
+            keywords: blog.seoKeywords?.length ? [...blog.seoKeywords] : [blog.title, blog.tag, 'AI blog', 'TARK AI'].filter(Boolean),
             alternates: {
                 canonical,
             },
