@@ -225,6 +225,9 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
 
                             <h1 className="text-3xl sm:text-4xl lg:text-[52px] font-bold leading-[1.08] tracking-[-0.03em] text-[#071518] mb-3">
                                 {program.title}
+                                <span className="block text-base sm:text-lg font-semibold tracking-normal text-slate-500 mt-2 leading-snug">
+                                    Course in Surat
+                                </span>
                             </h1>
                             <h2
                                 className="text-lg sm:text-xl lg:text-[26px] font-normal leading-snug text-[#20A6A8] mb-5 max-w-2xl"
