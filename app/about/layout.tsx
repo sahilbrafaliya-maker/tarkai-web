@@ -17,7 +17,6 @@ export const metadata: Metadata = {
         description: "TARK AI EdTech Surat — co-founders hold M.Sc. in AI & ML from IIIT Lucknow. Small-batch, mentor-led AI programs with real-world projects & placement support.",
         url: "https://tarkaiedtech.com/about",
         type: "website",
-        images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "TARK AI EdTech, Surat" }],
     },
 };
 
