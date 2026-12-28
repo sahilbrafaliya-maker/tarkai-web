@@ -7,6 +7,15 @@ import { safeJsonLd } from '@/lib/serverSecurity';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+    keywords: [
+        "AI blog",
+        "AI roadmap 2027",
+        "machine learning for beginners",
+        "generative AI explained",
+        "LLM explained",
+        "AI agents explained",
+        "data science career guide",
+    ],
     title: {
         absolute: 'AI & Data Science Blog & Guides | TARK AI EdTech',
     },
