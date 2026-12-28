@@ -5,17 +5,65 @@ import { FaChartLine } from "@react-icons/all-files/fa/FaChartLine";
 import { FaMapMarkedAlt } from "@react-icons/all-files/fa/FaMapMarkedAlt";
 
 export const metadata: Metadata = {
-    title: "AI Career Guidance Portal & Roadmaps",
-    description: "AI Career Guidance Portal for Future Careers. Get personalized AI-powered career roadmaps, intelligent skill mapping, and career path recommendations.",
-    keywords: ["AI Career Guidance Portal", "AI Career Assessment", "AI Career Roadmap", "Intelligent Career Guidance", "AI Skill Mapping"],
+    title: {
+        absolute: "AI Career Guidance & Learning Roadmaps | TARK AI",
+    },
+    description:
+        "Get practical AI, Machine Learning, and Data Science career guidance, skill mapping, and step-by-step learning roadmaps from TARK AI EdTech mentors in Surat.",
     alternates: {
         canonical: "https://tarkaiedtech.com/ai-career-guider",
+    },
+    openGraph: {
+        title: "AI Career Guidance & Learning Roadmaps | TARK AI",
+        description:
+            "Get practical AI, Machine Learning, and Data Science career guidance, skill mapping, and step-by-step learning roadmaps from TARK AI EdTech mentors in Surat.",
+        url: "https://tarkaiedtech.com/ai-career-guider",
+        siteName: "TARK AI EdTech",
+        locale: "en_IN",
+        type: "website",
+        images: [
+            {
+                url: "/images/about/company-about.jpg",
+                width: 1024,
+                height: 768,
+                alt: "TARK AI Career Guidance in Surat",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "AI Career Guidance & Learning Roadmaps | TARK AI",
+        description:
+            "Get practical AI, Machine Learning, and Data Science career guidance, skill mapping, and step-by-step learning roadmaps from TARK AI EdTech mentors in Surat.",
+        images: ["/images/about/company-about.jpg"],
+    },
+};
+
+const guiderJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://tarkaiedtech.com/ai-career-guider/#webpage",
+    "url": "https://tarkaiedtech.com/ai-career-guider",
+    "name": "AI Career Guidance & Learning Roadmaps | TARK AI",
+    "inLanguage": "en-IN",
+    "isPartOf": { "@id": "https://tarkaiedtech.com/#website" },
+    "about": { "@id": "https://tarkaiedtech.com/#organization" },
+    "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tarkaiedtech.com" },
+            { "@type": "ListItem", "position": 2, "name": "AI Career Guidance", "item": "https://tarkaiedtech.com/ai-career-guider" },
+        ],
     },
 };
 
 export default function AICareerGuiderPage() {
     return (
         <div className="min-h-screen bg-white">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(guiderJsonLd) }}
+            />
             {/* Hero Section */}
             <section className="relative pt-32 pb-20 bg-brand-lightest overflow-hidden">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -24,14 +72,20 @@ export default function AICareerGuiderPage() {
                         <span className="text-brand-accent">for Your Future</span>
                     </h1>
                     <p className="text-[18px] sm:text-[20px] font-normal leading-[1.65] text-gray-700 max-w-3xl mx-auto mb-10 animate-fade-in-up delay-100">
-                        Discover your potential with TarkAI's intelligent career assessment. Get a personalized roadmap tailored to your skills and aspirations.
+                        Speak with TARK AI mentors in Surat to map your current background, compare AI &amp; Data Science tracks, and plan a step-by-step learning roadmap.
                     </p>
-                    <div className="animate-fade-in-up delay-200">
+                    <div className="animate-fade-in-up delay-200 flex flex-wrap justify-center gap-4">
                         <Link
                             href="/contact"
                             className="inline-block px-8 py-4 bg-brand-accent text-white font-bold text-[16px] sm:text-[18px] rounded-full shadow-teal-glow hover:bg-brand-dark transition-all duration-300 transform hover:scale-105 active:scale-[0.97]"
                         >
-                            Start Your Assessment
+                            Book Career Counseling
+                        </Link>
+                        <Link
+                            href="/blog/ai-ml-roadmap-2027-for-beginners"
+                            className="inline-block px-8 py-4 bg-white text-brand-darkest font-bold text-[16px] sm:text-[18px] rounded-full border border-slate-200 hover:border-brand-accent transition-all duration-300"
+                        >
+                            Read AI/ML Roadmap
                         </Link>
                     </div>
                 </div>
@@ -52,27 +106,27 @@ export default function AICareerGuiderPage() {
                             <div className="w-16 h-16 mx-auto bg-brand-lightest text-brand-accent rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
                                 <FaBrain />
                             </div>
-                            <h2 className="text-[22px] sm:text-[24px] lg:text-[26px] font-bold text-brand-darkest mb-4">Intelligent Assessment</h2>
+                            <h2 className="text-[22px] sm:text-[24px] lg:text-[26px] font-bold text-brand-darkest mb-4">Skill &amp; Goal Mapping</h2>
                             <p className="text-[15px] sm:text-[16px] font-normal leading-[1.65] text-gray-600">
-                                Our AI analyzes your interests, strengths, and goals to suggest the perfect career paths.
+                                Review your academic background, coding comfort, and career goals to shortlist the right AI, Data Science, Python, or SQL track.
                             </p>
                         </div>
                         <div className="p-8 rounded-2xl bg-white border border-gray-100 shadow-xl hover:shadow-2xl transition-shadow duration-300 group">
                             <div className="w-16 h-16 mx-auto bg-brand-lightest text-brand-accent rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
                                 <FaMapMarkedAlt />
                             </div>
-                            <h2 className="text-[22px] sm:text-[24px] lg:text-[26px] font-bold text-brand-darkest mb-4">Personalized Roadmap</h2>
+                            <h2 className="text-[22px] sm:text-[24px] lg:text-[26px] font-bold text-brand-darkest mb-4">Structured Roadmap</h2>
                             <p className="text-[15px] sm:text-[16px] font-normal leading-[1.65] text-gray-600">
-                                Get a step-by-step guide from zero to mastery in your chosen field, curated by experts.
+                                Follow a clear Concept to Code to Case Studies progression tailored for school students, graduates, and working professionals.
                             </p>
                         </div>
                         <div className="p-8 rounded-2xl bg-white border border-gray-100 shadow-xl hover:shadow-2xl transition-shadow duration-300 group">
                             <div className="w-16 h-16 mx-auto bg-brand-lightest text-brand-accent rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
                                 <FaChartLine />
                             </div>
-                            <h2 className="text-[22px] sm:text-[24px] lg:text-[26px] font-bold text-brand-darkest mb-4">Market Insights</h2>
+                            <h2 className="text-[22px] sm:text-[24px] lg:text-[26px] font-bold text-brand-darkest mb-4">Mentor Feedback</h2>
                             <p className="text-[15px] sm:text-[16px] font-normal leading-[1.65] text-gray-600">
-                                Stay ahead with real-time data on industry trends, salary benchmarks, and hiring demand.
+                                Discuss project portfolios, GitHub structure, and role expectations directly with IIIT Lucknow M.Sc. alumni mentors.
                             </p>
                         </div>
                     </div>
@@ -82,16 +136,24 @@ export default function AICareerGuiderPage() {
             {/* CTA Section */}
             <section className="py-20 bg-brand-dark text-white text-center">
                 <div className="max-w-4xl mx-auto px-4">
-                    <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-bold leading-[1.15] tracking-[-0.03em] mb-6">Ready to Design Your Future?</h2>
+                    <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-bold leading-[1.15] tracking-[-0.03em] mb-6">Ready to Plan Your Next Step?</h2>
                     <p className="text-[18px] sm:text-[20px] font-normal leading-[1.65] text-brand-light/80 mb-10">
-                        Join thousands of students using TarkAI to navigate their careers with confidence.
+                        Book a free 3-day demo or explore our 11 programs in Surat, Gujarat to see which track fits your goals.
                     </p>
-                    <Link
-                        href="/contact"
-                        className="inline-block px-10 py-4 bg-brand-accent text-white font-bold text-[16px] sm:text-[18px] rounded-full hover:bg-white hover:text-brand-accent transition-all duration-300 shadow-lg"
-                    >
-                        Get Started Now
-                    </Link>
+                    <div className="flex flex-wrap justify-center gap-4">
+                        <Link
+                            href="/contact"
+                            className="inline-block px-10 py-4 bg-brand-accent text-white font-bold text-[16px] sm:text-[18px] rounded-full hover:bg-white hover:text-brand-accent transition-all duration-300 shadow-lg"
+                        >
+                            Book Free Demo
+                        </Link>
+                        <Link
+                            href="/programs"
+                            className="inline-block px-10 py-4 bg-white/10 text-white font-bold text-[16px] sm:text-[18px] rounded-full border border-white/25 hover:bg-white hover:text-brand-dark transition-all duration-300"
+                        >
+                            Explore Programs
+                        </Link>
+                    </div>
                 </div>
             </section>
         </div>

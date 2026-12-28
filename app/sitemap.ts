@@ -1,111 +1,122 @@
 import { MetadataRoute } from 'next';
 import dbConnect from '@/lib/mongodb';
 import Blog from '@/models/Blog';
+import { programs } from '@/data/programsData';
 
 export const dynamic = 'force-dynamic';
+
+const SITE_LAST_MODIFIED = '2026-12-28';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://tarkaiedtech.com';
 
-    // ── Static pages — highest priority first ────────────────────────────
+    // ── Static core pages ────────────────────────────────────────────────
     const coreRoutes: MetadataRoute.Sitemap = [
         {
             url: baseUrl,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: SITE_LAST_MODIFIED,
             changeFrequency: 'weekly',
             priority: 1.0,
         },
         {
             url: `${baseUrl}/programs`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: SITE_LAST_MODIFIED,
             changeFrequency: 'weekly',
             priority: 0.95,
         },
         {
             url: `${baseUrl}/events`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: SITE_LAST_MODIFIED,
             changeFrequency: 'weekly',
             priority: 0.85,
         },
         {
             url: `${baseUrl}/about`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: SITE_LAST_MODIFIED,
             changeFrequency: 'monthly',
             priority: 0.85,
         },
         {
             url: `${baseUrl}/contact`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: SITE_LAST_MODIFIED,
             changeFrequency: 'monthly',
-            priority: 0.85,
+            priority: 0.90,
         },
         {
             url: `${baseUrl}/blog`,
-            lastModified: new Date().toISOString().split('T')[0],
-            changeFrequency: 'daily',
-            priority: 0.80,
+            lastModified: SITE_LAST_MODIFIED,
+            changeFrequency: 'weekly',
+            priority: 0.85,
         },
         {
             url: `${baseUrl}/team`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: SITE_LAST_MODIFIED,
             changeFrequency: 'monthly',
-            priority: 0.70,
+            priority: 0.75,
         },
         {
             url: `${baseUrl}/ai-career-guider`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: SITE_LAST_MODIFIED,
             changeFrequency: 'monthly',
             priority: 0.65,
         },
     ];
 
-    // ── Legal / utility pages — low priority ─────────────────────────────
+    // ── Legal pages ──────────────────────────────────────────────────────
     const legalRoutes: MetadataRoute.Sitemap = [
         {
             url: `${baseUrl}/privacy`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: '2026-07-02',
             changeFrequency: 'yearly',
             priority: 0.30,
         },
         {
             url: `${baseUrl}/terms`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: '2026-07-02',
             changeFrequency: 'yearly',
             priority: 0.30,
         },
         {
             url: `${baseUrl}/cookies`,
-            lastModified: new Date().toISOString().split('T')[0],
+            lastModified: '2026-07-02',
             changeFrequency: 'yearly',
             priority: 0.20,
         },
     ];
 
-    // ── Dynamic program course pages ─────────────────────────────────────
-    const programRoutes: MetadataRoute.Sitemap = [
-        'ai-ml-architect-program',
-        'data-science-strategic-analytics',
-        'future-founders-ai-foundation',
-        'green-intelligence-climate-analytics'
-    ].map((slug) => ({
-        url: `${baseUrl}/programs/${slug}`,
-        lastModified: new Date().toISOString().split('T')[0],
+    // ── All 11 program detail pages (generated dynamically from data) ────
+    const programRoutes: MetadataRoute.Sitemap = programs.map((program) => ({
+        url: `${baseUrl}/programs/${program.slug}`,
+        lastModified: SITE_LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
-        priority: 0.90,
+        priority: program.duration === '9 Months' ? 0.95 : 0.85,
     }));
 
-    // ── Dynamic blog posts ────────────────────────────────────────────────
+    // ── Indexable blog posts from MongoDB ────────────────────────────────
     let blogRoutes: MetadataRoute.Sitemap = [];
     try {
         await dbConnect();
-        const blogs = await Blog.find({}, 'slug id date updatedAt').lean();
+        const blogs = await Blog.find(
+            { noIndex: { $ne: true } },
+            'slug id date updatedAt'
+        ).lean();
 
-        blogRoutes = blogs.map((post: any) => ({
-            url: `${baseUrl}/blog/${post.slug || post.id}`,
-            lastModified: new Date(post.updatedAt || post.date).toISOString().split('T')[0],
-            changeFrequency: 'monthly' as const,
-            priority: 0.70,
-        }));
+        blogRoutes = blogs
+            .filter((post: { slug?: string; id?: number }) => Boolean(post.slug || post.id))
+            .map((post: { slug?: string; id?: number; updatedAt?: Date | string; date?: Date | string }) => {
+                const rawDate = post.updatedAt || post.date;
+                const parsed = rawDate ? new Date(rawDate) : null;
+                const lastMod =
+                    parsed && !Number.isNaN(parsed.getTime())
+                        ? parsed.toISOString().split('T')[0]
+                        : SITE_LAST_MODIFIED;
+                return {
+                    url: `${baseUrl}/blog/${post.slug || post.id}`,
+                    lastModified: lastMod,
+                    changeFrequency: 'monthly' as const,
+                    priority: 0.70,
+                };
+            });
     } catch (error) {
         console.error('Sitemap generation error:', error);
     }

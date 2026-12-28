@@ -9,6 +9,23 @@ interface MarkdownRendererProps {
     emptyText?: string;
 }
 
+function safeMarkdownUrl(url: string): string {
+    const trimmed = (url || '').trim();
+    if (!trimmed) return '';
+    if (trimmed.startsWith('#') || (trimmed.startsWith('/') && !trimmed.startsWith('//'))) {
+        return trimmed;
+    }
+    try {
+        const parsed = new URL(trimmed);
+        if (['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol)) {
+            return parsed.toString();
+        }
+    } catch {
+        return '';
+    }
+    return '';
+}
+
 export default function MarkdownRenderer({
     content,
     imageAltFallback = "Blog illustration",
@@ -21,6 +38,7 @@ export default function MarkdownRenderer({
     return (
         <ReactMarkdown
             remarkPlugins={[remarkGfm]}
+            urlTransform={safeMarkdownUrl}
             components={{
                 h1: ({ children }) => (
                     <h1 className="text-[28px] sm:text-[34px] font-bold text-neutral-950 tracking-[-0.025em] leading-[1.18] mt-10 mb-4 first:mt-0">

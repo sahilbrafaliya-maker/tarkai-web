@@ -1,34 +1,39 @@
 import { NextResponse } from 'next/server';
-import { promises as fs } from 'fs';
-import path from 'path';
 import cloudinary from '@/lib/cloudinary';
+import { requireAdmin, validateImageBuffer } from '@/lib/serverSecurity';
 
 export async function POST(request: Request) {
+    const authError = requireAdmin(request);
+    if (authError) return authError;
+
     try {
         const formData = await request.formData();
-        const file = formData.get('file') as File;
+        const file = formData.get('file');
 
-        if (!file) {
+        if (!(file instanceof File)) {
             return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
         }
 
         const buffer = Buffer.from(await file.arrayBuffer());
+        const validation = validateImageBuffer(file, buffer);
+        if (!validation.valid) {
+            return NextResponse.json({ error: validation.error }, { status: 400 });
+        }
 
-        // Upload to Cloudinary
-        const uploadResult = await new Promise((resolve, reject) => {
+        const uploadResult = await new Promise<{ secure_url: string }>((resolve, reject) => {
             cloudinary.uploader.upload_stream(
                 {
-                    resource_type: 'auto',
-                    folder: 'tarkai-blogs', // Optional: organize in a folder
+                    resource_type: 'image',
+                    folder: 'tarkai-blogs',
+                    allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
                 },
                 (error, result) => {
-                    if (error) reject(error);
-                    else resolve(result);
+                    if (error || !result?.secure_url) reject(error || new Error('Upload failed'));
+                    else resolve({ secure_url: result.secure_url });
                 }
             ).end(buffer);
-        }) as any;
+        });
 
-        // Return Cloudinary URL
         return NextResponse.json({ url: uploadResult.secure_url }, { status: 201 });
     } catch (error) {
         console.error('Error uploading file:', error);

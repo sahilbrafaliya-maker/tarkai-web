@@ -9,13 +9,21 @@ import {
   sendMetaCapiEvent,
   splitFullName,
 } from '@/lib/metaCapi';
+import { checkRateLimit, getClientIp, stripCrlf } from '@/lib/serverSecurity';
 
-function sanitize(str: string): string {
-  return str.replace(/[<>\"'&]/g, '').trim();
+function sanitize(str: string, maxLen = 500): string {
+  return str.replace(/[<>"'&\r\n\0]/g, '').trim().slice(0, maxLen);
 }
 
 export async function POST(request: NextRequest) {
   try {
+    const clientIpHeader = getClientIp(request);
+    if (!checkRateLimit(`quick-admission:${clientIpHeader}`, 5, 5 * 60 * 1000)) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please wait a few minutes and try again.' },
+        { status: 429 }
+      );
+    }
     const body = await request.json();
     const {
       name,
@@ -46,14 +54,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: phoneVal.error || 'Please enter a valid 10-digit mobile number' }, { status: 400 });
     }
 
-    const cleanCourse = sanitize(String(course || ''));
+    const cleanCourse = sanitize(String(course || ''), 120);
     if (!cleanCourse) {
       return NextResponse.json({ error: 'Please select a course' }, { status: 400 });
     }
 
-    const cleanName = sanitize(String(name));
-    const cleanPhone = String(phone).replace(/\D/g, '');
-    const cleanDetails = sanitize(String(details || ''));
+    const cleanName = sanitize(String(name), 60);
+    const cleanPhone = String(phone).replace(/\D/g, '').slice(0, 15);
+    const cleanDetails = sanitize(String(details || ''), 1500);
 
     // Persist in MongoDB
     try {
@@ -99,7 +107,7 @@ export async function POST(request: NextRequest) {
         await transporter.sendMail({
           from: `"TarkAI Admissions" <${smtpUser}>`,
           to: (process.env.EMAIL_TO || 'info@tarkaiedtech.com').trim(),
-          subject: `New Admission Inquiry: ${cleanName} — ${cleanCourse}`,
+          subject: stripCrlf(`New Admission Inquiry: ${cleanName} — ${cleanCourse}`, 180),
           text: `Name: ${cleanName}\nPhone: ${cleanPhone}\nCourse: ${cleanCourse}\nDetails: ${cleanDetails || 'N/A'}`,
         });
         emailStatus = 'sent';

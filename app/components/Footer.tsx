@@ -87,7 +87,7 @@ export default function Footer() {
                             Kyros Business Center, 404 &amp; 405, Sarthana Jakat Naka, Surat, Gujarat 395013 &#8599;
                         </a>
                         <p className="text-[13.5px] text-slate-400 leading-[1.6]">
-                            IIIT Lucknow M.Sc. Alumni Faculty &bull; 1-Month Placement Ready Program.
+                            IIIT Lucknow M.Sc. Alumni Mentors &bull; Mon&ndash;Sat, 10:00 AM&ndash;6:00 PM IST.
                         </p>
                     </div>
 
@@ -96,12 +96,19 @@ export default function Footer() {
                         <h3 className="text-[13px] font-bold uppercase tracking-[0.18em] text-slate-400">
                             PROGRAMS
                         </h3>
-                        <ul className="space-y-2.5 text-[15px] text-slate-200">
-                            <li><Link href="/programs#ai-ml-architect" className="hover:text-[#9FEFFF] transition-colors">AI/ML Architect</Link></li>
-                            <li><Link href="/programs#data-science" className="hover:text-[#9FEFFF] transition-colors">Data Science &amp; Analytics</Link></li>
-                            <li><Link href="/programs#green-intelligence" className="hover:text-[#9FEFFF] transition-colors">Green Intelligence</Link></li>
-                            <li><Link href="/programs#future-founders" className="hover:text-[#9FEFFF] transition-colors">Future Founders</Link></li>
-                            <li><Link href="/programs" className="hover:text-[#9FEFFF] transition-colors">All Programs</Link></li>
+                        <ul className="space-y-2 text-[14px] text-slate-200">
+                            <li><Link href="/programs/ai-ml-architect-program" className="hover:text-[#9FEFFF] transition-colors">AI / ML Architect</Link></li>
+                            <li><Link href="/programs/data-science-strategic-analytics" className="hover:text-[#9FEFFF] transition-colors">Data Science &amp; Analytics</Link></li>
+                            <li><Link href="/programs/green-intelligence-climate-analytics" className="hover:text-[#9FEFFF] transition-colors">Green Intelligence</Link></li>
+                            <li><Link href="/programs/future-founders-ai-foundation" className="hover:text-[#9FEFFF] transition-colors">Future Founders</Link></li>
+                            <li><Link href="/programs/generative-ai-llms" className="hover:text-[#9FEFFF] transition-colors">Generative AI &amp; LLMs</Link></li>
+                            <li><Link href="/programs/ai-agents-automation" className="hover:text-[#9FEFFF] transition-colors">AI Agents &amp; Automation</Link></li>
+                            <li><Link href="/programs/python-foundation" className="hover:text-[#9FEFFF] transition-colors">Python Foundation</Link></li>
+                            <li><Link href="/programs/advanced-python" className="hover:text-[#9FEFFF] transition-colors">Advanced Python</Link></li>
+                            <li><Link href="/programs/sql-dbms" className="hover:text-[#9FEFFF] transition-colors">SQL + DBMS</Link></li>
+                            <li><Link href="/programs/advanced-sql-dbms" className="hover:text-[#9FEFFF] transition-colors">Advanced SQL + DBMS</Link></li>
+                            <li><Link href="/programs/professional-data-analytics" className="hover:text-[#9FEFFF] transition-colors">Professional Data Analytics</Link></li>
+                            <li><Link href="/programs" className="text-[#6EE7DF] hover:text-[#9FEFFF] font-semibold transition-colors">View All 11 Programs</Link></li>
                         </ul>
                     </div>
 
@@ -115,6 +122,7 @@ export default function Footer() {
                             <li><Link href="/team" className="hover:text-[#9FEFFF] transition-colors">Our Team</Link></li>
                             <li><Link href="/events" className="hover:text-[#9FEFFF] transition-colors">Events</Link></li>
                             <li><Link href="/blog" className="hover:text-[#9FEFFF] transition-colors">Blogs &amp; Insights</Link></li>
+                            <li><Link href="/ai-career-guider" className="hover:text-[#9FEFFF] transition-colors">AI Career Guidance</Link></li>
                             <li><Link href="/contact" className="hover:text-[#9FEFFF] transition-colors">Contact</Link></li>
                         </ul>
                     </div>
@@ -136,7 +144,7 @@ export default function Footer() {
                                 </a>
                             </li>
                             <li>
-                                <a href="https://www.youtube.com/@TarkAIEdtech" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-[#9FEFFF] transition-colors">
+                                <a href="https://www.youtube.com/@TarkAIEdTech" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-[#9FEFFF] transition-colors">
                                     <FaYoutube className="text-base text-[#20A6A8]" /> YouTube
                                 </a>
                             </li>
@@ -188,7 +196,7 @@ export default function Footer() {
 
                 {/* Bottom Legal Bar */}
                 <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-slate-400 relative z-10">
-                    <p>&copy; {new Date().getFullYear()} TarkAI EdTech Pvt. Ltd. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} TARK AI EdTech Private Limited. All rights reserved.</p>
                     <div className="flex items-center gap-5 flex-wrap justify-center">
                         <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
                         <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>

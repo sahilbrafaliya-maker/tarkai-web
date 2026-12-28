@@ -148,14 +148,30 @@ export default function EventsPage() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={event.image}
-                        alt={event.title}
+                        alt={`${event.title} at ${event.location}`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                         draggable={false}
                       />
                     </div>
 
-                    {/* Event Title & Location */}
+                    {/* Event Title, Category/Date & Location */}
                     <div className="px-1">
+                      {(event.category || event.dateLabel) && (
+                        <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                          {event.category && (
+                            <span className={`px-2.5 py-0.5 rounded-full bg-white text-[10.5px] font-bold uppercase tracking-wider shadow-2xs ${theme.accent}`}>
+                              {event.category}
+                            </span>
+                          )}
+                          {event.dateLabel && (
+                            <span className="text-[11.5px] font-semibold text-slate-500">
+                              {event.dateLabel}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       <h2 className="text-lg sm:text-[20px] font-bold text-[#071518] leading-[1.24] tracking-tight mb-2.5">
                         {event.title}
                       </h2>

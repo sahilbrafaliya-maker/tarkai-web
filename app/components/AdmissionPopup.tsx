@@ -269,6 +269,13 @@ export default function AdmissionPopup() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
                   </button>
+                  <p className="text-[11px] text-slate-500 text-center leading-relaxed">
+                    By submitting, you agree to our{' '}
+                    <a href="/privacy" className="text-[#20A6A8] hover:underline font-medium">
+                      Privacy Policy
+                    </a>
+                    . Students under 18 require parent/guardian consent before enrollment.
+                  </p>
                 </form>
               </>
             )}

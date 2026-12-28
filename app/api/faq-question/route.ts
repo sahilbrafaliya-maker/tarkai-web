@@ -4,9 +4,18 @@ import dbConnect from '@/lib/mongodb';
 import EnquiryLead from '@/models/EnquiryLead';
 import { validateMobileNumber } from '@/lib/securityValidation';
 import { generateServerMetaEventId, isValidMetaEventId } from '@/lib/metaCapi';
+import { checkRateLimit, escapeHtml, getClientIp, stripCrlf } from '@/lib/serverSecurity';
 
 export async function POST(request: Request) {
     try {
+        const ip = getClientIp(request);
+        if (!checkRateLimit(`faq:${ip}`, 5, 5 * 60 * 1000)) {
+            return NextResponse.json(
+                { error: 'Too many requests. Please wait a few minutes and try again.' },
+                { status: 429 }
+            );
+        }
+
         const body = await request.json();
         const { question, mobile, eventId: rawEventId } = body;
 
@@ -17,17 +26,18 @@ export async function POST(request: Request) {
             ? rawEventId.trim()
             : generateServerMetaEventId();
 
-        // Validation
         if (!question || !mobile || !String(question).trim()) {
             return NextResponse.json({ error: 'Question and Mobile number are required.' }, { status: 400 });
         }
 
-        const phoneVal = validateMobileNumber(String(mobile));
+        const cleanMobile = stripCrlf(mobile, 20);
+        const cleanQuestion = String(question).trim().slice(0, 1500);
+
+        const phoneVal = validateMobileNumber(cleanMobile);
         if (!phoneVal.isValid) {
             return NextResponse.json({ error: phoneVal.error || 'Please enter a valid mobile number.' }, { status: 400 });
         }
 
-        // Persist in MongoDB with eventId idempotency
         let savedLeadId: unknown = null;
         try {
             await dbConnect();
@@ -42,8 +52,8 @@ export async function POST(request: Request) {
             const created = await EnquiryLead.create({
                 eventId,
                 source: 'faq_question',
-                phone: String(mobile).trim(),
-                message: String(question).trim(),
+                phone: cleanMobile,
+                message: cleanQuestion,
                 capiStatus: 'skipped_consent',
                 emailStatus: 'pending',
             });
@@ -63,40 +73,44 @@ export async function POST(request: Request) {
             );
         }
 
-        // Configure Nodemailer Transporter
+        const smtpPort = parseInt(process.env.EMAIL_PORT || '587', 10);
         const transporter = nodemailer.createTransport({
             host: 'smtp.gmail.com',
-            port: parseInt(process.env.EMAIL_PORT || '587'),
-            secure: false, 
+            port: smtpPort,
+            secure: smtpPort === 465,
             auth: {
                 user: process.env.EMAIL_USER,
                 pass: process.env.EMAIL_PASS,
             },
+            connectionTimeout: 10000,
+            greetingTimeout: 10000,
+            socketTimeout: 20000,
         });
 
-        // Setup Email Data
+        const safeMobileHtml = escapeHtml(cleanMobile);
+        const safeQuestionHtml = escapeHtml(cleanQuestion).replace(/\n/g, '<br>');
+
         const mailOptions = {
             from: process.env.EMAIL_USER,
             to: process.env.EMAIL_USER,
-            subject: `New FAQ Question Submitted`,
-            text: `Mobile: ${mobile}\nQuestion:\n${question}`,
+            subject: 'New FAQ Question Submitted',
+            text: `Mobile: ${cleanMobile}\nQuestion:\n${cleanQuestion}`,
             html: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
                     <div style="background-color: #1B9FA1; color: white; padding: 20px; text-align: center;">
                         <h2 style="margin: 0;">New FAQ Question</h2>
                     </div>
                     <div style="padding: 20px;">
-                        <p><strong>Mobile Number:</strong> ${mobile}</p>
+                        <p><strong>Mobile Number:</strong> ${safeMobileHtml}</p>
                         <p><strong>Question:</strong></p>
                         <div style="background-color: #f9f9f9; padding: 15px; border-radius: 5px; margin-top: 10px; font-size: 16px;">
-                            ${question.replace(/\n/g, '<br>')}
+                            ${safeQuestionHtml}
                         </div>
                     </div>
                 </div>
             `,
         };
 
-        // Send Email (non-fatal if SMTP fails after DB persistence)
         let emailStatus: 'sent' | 'failed' = 'failed';
         try {
             await transporter.sendMail(mailOptions);
@@ -110,7 +124,6 @@ export async function POST(request: Request) {
         }
 
         return NextResponse.json({ success: true, message: 'Question sent successfully!', eventId, emailStatus }, { status: 200 });
-
     } catch (error) {
         console.error('Email send error:', error);
         return NextResponse.json(

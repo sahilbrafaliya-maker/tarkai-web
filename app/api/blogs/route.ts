@@ -2,41 +2,44 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import Blog from '@/models/Blog';
 import { revalidatePath } from 'next/cache';
+import { normalizeSlug, pickAllowedBlogFields, requireAdmin } from '@/lib/serverSecurity';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
     try {
         await dbConnect();
-        // Sort blogs by date (newest first)
-        // We fetch all then sort in memory because date is a string. 
-        // Ideally schema should use Date type for better sorting, but string compatibility is safest for now.
         const blogs = await Blog.find({});
-
-        const sortedBlogs = blogs.sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
+        const sortedBlogs = blogs.sort(
+            (a: { date?: string }, b: { date?: string }) =>
+                new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime()
+        );
         return NextResponse.json(sortedBlogs);
     } catch (error) {
         console.error("Error fetching blogs:", error);
-        return NextResponse.json({ error: 'Failed to fetch blogs', details: error instanceof Error ? error.message : String(error) }, { status: 500 });
+        return NextResponse.json({ error: 'Failed to fetch blogs' }, { status: 500 });
     }
 }
 
 export async function POST(request: Request) {
+    const authError = requireAdmin(request);
+    if (authError) return authError;
+
     try {
         await dbConnect();
-        const newBlog = await request.json();
+        const rawBody = await request.json();
+        const blogFields = pickAllowedBlogFields(rawBody);
 
-        // Generate ID
+        if (typeof blogFields.title !== 'string' || !blogFields.title) {
+            return NextResponse.json({ error: 'Blog title is required.' }, { status: 400 });
+        }
+
         const lastBlog = await Blog.findOne().sort({ id: -1 });
         const newId = lastBlog ? lastBlog.id + 1 : 1;
 
-        // Generate or normalize slug
-        const rawSlug = newBlog.slug?.trim() || newBlog.title || '';
-        const slug = rawSlug
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/(^-|-$)+/g, '');
+        const slug = normalizeSlug(
+            (typeof blogFields.slug === 'string' && blogFields.slug) || blogFields.title
+        );
 
         if (slug) {
             const existingSlug = await Blog.findOne({ slug });
@@ -48,9 +51,7 @@ export async function POST(request: Request) {
             }
         }
 
-        const blogData = { ...newBlog, id: newId, slug };
-
-        const createdBlog = await Blog.create(blogData);
+        const createdBlog = await Blog.create({ ...blogFields, id: newId, slug });
 
         revalidatePath('/blog');
         if (slug) revalidatePath(`/blog/${slug}`);

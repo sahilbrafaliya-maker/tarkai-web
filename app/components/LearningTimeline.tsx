@@ -100,9 +100,12 @@ export default function LearningTimeline() {
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                             </svg>
                         </div>
-                        <h3 className="text-lg sm:text-[20px] font-bold tracking-tight leading-snug text-white">
+                        <h3 className="text-lg sm:text-[20px] font-bold tracking-tight leading-snug text-white mb-1.5">
                             Stage 03. Master Through Practice &amp; Live Case Studies.
                         </h3>
+                        <p className="text-[12.5px] sm:text-[13px] leading-[1.5] text-teal-100/90">
+                            Solve guided coding labs and real industry datasets to build applied problem-solving confidence.
+                        </p>
                     </div>
                 </div>
 
@@ -116,9 +119,12 @@ export default function LearningTimeline() {
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                         </div>
-                        <h3 className="text-lg sm:text-[20px] font-bold tracking-tight leading-snug text-[#1E3A8A]">
+                        <h3 className="text-lg sm:text-[20px] font-bold tracking-tight leading-snug text-[#1E3A8A] mb-1.5">
                             Stage 04. Create Real-World Solutions &amp; Deploy AI Apps.
                         </h3>
+                        <p className="text-[12.5px] sm:text-[13px] leading-[1.5] text-[#1E40AF]/85">
+                            Ship portfolio-ready ML pipelines, RAG apps, and AI agents with mentor code reviews.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -229,6 +235,7 @@ export default function LearningTimeline() {
 
                 {/* Mobile & Tablet: Touch Horizontal Snap Scroll */}
                 <div
+                    aria-hidden="true"
                     className="lg:hidden flex items-stretch gap-5 overflow-x-auto snap-x snap-mandatory px-4 sm:px-6 pb-4 [&::-webkit-scrollbar]:hidden"
                     style={{ scrollbarWidth: "none" }}
                 >

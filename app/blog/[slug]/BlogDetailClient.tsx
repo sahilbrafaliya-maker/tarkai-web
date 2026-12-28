@@ -11,6 +11,7 @@ import { FaInstagram } from "@react-icons/all-files/fa/FaInstagram";
 import { FaLinkedin } from "@react-icons/all-files/fa/FaLinkedin";
 import { FaTwitter } from "@react-icons/all-files/fa/FaTwitter";
 import { FaTimes } from "@react-icons/all-files/fa/FaTimes";
+import { getBlogRelatedPrograms } from '@/data/programSeo';
 
 interface Blog {
     _id: string;
@@ -63,40 +64,10 @@ export default function BlogDetailClient({ blog, otherPosts }: BlogDetailClientP
         { key: 'twitter', url: blog.twitter, label: 'Twitter / X', icon: <FaTwitter />, style: 'hover:bg-sky-50 hover:border-sky-300 hover:text-sky-600 text-gray-500' },
     ].filter(s => s.url && s.url.trim() !== '');
 
-    // Construct BlogPosting schema dynamically for E-E-A-T
-    const blogPostingSchema = {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "@id": `https://tarkaiedtech.com/blog/${blog.slug}/#entry`,
-      "headline": blog.title,
-      "description": blog.description,
-      "datePublished": blog.date ? new Date(blog.date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
-      "image": blog.coverImage || blog.image || "https://tarkaiedtech.com/Logo.png",
-      "author": {
-        "@type": "Organization",
-        "name": "TARK AI Industry Expert",
-        "url": "https://tarkaiedtech.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "TARK AI EdTech Private Limited",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://tarkaiedtech.com/Logo.png"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": `https://tarkaiedtech.com/blog/${blog.slug}`
-      }
-    };
+    const relatedPrograms = getBlogRelatedPrograms(blog.slug || '');
 
     return (
         <div className="min-h-screen bg-white relative overflow-hidden">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
-            />
 
             {/* Lightbox */}
             <AnimatePresence>
@@ -292,6 +263,34 @@ export default function BlogDetailClient({ blog, otherPosts }: BlogDetailClientP
                         </div>
                     </motion.div>
                 )}
+
+                {/* Related Programs & Free Demo CTA (contextual internal links) */}
+                <div className="rounded-3xl bg-[#F5F9FA] border border-[#20A6A8]/15 p-6 sm:p-7 mb-10">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#20A6A8] mb-2">
+                        Learn This Hands-On in Surat
+                    </p>
+                    <h2 className="text-lg sm:text-xl font-bold text-[#071518] mb-3">
+                        Related TARK AI Programs
+                    </h2>
+                    <div className="flex flex-wrap gap-2.5">
+                        {relatedPrograms.map((prog) => (
+                            <Link
+                                key={prog.slug}
+                                href={`/programs/${prog.slug}`}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#071518] text-[#071518] hover:text-white border border-slate-200 text-xs sm:text-sm font-semibold transition-colors"
+                            >
+                                <span>{prog.title}</span>
+                                <span className="text-[11px] opacity-70">({prog.label})</span>
+                            </Link>
+                        ))}
+                        <Link
+                            href="/contact"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#071518] hover:bg-[#20A6A8] text-white text-xs sm:text-sm font-semibold transition-colors"
+                        >
+                            Book Free 3-Day Demo
+                        </Link>
+                    </div>
+                </div>
 
             </article>
 

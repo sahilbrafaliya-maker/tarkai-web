@@ -6,6 +6,7 @@ npm-debug.log
 .gitignore
 README.md
 DEPLOYMENT.md
+.env*
 .env.local
 .env.development
 .env*.local

@@ -1,0 +1,50 @@
+# TARK AI EdTech Private Limited
+
+> AI, Machine Learning, Data Science, and Climate Analytics training institute in Surat, Gujarat, India. Mentored by IIIT Lucknow M.Sc. alumni in small batches with project-based learning and a free 3-day demo class.
+
+## Key Facts
+- Legal Name: TARK AI EdTech Private Limited (Brand: TARK AI)
+- Campus Address: Kyros Business Center, 404 & 405, beside Ashirwad Society, Sarthana Jakat Naka, Surat, Gujarat 395013, India
+- Phone / WhatsApp: +91 97123 58689
+- Email: info@tarkaiedtech.com
+- Office Hours (per /contact): Mon-Sat, 10:00 AM - 6:00 PM IST
+- Market: Surat and Gujarat (primary); India-wide / online options
+- Demo Class: Free 3-day demo class (book via WhatsApp, phone, or inquiry modal on the site)
+- Founders: Sahil Rafaliya (Founder & CEO, M.Sc. Data Science - Climate Data Analytics, IIIT Lucknow) and Kashish Nagar (Co-Founder & President, M.Sc. AI & ML, IIIT Lucknow)
+- Academic Partnership: MoU with Department of Statistics, Veer Narmad South Gujarat University (VNSGU), Surat ([Official VNSGU eNews](https://enews.vnsgu.ac.in/news-details.php?nid=2628))
+- Official Social Profiles:
+  - LinkedIn: https://www.linkedin.com/company/tarkai-edtech-private-limited
+  - Instagram: https://www.instagram.com/tarkaiedtech/
+  - YouTube: https://www.youtube.com/@TarkAIEdTech
+  - Facebook: https://www.facebook.com/tarkaiedtech/
+
+## Core Pages
+- [Home](https://tarkaiedtech.com/): Overview of TARK AI EdTech, flagship programs, learning roadmap, VNSGU MoU, and FAQs.
+- [All Programs](https://tarkaiedtech.com/programs): Directory of all 11 AI, ML, Data Science, Python, SQL, and Climate Analytics programs.
+- [About](https://tarkaiedtech.com/about): Company background, vision, mission, core focus areas, and teaching philosophy.
+- [Team & Mentors](https://tarkaiedtech.com/team): Leadership bios and verified academic backgrounds.
+- [Events & Workshops](https://tarkaiedtech.com/events): University MoU signing, college seminars, workshops, and guest lectures in Surat.
+- [Blog & Learning Guides](https://tarkaiedtech.com/blog): Articles on AI/ML roadmaps, transformers, GPT vs BERT, AI agents, neural networks, and AI history.
+- [AI Career Guidance](https://tarkaiedtech.com/ai-career-guider): Overview of career guidance and roadmap support.
+- [Contact & Free Demo](https://tarkaiedtech.com/contact): Campus map, address, hours, phone, email, and WhatsApp free demo booking.
+
+## Career Tracks (9 Months)
+- [AI / ML Architect Program](https://tarkaiedtech.com/programs/ai-ml-architect-program): 9-month track covering Python, math, ML, deep learning, CV/NLP, LLMs, fine-tuning, agentic AI, cloud, MLOps, and 1-month placement readiness support.
+- [Data Science & Strategic Analytics](https://tarkaiedtech.com/programs/data-science-strategic-analytics): 9-month track covering Python, SQL, data analysis, statistical modeling, machine learning, BI storytelling, and 1-month placement readiness support.
+
+## Specialized & Modular Courses (1.5 to 3 Months)
+- [Future Founders - AI Foundation](https://tarkaiedtech.com/programs/future-founders-ai-foundation): 3-month beginner track for teens and first-time builders.
+- [Green Intelligence - Climate Analytics](https://tarkaiedtech.com/programs/green-intelligence-climate-analytics): 3-month track covering carbon accounting, ESG analytics, and climate data modeling.
+- [Python Foundation](https://tarkaiedtech.com/programs/python-foundation): 1.5-month foundation course in Python programming.
+- [Advanced Python](https://tarkaiedtech.com/programs/advanced-python): 3-month advanced Python, OOP, async, APIs, and data libraries course.
+- [SQL + DBMS](https://tarkaiedtech.com/programs/sql-dbms): 1.5-month foundation course in relational databases and SQL queries.
+- [Advanced SQL + DBMS](https://tarkaiedtech.com/programs/advanced-sql-dbms): 2.5-month course in indexing, CTEs, query optimization, procedures, and NoSQL concepts.
+- [Professional Data Analytics](https://tarkaiedtech.com/programs/professional-data-analytics): 2-month course in EDA, KPIs, Excel, Power BI, and analytics reporting.
+- [Generative AI & LLMs](https://tarkaiedtech.com/programs/generative-ai-llms): 2-3 month course covering prompting, embeddings, RAG pipelines, and LLM applications.
+- [AI Agents & Automation](https://tarkaiedtech.com/programs/ai-agents-automation): 2-3 month course covering tool-using AI agents, multi-agent orchestration, and workflow automation.
+
+## Policies & Sitemap
+- [Privacy Policy](https://tarkaiedtech.com/privacy)
+- [Terms of Service](https://tarkaiedtech.com/terms)
+- [Cookie Policy](https://tarkaiedtech.com/cookies)
+- [XML Sitemap](https://tarkaiedtech.com/sitemap.xml)

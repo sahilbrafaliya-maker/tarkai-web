@@ -1,15 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Metadata } from 'next';
 import CompanyPhilosophy from './components/CompanyPhilosophy';
-
-export const metadata: Metadata = {
-    title: "About Us | Leading AI Institute in Surat",
-    description: "TARK AI EdTech Private Limited democratizes access to intelligent career guidance. Learn how we prepare learners for the future of work.",
-    alternates: {
-        canonical: "https://tarkaiedtech.com/about",
-    },
-};
 
 const focusAreas = [
     {
@@ -94,9 +85,16 @@ export default function AboutPage() {
                         <p className="text-[14.5px] sm:text-[15.5px] font-normal leading-[1.7] text-slate-600 mb-4">
                             TarkAI EdTech Private Limited is an education technology company dedicated to democratizing intelligent career guidance and future-ready skills in Surat and across Gujarat.
                         </p>
-                        <p className="text-[14.5px] sm:text-[15.5px] font-normal leading-[1.7] text-slate-600">
-                            Through our founder-led, mentor-driven approach led by IIIT Lucknow graduates, we equip students, professionals, and career switchers with practical expertise across AI, Data Science, and Climate Technology.
+                        <p className="text-[14.5px] sm:text-[15.5px] font-normal leading-[1.7] text-slate-600 mb-4">
+                            Through our founder-led, mentor-driven approach led by IIIT Lucknow M.Sc. alumni, we equip students, professionals, and career switchers with practical expertise across AI, Data Science, and Climate Technology.
                         </p>
+                        <div className="flex flex-wrap gap-3 text-sm font-semibold">
+                            <Link href="/team" className="text-[#20A6A8] hover:underline">Meet Our Leadership &amp; Mentors</Link>
+                            <span className="text-slate-300" aria-hidden="true">|</span>
+                            <Link href="/events" className="text-[#20A6A8] hover:underline">View Campus Events &amp; MoU</Link>
+                            <span className="text-slate-300" aria-hidden="true">|</span>
+                            <a href="https://enews.vnsgu.ac.in/news-details.php?nid=2628" target="_blank" rel="noopener noreferrer" className="text-[#20A6A8] hover:underline">VNSGU MoU Notice</a>
+                        </div>
                     </div>
                     <div className="lg:col-span-6 relative aspect-video w-full rounded-3xl overflow-hidden bg-white shadow-ios">
                         <Image

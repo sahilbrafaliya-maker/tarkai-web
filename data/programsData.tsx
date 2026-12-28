@@ -143,7 +143,7 @@ export const programs = [
             },
             {
                 time: "Module 8",
-                phase: "Fine -Tuning LLMs",
+                phase: "Fine-Tuning LLMs",
                 desc: "Students can fine-tune open-source LLMs for custom use cases.",
                 topics: [
                     "Pre-training vs Fine-Tuning",

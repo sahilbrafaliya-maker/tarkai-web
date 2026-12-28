@@ -148,8 +148,12 @@ export default function AdminPage() {
     };
 
     useEffect(() => {
-        const isAdmin = sessionStorage.getItem('isAdminAd');
-        if (isAdmin === 'true') setIsAuthenticated(true);
+        fetch('/api/admin/session', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : { authenticated: false }))
+            .then((d) => {
+                if (d?.authenticated) setIsAuthenticated(true);
+            })
+            .catch(() => {});
     }, []);
 
     useEffect(() => {
@@ -168,23 +172,45 @@ export default function AdminPage() {
         setIsLoading(false);
     };
 
-    const handleLogin = (e: React.FormEvent) => {
+    const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (password === 'TarkAI@2026') {
-            sessionStorage.setItem('isAdminAd', 'true');
-            setIsAuthenticated(true);
-        } else {
-            alert('Invalid Password');
+        try {
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password }),
+            });
+            if (res.ok) {
+                setIsAuthenticated(true);
+                setPassword('');
+            } else {
+                const err = await res.json().catch(() => ({}));
+                alert(err.error || 'Invalid Password');
+            }
+        } catch {
+            alert('Unable to verify credentials right now.');
         }
     };
 
     const handleDelete = async (id: number) => {
         if (!confirm('Delete this blog post?')) return;
         try {
-            await fetch(`/api/blogs/${id}`, { method: 'DELETE' });
+            const res = await fetch(`/api/blogs/${id}`, { method: 'DELETE' });
+            if (res.status === 401) {
+                setIsAuthenticated(false);
+                showToast('Session expired. Please sign in again.', 'error');
+                return;
+            }
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                showToast(err.error || 'Failed to delete blog', 'error');
+                return;
+            }
+            showToast('Deleted!', 'success');
             fetchBlogs();
         } catch {
             console.error('Error deleting');
+            showToast('Failed to delete blog', 'error');
         }
     };
 

@@ -141,29 +141,31 @@ export default function AIRevolutionSection() {
                 {/* Trusted Global AI Impact Line */}
                 <div className="mt-10 sm:mt-12 rounded-2xl bg-[#F5F9FA] border border-[#20A6A8]/15 px-5 py-4 sm:px-7 sm:py-5 text-center">
                     <p className="text-[13.5px] sm:text-[15px] text-slate-700 leading-relaxed">
-                        Today,{" "}
+                        Global benchmarks:{" "}
                         <span className="font-bold text-[#071518]">78% of organizations</span>{" "}
-                        across major industries already use AI{" "}
+                        report using AI in at least one business function{" "}
                         <a
                             href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-[#20A6A8] hover:decoration-[#20A6A8] transition-colors"
                         >
-                            (McKinsey)
+                            (McKinsey, 2025)
                         </a>,{" "}
-                        <span className="font-bold text-[#20A6A8]">40% of global jobs</span>{" "}
-                        are being reshaped by AI{" "}
+                        <span className="font-bold text-[#20A6A8]">nearly 40% of global jobs</span>{" "}
+                        are exposed to AI{" "}
                         <a
                             href="https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-[#20A6A8] hover:decoration-[#20A6A8] transition-colors"
                         >
-                            (IMF)
+                            (IMF, Jan 2024)
                         </a>, and{" "}
-                        <span className="font-bold text-[#071518]">170M+ new roles</span>{" "}
-                        are projected by{" "}
+                        <span className="font-bold text-[#071518]">170M new roles</span>{" "}
+                        are projected to be created while{" "}
+                        <span className="font-bold text-[#071518]">92M are displaced</span>{" "}
+                        (net +78M) by{" "}
                         <span className="font-bold text-[#20A6A8]">2030</span>{" "}
                         <a
                             href="https://www.weforum.org/publications/the-future-of-jobs-report-2025"
@@ -171,7 +173,7 @@ export default function AIRevolutionSection() {
                             rel="noopener noreferrer"
                             className="text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-[#20A6A8] hover:decoration-[#20A6A8] transition-colors"
                         >
-                            (World Economic Forum)
+                            (WEF, 2025)
                         </a>.
                     </p>
                 </div>

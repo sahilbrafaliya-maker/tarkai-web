@@ -13,18 +13,31 @@ export const metadata: Metadata = {
         description: 'Read the privacy policy of TARK AI EdTech Private Limited.',
         url: 'https://tarkaiedtech.com/privacy',
         siteName: 'TARK AI EdTech',
+        locale: 'en_IN',
         type: 'website',
+        images: [{ url: '/images/about/company-about.jpg', width: 1024, height: 768, alt: 'TARK AI EdTech Private Limited' }],
     },
     twitter: {
-        card: 'summary',
+        card: 'summary_large_image',
         title: 'Privacy Policy | TARK AI',
         description: 'Read the privacy policy of TARK AI EdTech Private Limited.',
+        images: ['/images/about/company-about.jpg'],
     },
+};
+
+const privacyBreadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://tarkaiedtech.com' },
+        { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: 'https://tarkaiedtech.com/privacy' },
+    ],
 };
 
 export default function PrivacyPage() {
     return (
         <main className="bg-[#FFFFFF] min-h-screen flex flex-col">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(privacyBreadcrumb) }} />
             <div className="grow pt-28 sm:pt-32 lg:pt-36 pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
                 {/* Editorial Header */}
                 <div className="mb-8 sm:mb-10">

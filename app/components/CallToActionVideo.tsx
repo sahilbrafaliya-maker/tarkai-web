@@ -30,7 +30,7 @@ export default function CallToActionVideo() {
         
         {/* Description */}
         <p className="text-[15px] sm:text-[16px] lg:text-[18px] font-normal leading-[1.65] text-white/90 max-w-4xl mx-auto">
-          Founded in 2026 and headquartered in Surat, Gujarat, TarkAI EdTech Private Limited is India's leading AI-powered career guidance platform, built on the belief that learning should go beyond certificates and create meaningful impact.
+          Founded in 2026 and headquartered in Surat, Gujarat, TARK AI EdTech Private Limited is an AI-powered career guidance platform, built on the belief that learning should go beyond certificates and create meaningful impact.
         </p>
       </div>
       

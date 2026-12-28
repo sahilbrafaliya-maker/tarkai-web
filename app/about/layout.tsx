@@ -1,22 +1,38 @@
 import { Metadata } from "next";
+import { programs } from "@/data/programsData";
 
 export const metadata: Metadata = {
-    title: "About Us | AI Institute in Surat",
-    description: "TARK AI EdTech Surat — co-founders hold M.Sc. in AI & ML from IIIT Lucknow. Small-batch, mentor-led AI programs with real-world projects & placement support.",
-    keywords: [
-        "About TARK AI Surat", "AI EdTech Company Surat Gujarat",
-        "IIIT Lucknow AI faculty", "AI institute founders Surat",
-        "AI Education Platform India", "Machine Learning Education Surat",
-        "Data Science Training Surat", "mentor-led AI institute Gujarat"
-    ],
+    title: {
+        absolute: "About TARK AI EdTech | AI Training Institute in Surat",
+    },
+    description:
+        "About TARK AI EdTech Private Limited in Surat, Gujarat — co-founded by IIIT Lucknow M.Sc. alumni delivering mentor-led AI, Data Science & Climate Analytics training.",
     alternates: {
         canonical: "https://tarkaiedtech.com/about",
     },
     openGraph: {
-        title: "About Us | Top AI Institute in Surat | TARK AI",
-        description: "TARK AI EdTech Surat — co-founders hold M.Sc. in AI & ML from IIIT Lucknow. Small-batch, mentor-led AI programs with real-world projects & placement support.",
+        title: "About TARK AI EdTech | AI Training Institute in Surat",
+        description:
+            "About TARK AI EdTech Private Limited in Surat, Gujarat — co-founded by IIIT Lucknow M.Sc. alumni delivering mentor-led AI, Data Science & Climate Analytics training.",
         url: "https://tarkaiedtech.com/about",
+        siteName: "TARK AI EdTech",
+        locale: "en_IN",
         type: "website",
+        images: [
+            {
+                url: "/images/about/company-about.jpg",
+                width: 1024,
+                height: 768,
+                alt: "About TARK AI EdTech Private Limited in Surat",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "About TARK AI EdTech | AI Training Institute in Surat",
+        description:
+            "About TARK AI EdTech Private Limited in Surat, Gujarat — co-founded by IIIT Lucknow M.Sc. alumni delivering mentor-led AI, Data Science & Climate Analytics training.",
+        images: ["/images/about/company-about.jpg"],
     },
 };
 
@@ -31,80 +47,38 @@ export default function AboutLayout({
             {
                 "@type": "AboutPage",
                 "@id": "https://tarkaiedtech.com/about/#webpage",
-                "name": "About TARK AI EdTech — Surat's Premier AI Institute",
-                "description": "TARK AI EdTech Private Limited is Surat's leading AI & ML training institute, founded by IIIT Lucknow M.Sc. graduates.",
+                "name": "About TARK AI EdTech Private Limited",
+                "description":
+                    "TARK AI EdTech Private Limited provides mentor-led AI, Machine Learning, Data Science, and Climate Analytics training in Surat, Gujarat.",
                 "url": "https://tarkaiedtech.com/about",
+                "inLanguage": "en-IN",
                 "isPartOf": { "@id": "https://tarkaiedtech.com/#website" },
                 "about": { "@id": "https://tarkaiedtech.com/#organization" },
                 "breadcrumb": {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tarkaiedtech.com" },
-                        { "@type": "ListItem", "position": 2, "name": "About", "item": "https://tarkaiedtech.com/about" }
-                    ]
-                }
+                        { "@type": "ListItem", "position": 2, "name": "About", "item": "https://tarkaiedtech.com/about" },
+                    ],
+                },
             },
             {
                 "@type": "EducationalOrganization",
                 "@id": "https://tarkaiedtech.com/#organization",
-                "name": "TARK AI EdTech Private Limited",
-                "alternateName": "TARK AI",
-                "description": "Surat's premier AI & ML training institute. Founded in 2026 by IIIT Lucknow M.Sc. graduates. Offering AI/ML, Data Science, Climate Analytics, and Foundation programs with mentor-led learning and a 1-Month Placement Ready Program.",
-                "url": "https://tarkaiedtech.com",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://tarkaiedtech.com/Logo.png"
-                },
-                "foundingDate": "2026",
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Kyros Business Center, 404 & 405, beside Ashirwad Society, Sarthana Jakat Naka",
-                    "addressLocality": "Surat",
-                    "addressRegion": "Gujarat",
-                    "postalCode": "395013",
-                    "addressCountry": "IN"
-                },
-                "telephone": "+91-9712358689",
-                "email": "info@tarkaiedtech.com",
-                "employee": [
-                    {
-                        "@type": "Person",
-                        "name": "Co-founder & Lead Instructor",
-                        "hasCredential": {
-                            "@type": "EducationalOccupationalCredential",
-                            "credentialCategory": "degree",
-                            "educationalLevel": "M.Sc.",
-                            "about": "Artificial Intelligence and Machine Learning",
-                            "recognizedBy": {
-                                "@type": "EducationalOrganization",
-                                "name": "Indian Institute of Information Technology (IIIT) Lucknow"
-                            }
-                        }
-                    }
-                ],
-                "educationalCredentialAwarded": [
-                    "Certificate of Completion in AI/ML Systems Architecture",
-                    "Certificate of Completion in Data Science & Business Intelligence",
-                    "Certificate of Completion in Climate Analytics & ESG Carbon Markets",
-                    "Certificate of Completion in Digital Fluency & AI Foundations"
-                ],
                 "hasOfferCatalog": {
                     "@type": "OfferCatalog",
                     "name": "AI & Data Science Programs in Surat",
-                    "itemListElement": [
-                        { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "AI / ML Architect Program", "url": "https://tarkaiedtech.com/programs/ai-ml-architect-program" } },
-                        { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Data Science & Strategic Analytics", "url": "https://tarkaiedtech.com/programs/data-science-strategic-analytics" } },
-                        { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Green Intelligence – Climate Analytics", "url": "https://tarkaiedtech.com/programs/green-intelligence-climate-analytics" } },
-                        { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Future Founders – AI Foundation", "url": "https://tarkaiedtech.com/programs/future-founders-ai-foundation" } }
-                    ]
+                    "itemListElement": programs.map((p) => ({
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Course",
+                            "name": p.title,
+                            "url": `https://tarkaiedtech.com/programs/${p.slug}`,
+                        },
+                    })),
                 },
-                "sameAs": [
-                    "https://www.linkedin.com/company/tarkai-edtech-private-limited",
-                    "https://www.instagram.com/tarkaiedtech/",
-                    "https://www.facebook.com/tarkaiedtech/"
-                ]
-            }
-        ]
+            },
+        ],
     };
 
     return (

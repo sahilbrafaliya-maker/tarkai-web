@@ -104,7 +104,9 @@ export default function Navbar() {
 
     const navLinks = [
         { name: 'Programs', href: '/programs' },
+        { name: 'Blog', href: '/blog' },
         { name: 'Events', href: '/events' },
+        { name: 'Team', href: '/team' },
         { name: 'About', href: '/about' },
         { name: 'Contact', href: '/contact' },
     ];
@@ -139,7 +141,7 @@ export default function Navbar() {
 
                 {/* Navigation Links - Centered (Desktop) */}
                 <div
-                    className={`hidden md:flex items-center absolute left-1/2 transform -translate-x-1/2 ${isScrolled ? 'gap-2' : 'gap-4'}`}
+                    className={`hidden md:flex items-center absolute left-1/2 transform -translate-x-1/2 ${isScrolled ? 'gap-0.5 lg:gap-1.5' : 'gap-1 lg:gap-2.5'}`}
                 >
                     {navLinks.map((link) => {
                         const isActive = pathname === link.href;
@@ -147,7 +149,7 @@ export default function Navbar() {
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className={`group relative px-3 py-2 text-[14px] sm:text-[15px] font-semibold capitalize transition-all duration-200 hover:-translate-y-0.5 ${
+                                className={`group relative px-2 lg:px-3 py-2 text-[13px] lg:text-[15px] font-semibold capitalize whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 ${
                                     isActive
                                         ? 'text-[#20A6A8]'
                                         : 'text-[#071518]/80 hover:text-[#20A6A8]'

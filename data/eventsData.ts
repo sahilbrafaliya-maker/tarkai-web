@@ -2,6 +2,8 @@ export interface TarkEvent {
   id: string;
   title: string;
   location: string;
+  category?: string;
+  dateLabel?: string;
   image: string;
   photos: string[];
 }
@@ -11,6 +13,7 @@ export const eventsData: TarkEvent[] = [
     id: 'mou-with-vnsgu',
     title: 'Academic MoU Signing Ceremony — VNSGU',
     location: 'Dept. of Statistics, VNSGU, Surat',
+    category: 'Academic MoU',
     image: '/images/events/MoU with VNSGU/1.jpeg',
     photos: [
       '/images/events/MoU with VNSGU/1.jpeg',
@@ -27,6 +30,8 @@ export const eventsData: TarkEvent[] = [
     id: 'avvemc-15-12-26',
     title: 'AI Seminar & Career Guidance — AVVEMC',
     location: 'AVVEMC, Surat',
+    category: 'AI Seminar',
+    dateLabel: '15 Dec 2026',
     image: '/images/events/AVVEMC 15-12-26/AVVEMC (1).jpeg',
     photos: [
       '/images/events/AVVEMC 15-12-26/AVVEMC (1).jpeg',
@@ -44,6 +49,7 @@ export const eventsData: TarkEvent[] = [
     id: 'guest-lecture-mehul-rakholiya',
     title: 'Trading & Financial Markets Guest Lecture — Mr. Mehul Rakholiya',
     location: 'Tark AI Office',
+    category: 'Guest Lecture (Non-AI)',
     image: '/images/events/Guest Lecture - Mehul Rakholiya/1.jpeg',
     photos: [
       '/images/events/Guest Lecture - Mehul Rakholiya/1.jpeg',
@@ -62,6 +68,8 @@ export const eventsData: TarkEvent[] = [
     id: 'jz-shah-college-08-12-2026',
     title: 'AI & Tech Workshop — J.Z. Shah College',
     location: 'J.Z. Shah College, Surat',
+    category: 'AI Workshop',
+    dateLabel: '8 Dec 2026',
     image: '/images/events/J.Z Shah College 08-12-2026/J.Z (1).jpeg',
     photos: [
       '/images/events/J.Z Shah College 08-12-2026/J.Z (1).jpeg',
@@ -80,10 +88,11 @@ export const eventsData: TarkEvent[] = [
       '/images/events/J.Z Shah College 08-12-2026/J.Z (14).jpeg',
     ],
   },
-{
+  {
     id: 'sunday-free-seminar-vnsgu',
     title: 'Sunday AI Seminar — VNSGU',
     location: 'VNSGU, Surat',
+    category: 'AI Seminar',
     image: '/images/events/Sunday Free Seminar VNSGU/WhatsApp Image 2026-12-24 at 16.30.05.jpeg',
     photos: [
       '/images/events/Sunday Free Seminar VNSGU/WhatsApp Image 2026-12-24 at 16.30.05.jpeg',
@@ -114,6 +123,7 @@ export const eventsData: TarkEvent[] = [
     id: 'certificate-ceremony-future-founders',
     title: 'Certificate Ceremony — Future Founders – AI Foundation',
     location: 'Tark AI Office',
+    category: 'Ceremony',
     image: '/images/events/Certificate Ceremony - Future Founders AI Foundation/1.jpg',
     photos: [
       '/images/events/Certificate Ceremony - Future Founders AI Foundation/1.jpg',
@@ -125,6 +135,8 @@ export const eventsData: TarkEvent[] = [
     id: 'sutex-college-08-12-26',
     title: 'AI & Future Tech Seminar — Sutex College',
     location: 'Sutex College, Surat',
+    category: 'AI Seminar',
+    dateLabel: '8 Dec 2026',
     image: '/images/events/Sutex College 08-12-26/suitex (1).jpeg',
     photos: [
       '/images/events/Sutex College 08-12-26/suitex (1).jpeg',
@@ -158,6 +170,8 @@ export const eventsData: TarkEvent[] = [
     id: 'students-parents-guidance-session',
     title: 'Students & Parents AI Career Guidance Session',
     location: 'Tark AI Office',
+    category: 'Guidance Session',
+    dateLabel: '28 Mar 2026',
     image: '/images/events/Students and Parents Guidance Session/5.jpeg',
     photos: [
       '/images/events/Students and Parents Guidance Session/5.jpeg',
@@ -173,6 +187,8 @@ export const eventsData: TarkEvent[] = [
     id: 'wadia-women-17-02-26',
     title: 'AI & Career Awareness Seminar — Wadia Women College',
     location: 'Wadia Women College, Surat',
+    category: 'AI Seminar',
+    dateLabel: '17 Feb 2026',
     image: '/images/events/Wadia Women 17-02-26/WW-1.jpeg',
     photos: [
       '/images/events/Wadia Women 17-02-26/WW-1.jpeg',
@@ -186,6 +202,8 @@ export const eventsData: TarkEvent[] = [
     id: 'dep-of-statistics-vnsgu-02-02-26',
     title: 'Data Science & AI Session — Dept. of Statistics',
     location: 'Dept. of Statistics, VNSGU, Surat',
+    category: 'AI Seminar',
+    dateLabel: '2 Feb 2026',
     image: '/images/events/Dep. of statistics science-02-02-26/VNSGU-01.jpeg',
     photos: [
       '/images/events/Dep. of statistics science-02-02-26/VNSGU-01.jpeg',
@@ -208,6 +226,8 @@ export const eventsData: TarkEvent[] = [
     id: 'government-college-29-01-26',
     title: 'AI & Data Science Seminar — Government Science College',
     location: 'Government College, Surat',
+    category: 'AI Seminar',
+    dateLabel: '29 Jan 2026',
     image: '/images/events/Government College-29-01-26/GSC-01.jpeg',
     photos: [
       '/images/events/Government College-29-01-26/GSC-01.jpeg',

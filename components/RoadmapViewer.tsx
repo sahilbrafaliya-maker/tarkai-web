@@ -287,15 +287,8 @@ function RoadmapCard({
 }
 
 export default function RoadmapViewer({ roadmap, benefits }: RoadmapViewerProps) {
-    const leftColumn = roadmap
-        .map((step, index) => ({ step, index }))
-        .filter(({ index }) => index % 2 === 1);
-    const rightColumn = roadmap
-        .map((step, index) => ({ step, index }))
-        .filter(({ index }) => index % 2 === 0);
-
     const heading = (
-        <div>
+        <div className="mb-7 sm:mb-9">
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#EBF7F8] text-[#20A6A8] text-xs font-bold uppercase tracking-wider mb-3">
                 Curriculum Blueprint
             </span>
@@ -308,7 +301,7 @@ export default function RoadmapViewer({ roadmap, benefits }: RoadmapViewerProps)
                     Roadmap.
                 </span>
             </h2>
-            <p className="text-[14.5px] sm:text-[15.5px] text-slate-500 leading-relaxed mt-3 max-w-md">
+            <p className="text-[14.5px] sm:text-[15.5px] text-slate-500 leading-relaxed mt-3 max-w-2xl">
                 Step-by-step hands-on modules taking you from core foundations to production-ready deployment.
             </p>
         </div>
@@ -316,28 +309,13 @@ export default function RoadmapViewer({ roadmap, benefits }: RoadmapViewerProps)
 
     return (
         <div className="w-full py-4 sm:py-8">
-            {/* Mobile Linear Layout */}
-            <div className="md:hidden space-y-5">
-                <div className="mb-6">{heading}</div>
+            {heading}
+
+            {/* Single-DOM Sequential Grid (preserves exact module order on mobile, desktop, and crawlers) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7 lg:gap-8 items-stretch">
                 {roadmap.map((step, index) => (
                     <RoadmapCard key={index} step={step} index={index} />
                 ))}
-            </div>
-
-            {/* Desktop Staggered 2-Column Layout */}
-            <div className="hidden md:grid md:grid-cols-2 gap-7 lg:gap-8 items-start">
-                <div className="space-y-7 lg:space-y-8">
-                    <div className="pt-2 pb-4">{heading}</div>
-                    {leftColumn.map(({ step, index }) => (
-                        <RoadmapCard key={index} step={step} index={index} />
-                    ))}
-                </div>
-
-                <div className="space-y-7 lg:space-y-8">
-                    {rightColumn.map(({ step, index }) => (
-                        <RoadmapCard key={index} step={step} index={index} />
-                    ))}
-                </div>
             </div>
 
             {/* Unified Footer/Benefits (Fallback if passed directly to RoadmapViewer) */}

@@ -1,45 +1,63 @@
-# ── Standard crawlers ───────────────────────────────────────────────────────
+# ── Standard search crawlers ───────────────────────────────────────────────
+# Note: /_next/ is intentionally allowed so search and AI crawlers can render
+# CSS, JavaScript, and optimized images. /admin/ and /ad-tarkai-2026/ are not
+# disallowed here so crawlers can read their meta noindex, nofollow directive.
 User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /api/
-Disallow: /ad-tarkai-2026/
-Disallow: /_next/
-Disallow: /uploads/
+Disallow: /uploads/private/
 
-# ── Google ───────────────────────────────────────────────────────────────────
+# ── Google & Bing ──────────────────────────────────────────────────────────
 User-agent: Googlebot
 Allow: /
-Disallow: /admin/
 Disallow: /api/
-Disallow: /ad-tarkai-2026/
 
-# ── Google Image ─────────────────────────────────────────────────────────────
 User-agent: Googlebot-Image
 Allow: /
 Disallow: /uploads/private/
 
-# ── AI crawlers — allow for GEO/AEO citation ────────────────────────────────
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# ── AI crawlers & answer-engine fetchers (verified official vendor tokens) ─
+# Owner can change GPTBot, ClaudeBot, Google-Extended, or Applebot-Extended
+# to "Disallow: /" to opt out of model training without blocking AI search.
+User-agent: Google-Extended
+Allow: /
+
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 User-agent: Amazonbot
 Allow: /
 
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: Gemini
-Allow: /
-
-# ── Sitemap ──────────────────────────────────────────────────────────────────
+# ── Sitemap ────────────────────────────────────────────────────────────────
 Sitemap: https://tarkaiedtech.com/sitemap.xml

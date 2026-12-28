@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import MarkdownRenderer from '@/app/components/MarkdownRenderer';
 
 interface Blog {
     _id: string;
@@ -106,13 +107,37 @@ export default function AdminPage() {
         setTimeout(() => setToast(null), 3500);
     };
 
-    const handleAuth = (e: React.FormEvent) => {
+    useEffect(() => {
+        fetch('/api/admin/session', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : { authenticated: false }))
+            .then((d) => {
+                if (d?.authenticated) {
+                    setIsAuthenticated(true);
+                    fetchBlogs();
+                }
+            })
+            .catch(() => {});
+    }, []);
+
+    const handleAuth = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (password === 'tarkai@admin2025') {
-            setIsAuthenticated(true);
-            fetchBlogs();
-        } else {
-            setAuthError('Incorrect password. Please try again.');
+        setAuthError('');
+        try {
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password }),
+            });
+            if (res.ok) {
+                setIsAuthenticated(true);
+                setPassword('');
+                fetchBlogs();
+            } else {
+                const err = await res.json().catch(() => ({}));
+                setAuthError(err.error || 'Incorrect password. Please try again.');
+            }
+        } catch {
+            setAuthError('Unable to verify credentials right now. Please try again.');
         }
     };
 
@@ -425,9 +450,9 @@ export default function AdminPage() {
                                 </button>
                             </div>
                             {markdownPreview ? (
-                                <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 min-h-50 prose prose-invert prose-sm max-w-none text-white/80 text-[14px] leading-relaxed"
-                                    dangerouslySetInnerHTML={{ __html: simpleMarkdownToHtml(form.paragraph) }}
-                                />
+                                <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 min-h-50 text-white/80 text-[14px] leading-relaxed">
+                                    <MarkdownRenderer content={form.paragraph} emptyText="Nothing to preview yet..." />
+                                </div>
                             ) : (
                                 <textarea
                                     value={form.paragraph}
@@ -607,20 +632,4 @@ function formatDate(dateStr: string) {
     } catch {
         return dateStr;
     }
-}
-
-// Simple markdown-to-HTML for admin preview only (not used in public pages)
-function simpleMarkdownToHtml(md: string) {
-    if (!md) return '<p class="text-white/30">Nothing to preview yet...</p>';
-    return md
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/^### (.+)$/gm, '<h3 class="text-base font-bold text-white mt-4 mb-1">$1</h3>')
-        .replace(/^## (.+)$/gm, '<h2 class="text-lg font-bold text-white mt-5 mb-2">$1</h2>')
-        .replace(/^# (.+)$/gm, '<h1 class="text-xl font-bold text-white mt-6 mb-2">$1</h1>')
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.+?)\*/g, '<em>$1</em>')
-        .replace(/`(.+?)`/g, '<code class="bg-white/10 rounded px-1 text-xs">$1</code>')
-        .replace(/^- (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
-        .replace(/\n{2,}/g, '</p><p class="mb-3">')
-        .replace(/\n/g, '<br/>');
 }

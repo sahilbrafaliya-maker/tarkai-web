@@ -34,7 +34,7 @@ const BLOG_CARD_THEMES = [
 export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
     const [blogPosts, setBlogPosts] = useState<BlogPost[]>(initialBlogs);
     const [isLoading, setIsLoading] = useState(initialBlogs.length === 0);
-    const [visibleCount, setVisibleCount] = useState(4);
+    const [visibleCount, setVisibleCount] = useState(() => Math.max(12, initialBlogs.length));
     const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {

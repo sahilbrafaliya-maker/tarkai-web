@@ -13,18 +13,31 @@ export const metadata: Metadata = {
         description: 'Learn about how TARK AI EdTech uses cookies and similar technologies.',
         url: 'https://tarkaiedtech.com/cookies',
         siteName: 'TARK AI EdTech',
+        locale: 'en_IN',
         type: 'website',
+        images: [{ url: '/images/about/company-about.jpg', width: 1024, height: 768, alt: 'TARK AI EdTech Private Limited' }],
     },
     twitter: {
-        card: 'summary',
+        card: 'summary_large_image',
         title: 'Cookie Policy | TARK AI',
         description: 'Learn about how TARK AI EdTech uses cookies and similar technologies.',
+        images: ['/images/about/company-about.jpg'],
     },
+};
+
+const cookiesBreadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://tarkaiedtech.com' },
+        { '@type': 'ListItem', position: 2, name: 'Cookie Policy', item: 'https://tarkaiedtech.com/cookies' },
+    ],
 };
 
 const CookiesPage = () => {
     return (
         <main className="bg-brand-lightest min-h-screen flex flex-col">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(cookiesBreadcrumb) }} />
             <div className="grow pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
                 <h1 className="text-[36px] sm:text-[42px] lg:text-[48px] font-bold leading-[1.15] tracking-[-0.03em] text-brand-darkest mb-8">Cookie Policy</h1>
                 <div className="bg-white p-8 md:p-10 rounded-3xl shadow-sm space-y-6 text-[16px] font-normal leading-[1.65] text-gray-700 text-justify">

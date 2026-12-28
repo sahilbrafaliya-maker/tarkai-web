@@ -113,6 +113,7 @@ export default function ContactPage() {
                         )}
 
                         <iframe
+                            title="TARK AI EdTech Surat Campus Location Map"
                             src="https://maps.google.com/maps?q=TarkAI+Edtech+Pvt.+Ltd.+Surat&t=&z=15&ie=UTF8&iwloc=&output=embed"
                             style={{ border: 0, width: '100%', height: '100%' }}
                             allowFullScreen
@@ -229,7 +230,7 @@ export default function ContactPage() {
                     <div className="lg:col-span-5 relative h-52 sm:h-60 w-full">
                         <Image
                             src="/images/contact/contact-support-3d.png"
-                            alt="TARK AI 24h Counseling & Support"
+                            alt="TARK AI Counseling and Support"
                             fill
                             sizes="(max-width: 1024px) 100vw, 400px"
                             className="object-contain drop-shadow-[0_20px_34px_rgba(32,166,168,0.22)]"

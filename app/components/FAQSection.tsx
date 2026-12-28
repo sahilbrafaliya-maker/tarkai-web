@@ -2,34 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion, useInView } from "motion/react";
-
-interface FAQItem {
-    question: string;
-    answer: string;
-}
-
-const faqs: FAQItem[] = [
-    {
-        question: "What AI and Data Science courses does TarkAI offer?",
-        answer: "We offer 11 programs ranging from 1.5-month skill modules (Python, SQL, GenAI, AI Agents) to 9-month flagship AI/ML Architect and Data Science tracks."
-    },
-    {
-        question: "Do I need a coding background to join?",
-        answer: "No. Our foundation and beginner tracks start from scratch, making them suitable for students from technical as well as non-technical backgrounds."
-    },
-    {
-        question: "Can I attend a free demo class before enrolling?",
-        answer: "Yes, you can book a free 3-day demo class at our Surat campus to experience our teaching style and meet our mentors."
-    },
-    {
-        question: "What placement support does TarkAI provide?",
-        answer: "Major career tracks include a 1-Month Placement Ready Program covering ATS resumes, LinkedIn optimization, GitHub reviews, and mock interviews."
-    },
-    {
-        question: "How long does it take to complete a program?",
-        answer: "Focused modules run 1.5 to 3 months, while full career tracks run 9 months with hands-on projects and mentorship."
-    }
-];
+import { HOME_FAQS } from "@/data/homeFaqs";
 
 export default function FAQSection() {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -97,7 +70,7 @@ export default function FAQSection() {
                         transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                         className="lg:col-span-7 border-t border-slate-200 divide-y divide-slate-200"
                     >
-                        {faqs.map((faq, index) => {
+                        {HOME_FAQS.map((faq, index) => {
                             const isOpen = activeIndex === index;
                             return (
                                 <div key={index}>

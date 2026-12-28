@@ -1,4 +1,5 @@
 const nextConfig = {
+  poweredByHeader: false,
   // Running as a dynamic Next.js server (not static export)
   images: {
     qualities: [75, 85],
@@ -14,10 +15,29 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['react-icons', 'react-icons/fa', 'react-icons/fi', 'react-icons/ai', 'react-icons/bs', 'react-icons/md', 'react-icons/ri'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/admission',
+        destination: '/contact',
+        statusCode: 301,
+      },
+      {
+        source: '/admission/',
+        destination: '/contact',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
+    const scriptSrc =
+      process.env.NODE_ENV === 'production'
+        ? "script-src 'self' 'unsafe-inline' https://connect.facebook.net"
+        : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://connect.facebook.net";
+
     const cspHeader = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://connect.facebook.net",
+      scriptSrc,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",
@@ -25,6 +45,7 @@ const nextConfig = {
       "media-src 'self' https: blob:",
       "frame-src 'self' https:",
       "frame-ancestors 'self'",
+      "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
     ].join('; ');
@@ -52,6 +73,18 @@ const nextConfig = {
           {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+          },
+          {
+            key: 'Cross-Origin-Opener-Policy',
+            value: 'same-origin-allow-popups',
+          },
+          {
+            key: 'X-Permitted-Cross-Domain-Policies',
+            value: 'none',
           },
         ],
       },

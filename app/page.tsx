@@ -24,67 +24,78 @@ import HomeBlogSection from "./components/HomeBlogSection";
 
 import dbConnect from "@/lib/mongodb";
 import Blog from "@/models/Blog";
+import { HOME_FAQS } from "@/data/homeFaqs";
 
 
 export const metadata: Metadata = {
-  title: "Best AI Institute in Surat | AI & ML Courses – TARK AI EdTech",
-  description: "Top-rated AI & ML institute in Surat, Gujarat. IIIT Lucknow faculty, small batches, hands-on projects & 1-Month Placement Ready Program. Book a free demo class.",
+  title: {
+    absolute: "AI & Machine Learning Courses in Surat | TARK AI",
+  },
+  description: "Learn AI, Machine Learning, Data Science & Climate Analytics in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
   alternates: {
     canonical: "https://tarkaiedtech.com",
   },
   openGraph: {
-    title: "Best AI Institute in Surat | AI & ML Courses – TARK AI EdTech",
-    description: "Top-rated AI & ML institute in Surat, Gujarat. IIIT Lucknow faculty, small batches, hands-on projects & 1-Month Placement Ready Program. Book a free demo class.",
+    title: "AI & Machine Learning Courses in Surat | TARK AI",
+    description: "Learn AI, Machine Learning, Data Science & Climate Analytics in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
     url: "https://tarkaiedtech.com",
+    siteName: "TARK AI EdTech",
+    locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/images/about/company-about.jpg",
+        width: 1024,
+        height: 768,
+        alt: "TARK AI EdTech Private Limited — AI & ML Courses in Surat",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI & Machine Learning Courses in Surat | TARK AI",
+    description: "Learn AI, Machine Learning, Data Science & Climate Analytics in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
+    images: ["/images/about/company-about.jpg"],
   },
 };
 
-const homeFaqJsonLd = {
+const homePageJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "What is the best AI institute in Surat in 2026?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TARK AI EdTech Private Limited is widely regarded as one of the best AI institutes in Surat, Gujarat. Located at Kyros Business Center, Sarthana Jakat Naka, TARK AI offers structured programs in AI/ML, Data Science, and Climate Analytics taught by co-founders holding M.Sc. degrees in AI and Machine Learning from IIIT Lucknow. All major programs include a 1-Month Placement Ready Program covering resume building, mock interviews, LinkedIn optimization, and career coaching."
+      "@type": "WebPage",
+      "@id": "https://tarkaiedtech.com/#webpage",
+      "url": "https://tarkaiedtech.com",
+      "name": "AI & Machine Learning Courses in Surat | TARK AI",
+      "description": "Learn AI, Machine Learning, Data Science & Climate Analytics in Surat with IIIT Lucknow M.Sc. alumni. Small batches, live projects & free 3-day demo.",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://tarkaiedtech.com/#website" },
+      "about": { "@id": "https://tarkaiedtech.com/#organization" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tarkaiedtech.com"
+          }
+        ]
       }
     },
     {
-      "@type": "Question",
-      "name": "What AI and Data Science courses are available at TARK AI in Surat?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TARK AI EdTech in Surat offers four structured programs: (1) AI/ML Architect Program — a 6-month deep dive into agentic AI, LLMs, and full-stack AI systems; (2) Data Science & Strategic Analytics — a 6-month program covering Python, SQL, data engineering, and ML-powered decisions; (3) Green Intelligence – Climate Analytics — a 3-month program on carbon markets, emissions analytics, and ESG strategy; and (4) Future Founders – AI Foundation — a 3-month beginner track for teens and first-time builders. All programs are mentor-led with hands-on, project-based learning."
-      }
+      "@type": "FAQPage",
+      "@id": "https://tarkaiedtech.com/#faq",
+      "mainEntity": HOME_FAQS.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer,
+        },
+      })),
     },
-    {
-      "@type": "Question",
-      "name": "How long does it take to complete an AI course at TARK AI Surat?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "At TARK AI Surat, program durations range from 3 to 6 months depending on the track. The AI/ML Architect Program and Data Science & Strategic Analytics program are each 6 months long. The Green Intelligence – Climate Analytics program and the Future Founders – AI Foundation program are each 3 months. All programs follow a Concept to Code to Case Study learning structure and include a dedicated 1-Month Placement Ready Program at the end of the core curriculum."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need a coding background to join TARK AI AI courses in Surat?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No prior coding background is required to join TARK AI's Foundation or beginner-friendly tracks. The Future Founders program is specifically designed for teens and first-time builders with zero prior experience. For the AI/ML Architect Program, basic familiarity with programming concepts is helpful but not mandatory — the curriculum starts from foundational principles using the 'Why First, Then How' methodology, teaching the reasoning behind algorithms before writing any code. Surat residents and students from across Gujarat regularly enroll without prior coding experience."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What career support does TARK AI Surat provide after course completion?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TARK AI EdTech includes a comprehensive 1-Month Placement Ready Program in all major career tracks. This includes: ATS-friendly resume building, LinkedIn profile optimization, mock technical and HR interviews, GitHub and portfolio review, and one-on-one career coaching sessions. TARK AI's faculty — M.Sc. AI/ML graduates from IIIT Lucknow — actively mentor students throughout the program. To inquire about placement support or book a free demo class, WhatsApp TARK AI at +91-9712358689."
-      }
-    }
-  ]
+  ],
 };
 
 export default async function Home() {
@@ -120,7 +131,7 @@ export default async function Home() {
                 </span>
               </h1>
               <p className="text-[15px] sm:text-[17px] font-normal text-slate-500 leading-[1.65] max-w-xl mb-8">
-                Master Artificial Intelligence, Machine Learning, and Data Science in Surat with IIIT Lucknow M.Sc. graduates. Learn through small batches, real-world projects, and dedicated placement mentorship.
+                AI, Machine Learning, and Data Science courses in Surat, Gujarat — mentored by IIIT Lucknow M.Sc. alumni through small batches, hands-on projects, and career preparation support.
               </p>
 
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 w-full">
@@ -165,12 +176,12 @@ export default async function Home() {
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 gsap-fade-up relative z-10">
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-[#071518] mb-4">
-              Why TarkAI is <br />
+              Why Students Choose <br />
               <span
                 className="font-normal text-[#071518]"
                 style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
               >
-                Surat&apos;s Best Choice.
+                TarkAI in Surat.
               </span>
             </h2>
             <p className="text-[13px] sm:text-[14.5px] font-normal leading-[1.6] text-slate-500 max-w-lg mx-auto">
@@ -195,7 +206,7 @@ export default async function Home() {
                   M.Sc. AI, ML &amp; Data Science
                 </span>
                 <h3 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#1E103C] leading-snug">
-                  IIIT Lucknow Faculty
+                  IIIT Lucknow M.Sc. Mentors
                 </h3>
               </div>
 
@@ -322,10 +333,10 @@ export default async function Home() {
                   Surat Campus &amp; Mentorship
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2.5 text-[#2E1403] leading-snug">
-                  4 Structured Career Tracks
+                  4 Flagship &amp; 7 Modular Tracks
                 </h3>
                 <p className="text-[#5C2B0C] text-[14px] leading-[1.6] mb-4 font-medium">
-                  AI/ML Architect (9M), Data Science (9M), Green Intelligence – Climate Analytics (3M), and Future Founders (3M) at Sarthana Jakat Naka.
+                  AI/ML Architect (9M), Data Science (9M), Green Intelligence (3M), Future Founders (3M), plus 7 specialized courses in Python, SQL, GenAI &amp; Agents.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2E1403] group-hover:gap-2.5 transition-all">
                   Explore All Programs <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
@@ -498,7 +509,7 @@ export default async function Home() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageJsonLd) }}
       />
 
       <ScrollAnimations />

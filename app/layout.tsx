@@ -14,16 +14,23 @@ const WhatsAppButton = dynamic(() => import("./components/WhatsAppButton"));
 
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import { programs } from "@/data/programsData";
 
+const DEFAULT_OG_IMAGE = {
+  url: "/images/about/company-about.jpg",
+  width: 1024,
+  height: 768,
+  alt: "TARK AI EdTech Private Limited — Surat, Gujarat",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tarkaiedtech.com"),
   title: {
-    default: "TARK AI: Where Intelligence Meets Education",
-    template: "%s | TARK AI"
+    default: "AI & Machine Learning Courses in Surat | TARK AI",
+    template: "%s | TARK AI",
   },
-  description: "TARK AI EdTech Private Limited is an AI-powered EdTech platform delivering intelligent career guidance, personalized roadmaps, and future-ready AI programs.",
-  keywords: ["AI EdTech Platform", "AI-Powered Education", "AI Career Navigator", "TARK AI"],
+  description:
+    "TARK AI EdTech Private Limited offers AI, Machine Learning, Data Science & Climate Analytics courses in Surat, Gujarat with IIIT Lucknow M.Sc. alumni mentorship.",
   authors: [{ name: "TARK AI EdTech Private Limited" }],
   creator: "TARK AI EdTech Private Limited",
   publisher: "TARK AI EdTech Private Limited",
@@ -33,47 +40,36 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  manifest: '/manifest.json',
+  manifest: "/manifest.json",
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "https://tarkaiedtech.com",
     siteName: "TARK AI EdTech",
-    title: "TARK AI: Where Intelligence Meets Education",
-    description: "TARK AI EdTech Private Limited is an AI-powered EdTech platform delivering intelligent career guidance, personalized roadmaps, and future-ready AI programs.",
-    images: [
-      {
-        url: "/favicon-96x96.png",
-        width: 1600,
-        height: 1600,
-        alt: "TARK AI EdTech Private Limited",
-      },
-    ],
+    title: "AI & Machine Learning Courses in Surat | TARK AI",
+    description:
+      "TARK AI EdTech Private Limited offers AI, Machine Learning, Data Science & Climate Analytics courses in Surat, Gujarat with IIIT Lucknow M.Sc. alumni mentorship.",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TARK AI: Where Intelligence Meets Education",
-    description: "TARK AI EdTech Private Limited is an AI-powered EdTech platform delivering intelligent career guidance, personalized roadmaps, and future-ready AI programs.",
-    images: ["/favicon-96x96.png"],
-    creator: "@TarkAI", // Assuming this handle based on docs
-  },
-  alternates: {
-    canonical: "./",
+    title: "AI & Machine Learning Courses in Surat | TARK AI",
+    description:
+      "TARK AI EdTech Private Limited offers AI, Machine Learning, Data Science & Climate Analytics courses in Surat, Gujarat with IIIT Lucknow M.Sc. alumni mentorship.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -81,167 +77,129 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": "EducationalOrganization",
       "@id": "https://tarkaiedtech.com/#organization",
-      "name": "TARK AI EdTech Private Limited",
-      "alternateName": "TARK AI",
-      "legalName": "TARKAI EdTech Private Limited",
-      "url": "https://tarkaiedtech.com",
-      "logo": {
+      name: "TARK AI EdTech Private Limited",
+      alternateName: "TARK AI",
+      legalName: "TARK AI EdTech Private Limited",
+      url: "https://tarkaiedtech.com",
+      logo: {
         "@type": "ImageObject",
         "@id": "https://tarkaiedtech.com/#logo",
-        "url": "https://tarkaiedtech.com/Logo.png",
-        "caption": "TARK AI EdTech Private Limited — Best AI Institute in Surat"
+        url: "https://tarkaiedtech.com/Logo.png",
+        width: 446,
+        height: 246,
+        caption: "TARK AI EdTech Private Limited",
       },
-      "image": "https://tarkaiedtech.com/Logo.png",
-      "foundingDate": "2026",
-      "telephone": "+91-9712358689",
-      "email": "info@tarkaiedtech.com",
-      "priceRange": "₹₹",
-      "currenciesAccepted": "INR",
-      "paymentAccepted": "Cash, Credit Card, Bank Transfer, UPI",
-      "hasMap": "https://maps.app.goo.gl/HPFQeGcfNR1dZpMT8",
-      "contactPoint": [
+      image: "https://tarkaiedtech.com/images/about/company-about.jpg",
+      foundingDate: "2026",
+      telephone: "+91-9712358689",
+      email: "info@tarkaiedtech.com",
+      currenciesAccepted: "INR",
+      paymentAccepted: "Cash, Credit Card, Bank Transfer, UPI",
+      hasMap: "https://maps.app.goo.gl/HPFQeGcfNR1dZpMT8",
+      founder: [
+        {
+          "@type": "Person",
+          name: "Sahil Rafaliya",
+          jobTitle: "Founder & CEO",
+          url: "https://tarkaiedtech.com/team",
+        },
+        {
+          "@type": "Person",
+          name: "Kashish Nagar",
+          jobTitle: "Co-Founder & President",
+          url: "https://tarkaiedtech.com/team",
+        },
+      ],
+      contactPoint: [
         {
           "@type": "ContactPoint",
-          "telephone": "+91-9712358689",
-          "email": "info@tarkaiedtech.com",
-          "contactType": "admissions",
-          "availableLanguage": ["English", "Gujarati", "Hindi"],
-          "areaServed": ["Surat", "Gujarat", "India"]
+          telephone: "+91-9712358689",
+          email: "info@tarkaiedtech.com",
+          contactType: "admissions",
+          availableLanguage: ["English", "Gujarati", "Hindi"],
+          areaServed: ["Surat", "Gujarat", "India"],
         },
         {
           "@type": "ContactPoint",
-          "contactType": "customer service",
-          "url": "https://wa.me/919712358689",
-          "availableLanguage": ["English", "Gujarati", "Hindi"]
-        }
+          contactType: "customer service",
+          url: "https://wa.me/919712358689",
+          availableLanguage: ["English", "Gujarati", "Hindi"],
+        },
       ],
-      "address": {
+      address: {
         "@type": "PostalAddress",
-        "streetAddress": "Kyros Business Center, 404 & 405, beside Ashirwad Society, Sarthana Jakat Naka",
-        "addressLocality": "Surat",
-        "addressRegion": "Gujarat",
-        "postalCode": "395013",
-        "addressCountry": "IN"
+        streetAddress:
+          "Kyros Business Center, 404 & 405, beside Ashirwad Society, Sarthana Jakat Naka",
+        addressLocality: "Surat",
+        addressRegion: "Gujarat",
+        postalCode: "395013",
+        addressCountry: "IN",
       },
-      "geo": {
+      geo: {
         "@type": "GeoCoordinates",
-        "latitude": "21.2095",
-        "longitude": "72.8398"
+        latitude: "21.2095",
+        longitude: "72.8398",
       },
-      "openingHoursSpecification": [
+      openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "19:00"
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "10:00",
+          closes: "18:00",
         },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Saturday",
-          "opens": "10:00",
-          "closes": "17:00"
-        }
       ],
-      "knowsAbout": [
+      knowsAbout: [
         "Artificial Intelligence",
         "Machine Learning",
         "Agentic AI Systems",
         "Large Language Models",
         "Data Science",
         "Python Programming",
-        "Climate Technology",
+        "SQL and Database Management",
         "Climate Analytics",
         "Carbon Markets",
         "ESG Analytics",
-        "Career Guidance",
-        "EdTech"
       ],
-      "hasOfferCatalog": {
+      hasOfferCatalog: {
         "@type": "OfferCatalog",
-        "name": "AI & Data Science Programs — Surat",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Course",
-              "name": "AI / ML Architect Program",
-              "url": "https://tarkaiedtech.com/programs/ai-ml-architect-program"
-            }
+        name: "AI, Machine Learning & Data Science Programs — Surat",
+        itemListElement: programs.map((p) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Course",
+            name: p.title,
+            url: `https://tarkaiedtech.com/programs/${p.slug}`,
           },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Course",
-              "name": "Data Science & Strategic Analytics",
-              "url": "https://tarkaiedtech.com/programs/data-science-strategic-analytics"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Course",
-              "name": "Green Intelligence – Climate Analytics",
-              "url": "https://tarkaiedtech.com/programs/green-intelligence-climate-analytics"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Course",
-              "name": "Future Founders – AI Foundation",
-              "url": "https://tarkaiedtech.com/programs/future-founders-ai-foundation"
-            }
-          }
-        ]
+        })),
       },
-      "sameAs": [
+      sameAs: [
         "https://www.linkedin.com/company/tarkai-edtech-private-limited",
         "https://www.instagram.com/tarkaiedtech/",
+        "https://www.youtube.com/@TarkAIEdTech",
         "https://www.facebook.com/tarkaiedtech/",
-        "https://wa.me/919712358689"
-      ]
+      ],
     },
-    // ─── WebSite with SearchAction ──────────────────────────────────────
     {
       "@type": "WebSite",
       "@id": "https://tarkaiedtech.com/#website",
-      "name": "TARK AI EdTech",
-      "alternateName": "Best AI Institute in Surat",
-      "url": "https://tarkaiedtech.com",
-      "inLanguage": "en-IN",
-      "publisher": {
-        "@id": "https://tarkaiedtech.com/#organization"
+      name: "TARK AI EdTech",
+      alternateName: "TARK AI",
+      url: "https://tarkaiedtech.com",
+      inLanguage: "en-IN",
+      publisher: {
+        "@id": "https://tarkaiedtech.com/#organization",
       },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://tarkaiedtech.com/blog?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
     },
-    // ─── WebPage (Homepage) ─────────────────────────────────────────────
-    {
-      "@type": "WebPage",
-      "@id": "https://tarkaiedtech.com/#webpage",
-      "url": "https://tarkaiedtech.com",
-      "name": "Best AI Institute in Surat | TARK AI EdTech",
-      "description": "TARK AI is Surat's top-rated AI & ML institute — IIIT Lucknow faculty, small batches, 1-Month Placement Ready Program.",
-      "isPartOf": { "@id": "https://tarkaiedtech.com/#website" },
-      "about": { "@id": "https://tarkaiedtech.com/#organization" },
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://tarkaiedtech.com"
-          }
-        ]
-      }
-    }
-  ]
+  ],
 };
 
 

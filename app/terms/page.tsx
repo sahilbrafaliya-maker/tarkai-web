@@ -13,18 +13,31 @@ export const metadata: Metadata = {
         description: 'Read the Terms of Service for TARK AI EdTech Private Limited.',
         url: 'https://tarkaiedtech.com/terms',
         siteName: 'TARK AI EdTech',
+        locale: 'en_IN',
         type: 'website',
+        images: [{ url: '/images/about/company-about.jpg', width: 1024, height: 768, alt: 'TARK AI EdTech Private Limited' }],
     },
     twitter: {
-        card: 'summary',
+        card: 'summary_large_image',
         title: 'Terms of Service | TARK AI',
         description: 'Read the Terms of Service for TARK AI EdTech Private Limited.',
+        images: ['/images/about/company-about.jpg'],
     },
+};
+
+const termsBreadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://tarkaiedtech.com' },
+        { '@type': 'ListItem', position: 2, name: 'Terms of Service', item: 'https://tarkaiedtech.com/terms' },
+    ],
 };
 
 export default function TermsPage() {
     return (
         <main className="bg-[#FFFFFF] min-h-screen flex flex-col">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(termsBreadcrumb) }} />
             <div className="grow pt-28 sm:pt-32 lg:pt-36 pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
                 {/* Editorial Header */}
                 <div className="mb-8 sm:mb-10">

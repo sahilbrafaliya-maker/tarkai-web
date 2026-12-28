@@ -370,9 +370,10 @@ export default function TestimonialsSection({ title, subtitle, limit }: Testimon
   const rowOne = displayTestimonials.slice(0, half);
   const rowTwo = displayTestimonials.slice(half);
 
-  const renderCard = (t: typeof testimonials[number], key: string) => (
+  const renderCard = (t: typeof testimonials[number], key: string, ariaHidden?: boolean) => (
     <div
       key={key}
+      aria-hidden={ariaHidden || undefined}
       className="w-[320px] sm:w-[380px] shrink-0 rounded-3xl bg-[#F8FCFC] border border-[#20A6A8]/15 p-6 shadow-ios hover:shadow-ios-lg hover:border-[#20A6A8]/35 transition-all duration-300 flex flex-col justify-between"
     >
       <div>
@@ -402,7 +403,7 @@ export default function TestimonialsSection({ title, subtitle, limit }: Testimon
           {t.initials}
         </div>
         <div>
-          <h4 className="font-bold text-[#0F1C1E] text-sm leading-tight">{t.name}</h4>
+          <p className="font-bold text-[#0F1C1E] text-sm leading-tight">{t.name}</p>
         </div>
       </div>
     </div>
@@ -461,7 +462,8 @@ export default function TestimonialsSection({ title, subtitle, limit }: Testimon
         {/* Row 1 (Scroll Left) */}
         <div className="flex overflow-hidden group">
           <div className="flex gap-5 shrink-0 animate-[testimonial-left_135s_linear_infinite] group-hover:[animation-play-state:paused] px-2.5">
-            {[...rowOne, ...rowOne].map((t, i) => renderCard(t, `r1-${i}-${t.name}`))}
+            {rowOne.map((t, i) => renderCard(t, `r1-a-${i}-${t.name}`))}
+            {rowOne.map((t, i) => renderCard(t, `r1-b-${i}-${t.name}`, true))}
           </div>
         </div>
 
@@ -469,7 +471,8 @@ export default function TestimonialsSection({ title, subtitle, limit }: Testimon
         {rowTwo.length > 0 && (
           <div className="flex overflow-hidden group">
             <div className="flex gap-5 shrink-0 animate-[testimonial-right_145s_linear_infinite] group-hover:[animation-play-state:paused] px-2.5">
-              {[...rowTwo, ...rowTwo].map((t, i) => renderCard(t, `r2-${i}-${t.name}`))}
+              {rowTwo.map((t, i) => renderCard(t, `r2-a-${i}-${t.name}`))}
+              {rowTwo.map((t, i) => renderCard(t, `r2-b-${i}-${t.name}`, true))}
             </div>
           </div>
         )}
