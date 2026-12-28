@@ -21,13 +21,27 @@ export function getIsoDuration(duration: string): string {
     return ISO_DURATION_MAP[duration] || 'P3M';
 }
 
+const PROGRAM_KEYWORDS: Record<string, string[]> = {
+    "ai-ml-architect-program": ["AI ML course in Surat", "machine learning course in Surat", "AI engineer course", "deep learning course", "MLOps course"],
+    "data-science-strategic-analytics": ["data science course in Surat", "data science classes in Surat", "data scientist course", "business analytics course"],
+    "future-founders-ai-foundation": ["AI course for students in Surat", "AI course for teens", "coding and AI classes", "AI course after 10th"],
+    "green-intelligence-climate-analytics": ["climate analytics course", "ESG course", "carbon market course", "sustainability analytics"],
+    "python-foundation": ["Python classes in Surat", "Python course in Surat", "Python for beginners"],
+    "advanced-python": ["advanced Python course in Surat", "Python programming classes", "Python for AI"],
+    "sql-dbms": ["SQL course in Surat", "DBMS classes in Surat", "SQL for beginners"],
+    "advanced-sql-dbms": ["advanced SQL course", "database course in Surat", "SQL query optimization"],
+    "professional-data-analytics": ["data analytics course in Surat", "data analyst course", "Power BI course in Surat", "Excel and SQL for data analysis"],
+    "generative-ai-llms": ["generative AI course in Surat", "LLM course", "prompt engineering course", "RAG course"],
+    "ai-agents-automation": ["agentic AI course", "AI agents course in Surat", "AI automation course"],
+};
+
 export function getProgramSeoMeta(slug: string, title: string, duration: string, description: string) {
     const curatedTitles: Record<string, string> = {
         'ai-ml-architect-program': 'AI / ML Architect Course in Surat (9 Months) | TARK AI',
         'data-science-strategic-analytics': 'Data Science Course in Surat (9 Months) | TARK AI',
         'future-founders-ai-foundation': 'Future Founders AI Course for Teens, Surat | TARK AI',
         'green-intelligence-climate-analytics': 'Climate Analytics & ESG Course in Surat | TARK AI',
-        'python-foundation': 'Python Foundation Course in Surat (1.5M) | TARK AI',
+        'python-foundation': 'Python Course in Surat (1.5 Months) | TARK AI',
         'advanced-python': 'Advanced Python Course in Surat (3 Months) | TARK AI',
         'sql-dbms': 'SQL & DBMS Course in Surat (1.5 Months) | TARK AI',
         'advanced-sql-dbms': 'Advanced SQL & DBMS Course in Surat | TARK AI',
@@ -46,7 +60,9 @@ export function getProgramSeoMeta(slug: string, title: string, duration: string,
             ? `${withSuffix.slice(0, 157).replace(/\s+\S*$/, '')}...`
             : withSuffix;
 
-    return { seoTitle, seoDescription };
+    const seoKeywords = [...(PROGRAM_KEYWORDS[slug] || [`${title} course in Surat`]), 'TARK AI'];
+
+    return { seoTitle, seoDescription, seoKeywords };
 }
 
 export const RELATED_PROGRAMS: Record<string, string[]> = {
