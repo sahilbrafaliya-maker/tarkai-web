@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             ? program.image
             : `https://tarkaiedtech.com${program.image}`
         : 'https://tarkaiedtech.com/images/about/company-about.jpg';
-    const { seoTitle, seoDescription } = getProgramSeoMeta(
+    const { seoTitle, seoDescription, seoKeywords } = getProgramSeoMeta(
         program.slug,
         program.title,
         program.duration,
@@ -55,6 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             absolute: seoTitle,
         },
         description: seoDescription,
+        keywords: seoKeywords,
         alternates: {
             canonical: pageUrl,
         },
