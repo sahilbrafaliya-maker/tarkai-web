@@ -24,9 +24,17 @@ const DEFAULT_OG_IMAGE = {
 };
 
 export const metadata: Metadata = {
+  keywords: [
+      "TARK AI",
+      "TarkAI EdTech",
+      "AI institute in Surat",
+      "AI courses in Surat",
+      "machine learning course in Surat",
+      "data science course in Surat",
+  ],
   metadataBase: new URL("https://tarkaiedtech.com"),
   title: {
-    default: "AI & Machine Learning Courses in Surat | TARK AI",
+    default: "AI, ML & Data Science Courses in Surat | TARK AI",
     template: "%s | TARK AI",
   },
   description:
@@ -59,14 +67,14 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://tarkaiedtech.com",
     siteName: "TARK AI EdTech",
-    title: "AI & Machine Learning Courses in Surat | TARK AI",
+    title: "AI, ML & Data Science Courses in Surat | TARK AI",
     description:
       "TARK AI EdTech Private Limited offers AI, Machine Learning, Data Science & Climate Analytics courses in Surat, Gujarat with IIIT Lucknow M.Sc. alumni mentorship.",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI & Machine Learning Courses in Surat | TARK AI",
+    title: "AI, ML & Data Science Courses in Surat | TARK AI",
     description:
       "TARK AI EdTech Private Limited offers AI, Machine Learning, Data Science & Climate Analytics courses in Surat, Gujarat with IIIT Lucknow M.Sc. alumni mentorship.",
     images: [DEFAULT_OG_IMAGE.url],
