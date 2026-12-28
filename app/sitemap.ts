@@ -5,6 +5,7 @@ import { programs } from '@/data/programsData';
 
 export const dynamic = 'force-dynamic';
 
+// Page nu content badlo tyare aa date pan badlo
 const SITE_LAST_MODIFIED = '2026-12-28';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -84,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
     ];
 
-    // ── All 11 program detail pages (generated dynamically from data) ────
+    // ── All program detail pages (generated dynamically from data) ───────
     const programRoutes: MetadataRoute.Sitemap = programs.map((program) => ({
         url: `${baseUrl}/programs/${program.slug}`,
         lastModified: SITE_LAST_MODIFIED,
@@ -98,11 +99,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         await dbConnect();
         const blogs = await Blog.find(
             { noIndex: { $ne: true } },
-            'slug id date updatedAt'
+            'slug id date updatedAt canonicalUrl'
         ).lean();
 
         blogRoutes = blogs
-            .filter((post: { slug?: string; id?: number }) => Boolean(post.slug || post.id))
+            .filter((post: { slug?: string; id?: number; canonicalUrl?: string }) => {
+                const key = post.slug || post.id;
+                if (!key) return false;
+                const canonical = post.canonicalUrl?.trim().replace(/\/$/, '');
+                return !canonical || canonical === `${baseUrl}/blog/${key}`;
+            })
             .map((post: { slug?: string; id?: number; updatedAt?: Date | string; date?: Date | string }) => {
                 const rawDate = post.updatedAt || post.date;
                 const parsed = rawDate ? new Date(rawDate) : null;
