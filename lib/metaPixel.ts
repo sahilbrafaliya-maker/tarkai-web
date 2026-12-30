@@ -43,7 +43,7 @@ declare global {
   }
 }
 
-export const META_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID || '').trim();
+export const META_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID || '1163525376386481').trim();
 
 const CONSENT_STORAGE_KEY = 'tarkai_cookie_consent';
 const pendingEvents: Array<{
